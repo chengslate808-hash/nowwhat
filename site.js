@@ -129,7 +129,8 @@ function shell(lang, { title, desc, path, body, graph }) {
 <header><a class="logo" dir="ltr" href="${pre(lang)}/">now<b>what?</b></a><span class="mut"><a href="${pre(lang)}/">${esc(t("live"))} →</a></span>
 <nav class="langs">${LANGS.map((l) => `<a class="${l === lang ? "on" : ""}" lang="${l}" hreflang="${l}" href="${pre(l)}${path}">${LANG_NAME[l]}</a>`).join("")}</nav></header>
 ${body}
-<footer><a href="${pre(lang)}/day/">${esc(t("archive"))}</a> · <a href="/about">${esc(t("about"))}</a> · <a href="/privacy">${esc(t("privacy"))}</a></footer></body></html>`;
+<footer><a href="${pre(lang)}/day/">${esc(t("archive"))}</a> · <a href="/about">${esc(t("about"))}</a> · <a href="/privacy">${esc(t("privacy"))}</a></footer><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e1a3477b0d094818bdf91bd6df95ac94"}'></script>
+</body></html>`;
 }
 
 export function renderDay(lang, rec, days) {
