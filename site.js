@@ -129,7 +129,7 @@ function shell(lang, { title, desc, path, body, graph }) {
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121212"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="icon" href="/icon-180.png"><link rel="alternate" type="application/rss+xml" title="nowwhat" href="${BASE}${pre(lang)}/feed.xml">
 <style>${PAGE_CSS}</style>${ld(graph)}</head><body>
-<header><a class="logo" dir="ltr" href="${pre(lang)}/">nowwhat</a><span class="mut"><a href="${pre(lang)}/">${esc(t("live"))} →</a></span>
+<header><a class="logo" dir="ltr" href="${pre(lang)}/">NowWhat</a><span class="mut"><a href="${pre(lang)}/">${esc(t("live"))} →</a></span>
 <nav class="langs">${LANGS.map((l) => `<a class="${l === lang ? "on" : ""}" lang="${l}" hreflang="${l}" href="${pre(l)}${path}">${LANG_NAME[l]}</a>`).join("")}</nav></header>
 ${body}
 <footer><a href="${pre(lang)}/day/">${esc(t("archive"))}</a> · <a href="/about">${esc(t("about"))}</a> · <a href="/privacy">${esc(t("privacy"))}</a></footer><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e1a3477b0d094818bdf91bd6df95ac94"}'></script>
