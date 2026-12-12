@@ -23,7 +23,7 @@ const FEEDS = {
   "NPR": "https://feeds.npr.org/1004/rss.xml",
   "DW": "https://rss.dw.com/rdf/rss-en-world",
   "CNBC": "https://www.cnbc.com/id/100727362/device/rss/rss.html",
-  "France 24": "https://www.france24.com/en/rss",
+  "UN News": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
   "Sky News": "https://feeds.skynews.com/feeds/rss/world.xml",
   "CBS": "https://www.cbsnews.com/latest/rss/world",
   "ABC": "https://abcnews.go.com/abcnews/internationalheadlines",
