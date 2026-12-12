@@ -11,90 +11,105 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="alternate" type="application/rss+xml" title="nowwhat daily" href="/feed.xml">
-<meta name="theme-color" content="#0e1014">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230e1014%22/%3E%3Ctext x=%2250%22 y=%2272%22 font-size=%2266%22 font-weight=%22900%22 text-anchor=%22middle%22 fill=%22%23ffd23f%22 font-family=%22system-ui%22%3E%3F%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23121212%22/%3E%3Ctext x=%2250%22 y=%2276%22 font-size=%2280%22 font-weight=%22700%22 text-anchor=%22middle%22 fill=%22%23ececea%22 font-family=%22Georgia,serif%22%3En%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--bg:#0e1014;--card:#171a21;--line:#262a33;--tx:#e6e8eb;--mut:#8a919e;--up:#30cc5a;--dn:#f63538;--acc:#ffd23f}
+@font-face{font-family:"Newsreader";src:url(/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Franklin";src:url(/fonts/franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#121212;--tx:#ececea;--mut:#9b9b97;--line:#2e2e2c;--rule:#ececea;--acc:#ff6b5e;--up:#46c27a;--dn:#ff6a5c;--bar:#4a4a46;
+  --serif:"Newsreader","Noto Serif SC","Songti SC","Noto Serif Devanagari","Noto Naskh Arabic",Georgia,"Times New Roman",serif;
+  --sans:"Franklin","Helvetica Neue",Arial,"PingFang SC","Noto Sans SC","Noto Sans Devanagari","Noto Sans Arabic",sans-serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px;max-width:1440px;margin:auto}
-a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
-header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.langs{margin-inline-start:auto;display:flex;gap:2px;flex-wrap:wrap}
-.wx{display:flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;color:var(--tx);text-decoration:none;font-size:14px;white-space:nowrap;align-self:center}
-.wx .i{font-size:18px;line-height:1}.wx b{font-size:16px}.wx .m{color:var(--mut);font-size:12px}
-@media(max-width:600px){.wx .m .c{display:none}header .wx{order:1;margin-inline-start:auto}header>.mut{order:2;flex-basis:100%}header .langs{order:3}}
-.langs a{border:1px solid transparent;border-radius:6px;color:var(--mut);font-size:13px;padding:3px 8px}
-.langs a:hover{color:var(--tx);text-decoration:none}.langs a.on{color:var(--tx);border-color:var(--line);background:var(--card)}
-.logo{font-weight:800;font-size:26px;letter-spacing:-1px}.logo b{color:var(--acc)}
-#hero{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--acc);border-radius:8px;padding:16px 18px;margin-bottom:12px}
-#hero p{font-size:clamp(17px,2.1vw,22px);line-height:1.35;font-weight:650;letter-spacing:-.01em;text-wrap:pretty}
-#hero .mut{display:block;margin-top:10px;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-#hero h2,#goodcard h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:8px;font-weight:600}
-.brief{list-style:none;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
-.brief li{font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid var(--line)}
-.brief b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:2px}
-.brief .src{font-size:11px;color:var(--mut)}.brief .src a{color:var(--mut)}
-#goodcard{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--up);border-radius:8px;padding:12px 14px;margin-bottom:12px}
-.good{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.good li{min-width:0}.good a{font-weight:650;font-size:14px;line-height:1.3;display:block}
-.good p{font-size:12.5px;color:var(--mut);line-height:1.4;margin-top:3px}.good small{font-size:11px;color:var(--mut)}
-@media(max-width:1000px){.good{grid-template-columns:1fr 1fr}.brief{grid-template-columns:1fr}}
-@media(max-width:600px){.good{grid-template-columns:1fr}}
-.ad{display:none;margin-bottom:12px;text-align:center;min-height:90px}.ad.on{display:block}
-.ad small{display:block;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
-.ad-mid{grid-column:span 12;margin:0}
-@media(max-width:600px){.ad{min-height:100px}}
-.mut{color:var(--mut);font-size:12px}
-#tape{display:block;min-height:46px;margin-bottom:12px;border-radius:8px;overflow:hidden}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;white-space:nowrap;font-size:12px;color:var(--mut)}
-.chip b{display:block;font-size:13px;color:var(--tx)}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(12,1fr)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}
-.card h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;font-weight:600}
-.s4{grid-column:span 4}.s8{grid-column:span 8}
-@media(max-width:1000px){.s4,.s8{grid-column:span 12}}
-ol.news{list-style:none;counter-reset:n}
-ol.news li{counter-increment:n;display:grid;grid-template-columns:22px 1fr;gap:6px;padding:9px 0;border-top:1px solid var(--line)}
-ol.news li:first-child{border:0;padding-top:0}
-ol.news li::before{content:counter(n);font-weight:800;color:var(--acc);font-size:16px}
-.news a{font-weight:600;font-size:15px}
-#map{height:380px;border-radius:4px;overflow:hidden}#map tv-heatmap{display:block;width:100%;height:100%}
-.mnote{font-size:11px;color:var(--mut);margin-top:6px}
-.tile{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #262931;color:#fff;overflow:hidden;text-align:center;line-height:1.1}
-.tile b{font-size:var(--fs);white-space:nowrap}.tile i{font-style:normal;font-size:calc(var(--fs)*.72)}
-.list{list-style:none}.list li{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);min-width:0}.list li:first-child{border:0}
-.list a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.list img{width:28px;height:28px;border-radius:7px;flex:none;background:var(--line)}
-.pl{font-size:10px;padding:1px 5px;border-radius:4px;border:1px solid var(--line);color:var(--mut);flex:none}.pl:hover{color:var(--tx);text-decoration:none}
-.r{margin-inline-start:auto;color:var(--mut);font-size:12px;white-space:nowrap;max-width:40%;overflow:hidden;text-overflow:ellipsis}
-.tabs button{background:none;border:0;color:var(--mut);font:inherit;cursor:pointer;text-transform:uppercase;margin-inline-start:6px}
-.tabs button.on{color:var(--tx);text-decoration:underline}
-.up{color:var(--up)}.dn{color:var(--dn)}
-.bar{height:3px;background:var(--line);border-radius:2px;margin-top:4px}.bar i{display:block;height:100%;background:var(--acc);border-radius:2px}
-footer{margin-top:16px}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--up);margin-inline-end:5px;vertical-align:1px;animation:pulse 2s infinite}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 var(--sans);max-width:1280px;margin:auto;padding:0 24px 32px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:2px}
+.mut{color:var(--mut);font-size:13px}
+/* utility bar + masthead */
+.util{display:flex;align-items:center;gap:16px;padding:10px 0;font-size:13px;color:var(--mut)}
+.langs{display:flex;gap:14px;flex-wrap:wrap}.langs a{color:var(--mut)}.langs a.on{color:var(--tx);font-weight:600}
+.wx{margin-inline-start:auto;display:flex;align-items:baseline;gap:6px;white-space:nowrap;color:var(--tx)}
+.wx b{font-weight:600}.wx .m{color:var(--mut)}
+.mast{text-align:center;padding:6px 0 10px;border-bottom:1px solid var(--rule)}
+.logo{font:700 clamp(40px,6vw,64px)/1 var(--serif);letter-spacing:-.025em}.logo a:hover{text-decoration:none}
+.dateline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-bottom:3px double var(--rule);font-size:13px;color:var(--mut);margin-bottom:24px}
+.dateline .tag{font:italic 15px var(--serif);color:var(--tx)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-inline-end:6px;vertical-align:1px;animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.25}}
-.news li.new a{animation:flash 6s ease-out}@keyframes flash{0%{background:rgba(255,210,63,.35)}100%{background:transparent}}
+/* lede */
+#hero{max-width:900px;margin:0 auto 24px;text-align:center}
+.kicker{font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+#hero p{font:500 clamp(21px,2.6vw,30px)/1.3 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+#hero .mut{display:block;margin-top:10px;font-size:12px}
+#tape{display:block;min-height:46px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px}
+/* sections */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:32px;row-gap:32px}
+.card{min-width:0;border-top:2px solid var(--rule);padding-top:10px}
+.card h2,#goodcard h2{font:700 16px var(--sans);margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h2>span+span,.card h2 .sub{font-weight:400;font-size:13px;color:var(--mut)}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}.s8{grid-column:span 8}
+.col-rule{position:relative}.col-rule::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:-16px;border-inline-start:1px solid var(--line)}
+/* top stories */
+ol.news{list-style:none;counter-reset:n}
+ol.news li{counter-increment:n;display:grid;grid-template-columns:28px 1fr;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+ol.news li:first-child{border:0;padding-top:2px}
+ol.news li::before{content:counter(n);font:600 20px/1.2 var(--serif);color:var(--mut)}
+.news a{font:600 19px/1.25 var(--serif);letter-spacing:-.005em;display:inline}
+.news li:first-child a{font-size:25px;line-height:1.18}
+.news .mut{margin-top:4px;font-size:12.5px}
+#map{height:400px;overflow:hidden}#map tv-heatmap{display:block;width:100%;height:100%}
+.mnote{font-size:12px;color:var(--mut);margin-top:8px}
+.tabs button{background:none;border:0;color:var(--mut);font:13px var(--sans);cursor:pointer;margin-inline-start:12px;padding:0}
+.tabs button.on{color:var(--tx);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+/* good news */
+#goodcard{grid-column:1/-1;border-top:2px solid var(--rule);padding-top:10px}
+.good{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);column-gap:32px}
+.good li{min-width:0;position:relative}.good li+li::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:-16px;border-inline-start:1px solid var(--line)}
+.good a{font:600 17px/1.25 var(--serif);display:block}
+.good p{font-size:13.5px;color:var(--mut);line-height:1.45;margin-top:6px}.good small{display:block;font-size:12px;color:var(--mut);margin-top:6px;font-style:italic}
+/* lists */
+.list{list-style:none}.list li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);min-width:0}.list li:first-child{border:0;padding-top:2px}
+.list>li>.mut:first-child{font:600 15px var(--serif);min-width:16px}
+.list a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14.5px}
+.list img{width:26px;height:26px;border-radius:6px;flex:none;background:var(--line)}
+.pl{font-size:11px;color:var(--mut);flex:none;margin-inline-start:6px}
+.r{margin-inline-start:auto;color:var(--mut);font-size:13px;white-space:nowrap;max-width:40%;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.r b{color:var(--tx);font-weight:700}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.bar{height:2px;background:var(--line);margin-top:5px}.bar i{display:block;height:100%;background:var(--bar)}
+.chip{border:1px solid var(--line);padding:6px 10px;white-space:nowrap;font-size:12px;color:var(--mut)}.chip b{display:block;font-size:13px;color:var(--tx)}
+.tile{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--bg);color:#fff;overflow:hidden;text-align:center;line-height:1.1}
+.tile b{font-size:var(--fs);white-space:nowrap}.tile i{font-style:normal;font-size:calc(var(--fs)*.72)}
+/* ads + footer */
+.ad{display:none;text-align:center;min-height:90px;margin-bottom:24px}.ad.on{display:block}
+.ad small{display:block;font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.ad-mid{grid-column:1/-1;margin:0}
+footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);line-height:1.7}
+footer .fl{font:700 22px var(--serif);display:block;margin-bottom:4px}
+.news li.new a{animation:flash 6s ease-out}@keyframes flash{0%{background:rgba(255,107,94,.18)}100%{background:transparent}}
 @media(prefers-reduced-motion:reduce){.dot,.news li.new a{animation:none}}
-@media(max-width:600px){body{padding:12px}#map{height:320px}.card h2 span:not(.tabs){display:none}}
+@media(max-width:1000px){.s4,.s5,.s7,.s8{grid-column:span 12}.col-rule::before{display:none}.good{grid-template-columns:1fr 1fr;row-gap:20px}.good li+li::before{display:none}}
+@media(max-width:600px){body{padding:0 16px 24px}.util{flex-wrap:wrap;gap:8px 14px}.wx{order:-1;margin-inline-start:0;width:100%;justify-content:flex-end}
+  .wx .c{display:none}.dateline .tag{display:none}#hero{text-align:start}.news li:first-child a{font-size:22px}#map{height:320px}.good{grid-template-columns:1fr}.card h2 .sub,.card h2>span+span:not(.tabs){display:none}}
 </style>
 <script type="application/json" id="i18n">{"tagline":{"en":"the world, right now","zh":"世界，此刻","es":"el mundo, ahora mismo","hi":"दुनिया, अभी","ar":"العالم، الآن"},"updated":{"en":"updated","zh":"更新于","es":"actualizado","hi":"अपडेट","ar":"تم التحديث"},"hero":{"en":"AI-written from the stories below","zh":"由AI根据下方新闻撰写","es":"Escrito por IA a partir de las noticias de abajo","hi":"नीचे की खबरों से AI द्वारा लिखा गया","ar":"كتبه الذكاء الاصطناعي من الأخبار أدناه"},"ad":{"en":"Advertisement","zh":"广告","es":"Publicidad","hi":"विज्ञापन","ar":"إعلان"},"top5":{"en":"Top 5 stories","zh":"五大新闻","es":"5 noticias principales","hi":"शीर्ष 5 खबरें","ar":"أهم 5 أخبار"},"bycov":{"en":"by cross-outlet coverage","zh":"按媒体报道数量排序","es":"según cobertura entre medios","hi":"मीडिया कवरेज के अनुसार","ar":"حسب التغطية الإعلامية"},"also":{"en":"also","zh":"另见","es":"también","hi":"इसके अलावा","ar":"أيضًا"},"map":{"en":"Market map","zh":"市场热力图","es":"Mapa del mercado","hi":"बाज़ार मानचित्र","ar":"خريطة السوق"},"US":{"en":"US","zh":"美国","es":"EE. UU.","hi":"अमेरिका","ar":"أمريكا"},"China/HK":{"en":"China/HK","zh":"中国/香港","es":"China/HK","hi":"चीन/हांगकांग","ar":"الصين/هونغ كونغ"},"Germany":{"en":"Germany","zh":"德国","es":"Alemania","hi":"जर्मनी","ar":"ألمانيا"},"mnote":{"en":"Size = market cap · color = % change today · data by TradingView (delayed) · Japan: Nikkei 225 in the ticker above","zh":"面积 = 市值 · 颜色 = 今日涨跌幅 · 数据来自TradingView（延迟）· 日本：见上方行情条中的日经225","es":"Tamaño = capitalización · color = % de cambio hoy · datos de TradingView (con retraso) · Japón: Nikkei 225 en la cinta superior","hi":"आकार = बाज़ार पूंजीकरण · रंग = आज का % बदलाव · डेटा TradingView से (विलंबित) · जापान: ऊपर टिकर में निक्केई 225","ar":"الحجم = القيمة السوقية · اللون = نسبة التغير اليوم · البيانات من TradingView (متأخرة) · اليابان: مؤشر نيكي 225 في الشريط أعلاه"},"apps":{"en":"Top apps · iPhone + Android","zh":"热门应用 · iPhone + Android","es":"Apps más populares · iPhone + Android","hi":"शीर्ष ऐप्स · iPhone + Android","ar":"أشهر التطبيقات · iPhone + Android"},"grossing":{"en":"grossing","zh":"畅销","es":"más ingresos","hi":"सबसे ज़्यादा कमाई","ar":"الأعلى ربحًا"},"free":{"en":"free","zh":"免费","es":"gratis","hi":"मुफ़्त","ar":"مجانية"},"wiki":{"en":"Most-read on Wikipedia","zh":"维基百科阅读最多","es":"Lo más leído en Wikipedia","hi":"विकिपीडिया पर सबसे ज़्यादा पढ़ा गया","ar":"الأكثر قراءة على ويكيبيديا"},"yesterday":{"en":"yesterday","zh":"昨天","es":"ayer","hi":"कल","ar":"أمس"},"bets":{"en":"What the world is betting on","zh":"全球在押注什么","es":"En qué apuesta el mundo","hi":"दुनिया किस पर दांव लगा रही है","ar":"على ماذا يراهن العالم"},"Yes":{"en":"Yes","zh":"是","es":"Sí","hi":"हाँ","ar":"نعم"},"footer":{"en":"Headlines link to their publishers · market widgets by TradingView · app charts (Apple & Google, US), Wikipedia, prediction markets · news and odds refresh every 30 seconds, app charts hourly · non-English versions translated by AI","zh":"标题链接至原始媒体 · 市场组件由TradingView提供 · 应用榜单（Apple和Google，美国）、维基百科、预测市场 · 新闻和赔率每30秒更新，应用榜单每小时更新 · 非英文版本由AI翻译","es":"Los titulares enlazan a sus medios · widgets de mercado de TradingView · rankings de apps (Apple y Google, EE. UU.), Wikipedia, mercados de predicción · noticias y probabilidades cada 30 segundos, apps cada hora · versiones en otros idiomas traducidas por IA","hi":"सुर्खियाँ मूल प्रकाशकों से जुड़ी हैं · बाज़ार विजेट TradingView द्वारा · ऐप चार्ट (Apple और Google, अमेरिका), विकिपीडिया, प्रेडिक्शन मार्केट · खबरें और दांव हर 30 सेकंड में, ऐप चार्ट हर घंटे अपडेट · गैर-अंग्रेज़ी संस्करण AI द्वारा अनूदित","ar":"العناوين ترتبط بناشريها الأصليين · أدوات السوق من TradingView · تصنيفات التطبيقات (Apple وGoogle، الولايات المتحدة)، ويكيبيديا، أسواق التوقعات · الأخبار والاحتمالات تتحدث كل 30 ثانية والتطبيقات كل ساعة · النسخ غير الإنجليزية مترجمة بالذكاء الاصطناعي"},"privacy":{"en":"Privacy","zh":"隐私","es":"Privacidad","hi":"गोपनीयता","ar":"الخصوصية"},"na":{"en":"data unavailable","zh":"数据暂不可用","es":"datos no disponibles","hi":"डेटा उपलब्ध नहीं","ar":"البيانات غير متاحة"},"title":{"en":"nowwhat — What's happening in the world right now","zh":"nowwhat — 此刻世界正在发生什么","es":"nowwhat — Qué está pasando en el mundo ahora mismo","hi":"nowwhat — दुनिया में अभी क्या हो रहा है","ar":"nowwhat — ماذا يحدث في العالم الآن"},"desc":{"en":"The world on one page: the top 5 news stories across 11 outlets, a 2-sentence AI summary, global stock market heatmaps, top apps, Wikipedia trends and prediction-market odds. Updated every 30 seconds in English, Chinese, Spanish, Hindi and Arabic.","zh":"一页看懂全球动态：11家媒体的五大新闻、两句话AI摘要、全球股市热力图、热门应用、维基百科趋势和预测市场赔率。每30秒更新，支持中文、英文、西班牙文、印地文和阿拉伯文。","es":"El mundo en una sola página: las 5 noticias principales de 11 medios, un resumen de 2 frases hecho por IA, mapas de calor de bolsas mundiales, apps más populares, tendencias de Wikipedia y probabilidades de mercados de predicción. Se actualiza cada 30 segundos en 5 idiomas.","hi":"एक पेज पर पूरी दुनिया: 11 मीडिया संस्थानों की शीर्ष 5 खबरें, AI द्वारा दो वाक्यों में सारांश, वैश्विक शेयर बाज़ार हीटमैप, शीर्ष ऐप्स, विकिपीडिया ट्रेंड और प्रेडिक्शन मार्केट। हर 30 सेकंड में 5 भाषाओं में अपडेट।","ar":"العالم في صفحة واحدة: أهم 5 أخبار من 11 وسيلة إعلامية، وملخص من جملتين بالذكاء الاصطناعي، وخرائط حرارية للأسواق العالمية، وأشهر التطبيقات، واتجاهات ويكيبيديا، واحتمالات أسواق التوقعات. تحديث كل 30 ثانية بخمس لغات."},"dayTitle":{"en":"What happened in the world on {date}","zh":"{date}世界发生了什么","es":"Qué pasó en el mundo el {date}","hi":"{date} को दुनिया में क्या हुआ","ar":"ماذا حدث في العالم يوم {date}"},"dayLead":{"en":"Summary of the day","zh":"当日摘要","es":"Resumen del día","hi":"दिन का सारांश","ar":"ملخص اليوم"},"dayStories":{"en":"The day's biggest stories","zh":"当日最重要的新闻","es":"Las noticias más importantes del día","hi":"दिन की सबसे बड़ी खबरें","ar":"أبرز أخبار اليوم"},"dayThrough":{"en":"How the day unfolded","zh":"当日进展","es":"Cómo transcurrió el día","hi":"दिन भर में क्या हुआ","ar":"كيف تطور اليوم"},"archive":{"en":"Daily archive","zh":"每日存档","es":"Archivo diario","hi":"दैनिक संग्रह","ar":"الأرشيف اليومي"},"archiveDesc":{"en":"Every day's top world news stories and an AI-written summary, from nowwhat.today.","zh":"nowwhat.today 每日全球要闻与AI摘要存档。","es":"Las noticias mundiales más importantes de cada día y un resumen escrito por IA, de nowwhat.today.","hi":"nowwhat.today से हर दिन की प्रमुख विश्व खबरें और AI द्वारा लिखा सारांश।","ar":"أهم الأخبار العالمية لكل يوم مع ملخص بالذكاء الاصطناعي من nowwhat.today."},"outlets":{"en":"outlets","zh":"家媒体","es":"medios","hi":"मीडिया","ar":"وسائل إعلام"},"prev":{"en":"Previous day","zh":"前一天","es":"Día anterior","hi":"पिछला दिन","ar":"اليوم السابق"},"next":{"en":"Next day","zh":"后一天","es":"Día siguiente","hi":"अगला दिन","ar":"اليوم التالي"},"live":{"en":"Live now","zh":"实时","es":"En vivo","hi":"अभी लाइव","ar":"مباشر الآن"},"about":{"en":"About & FAQ","zh":"关于与常见问题","es":"Acerca de y preguntas","hi":"परिचय और सवाल","ar":"حول الموقع والأسئلة"},"notFound":{"en":"No archive for this day yet.","zh":"暂无该日存档。","es":"Aún no hay archivo para este día.","hi":"इस दिन का संग्रह अभी उपलब्ध नहीं है।","ar":"لا يوجد أرشيف لهذا اليوم بعد."},"good":{"en":"Good news today","zh":"今日好消息","es":"Buenas noticias de hoy","hi":"आज की अच्छी खबरें","ar":"أخبار سارة اليوم"},"briefing":{"en":"World briefing","zh":"全球简报","es":"Resumen mundial","hi":"दुनिया की खबरें संक्षेप में","ar":"موجز العالم"},"Americas":{"en":"Americas","zh":"美洲","es":"Américas","hi":"अमेरिका महाद्वीप","ar":"الأمريكتان"},"Europe":{"en":"Europe","zh":"欧洲","es":"Europa","hi":"यूरोप","ar":"أوروبا"},"Middle East & Africa":{"en":"Middle East & Africa","zh":"中东与非洲","es":"Oriente Medio y África","hi":"मध्य पूर्व और अफ्रीका","ar":"الشرق الأوسط وأفريقيا"},"Asia-Pacific":{"en":"Asia-Pacific","zh":"亚太","es":"Asia-Pacífico","hi":"एशिया-प्रशांत","ar":"آسيا والمحيط الهادئ"},"Business & Markets":{"en":"Business & Markets","zh":"商业与市场","es":"Negocios y mercados","hi":"कारोबार और बाज़ार","ar":"الأعمال والأسواق"},"Science & Tech":{"en":"Science & Tech","zh":"科技","es":"Ciencia y tecnología","hi":"विज्ञान और तकनीक","ar":"العلوم والتكنولوجيا"}}</script>
 </head>
 <body>
-<header><div class="logo" dir="ltr">now<b>what?</b></div><div class="mut"><span class="dot" id="dot" hidden></span><span data-t="tagline">the world, right now</span> · <span data-t="updated">updated</span> <span id="upd">…</span></div><nav class="langs" id="langs" aria-label="Language"></nav><a class="wx" id="wx" hidden target="_blank" rel="noopener" href="https://www.yr.no/" title="Weather near you · data: MET Norway (yr.no)"></a></header>
-<section id="hero" hidden><h2><span data-t="briefing">World briefing</span></h2><p id="sum"></p><span class="mut"><span data-t="hero">AI-written from the stories below</span> · <span id="sumat"></span></span></section>
+<div class="util"><nav class="langs" id="langs" aria-label="Language"></nav><a class="wx" id="wx" hidden target="_blank" rel="noopener" href="https://www.yr.no/" title="Weather near you · data: MET Norway (yr.no)"></a></div>
+<header class="mast"><div class="logo" dir="ltr"><a href="/" id="home">nowwhat</a></div></header>
+<div class="dateline"><span id="today"></span><span class="tag" data-t="tagline">the world, right now</span><span><span class="dot" id="dot" hidden></span><span data-t="updated">updated</span> <span id="upd">…</span></span></div>
+<section id="hero" hidden><div class="kicker" data-t="briefing">World briefing</div><p id="sum"></p><span class="mut"><span data-t="hero">AI-written from the stories below</span> · <span id="sumat"></span></span></section>
 <tv-ticker-tape id="tape" theme="dark" transparent symbols="FOREXCOM:SPXUSD,FOREXCOM:NSXUSD,FOREXCOM:DJI,OANDA:JP225USD,OANDA:DE30EUR,OANDA:HK33HKD,OANDA:CN50USD,TVC:US10Y,OANDA:XAUUSD,TVC:USOIL,BITSTAMP:BTCUSD,BITSTAMP:ETHUSD"></tv-ticker-tape>
 <div class="ad" id="ad-top"><small data-t="ad">Advertisement</small></div>
 <div class="grid">
-  <section class="card s4"><h2><span data-t="top5">Top 5 stories</span> <span data-t="bycov">by cross-outlet coverage</span></h2><ol class="news" id="news"></ol></section>
-  <section class="card s8"><h2><span data-t="map">Market map</span> <span class="tabs" id="maptabs"></span></h2><div id="map"></div><div class="mnote" data-t="mnote">Size = market cap · color = % change today · data by TradingView (delayed) · Japan: Nikkei 225 in the ticker above</div></section>
-  <section id="goodcard" style="grid-column:1/-1;margin:0" hidden><h2>☀️ <span data-t="good">Good news today</span></h2><ol class="good" id="good"></ol></section>
+  <section class="card s5"><h2><span data-t="top5">Top 5 stories</span> <span data-t="bycov">by cross-outlet coverage</span></h2><ol class="news" id="news"></ol></section>
+  <section class="card s7 col-rule"><h2><span data-t="map">Market map</span> <span class="tabs" id="maptabs"></span></h2><div id="map"></div><div class="mnote" data-t="mnote">Size = market cap · color = % change today · data by TradingView (delayed) · Japan: Nikkei 225 in the ticker above</div></section>
+  <section id="goodcard" hidden><h2><span data-t="good">Good news today</span></h2><ol class="good" id="good"></ol></section>
   <div class="ad ad-mid" id="ad-mid"><small data-t="ad">Advertisement</small></div>
   <section class="card s4"><h2><span data-t="apps">Top apps · iPhone + Android</span> <span class="tabs" id="apptabs"></span></h2><ul class="list" id="apps"></ul></section>
-  <section class="card s4"><h2><span data-t="wiki">Most-read on Wikipedia</span> <span data-t="yesterday">yesterday</span></h2><ul class="list" id="wiki"></ul></section>
-  <section class="card s4"><h2><span data-t="bets">What the world is betting on</span></h2><ul class="list" id="bets"></ul></section>
+  <section class="card s4 col-rule"><h2><span data-t="wiki">Most-read on Wikipedia</span> <span data-t="yesterday">yesterday</span></h2><ul class="list" id="wiki"></ul></section>
+  <section class="card s4 col-rule"><h2><span data-t="bets">What the world is betting on</span></h2><ul class="list" id="bets"></ul></section>
 </div>
-<footer class="mut"><span data-t="footer">Headlines link to their publishers · market widgets by TradingView · app charts (Apple &amp; Google, US), Wikipedia, prediction markets · news and odds refresh every 30 seconds, app charts hourly · non-English versions translated by AI</span> ·  <a href="/day/" id="archlink" data-t="archive">Daily archive</a> · <a href="/about" data-t="about">About &amp; FAQ</a> · <a href="/privacy" data-t="privacy">Privacy</a> · <a href="https://www.met.no/en" rel="noopener">Weather: MET Norway</a></footer>
+<footer class="mut"><span class="fl" dir="ltr">nowwhat</span><span data-t="footer">Headlines link to their publishers · market widgets by TradingView · app charts (Apple &amp; Google, US), Wikipedia, prediction markets · news and odds refresh every 30 seconds, app charts hourly · non-English versions translated by AI</span> · <a href="/day/" id="archlink" data-t="archive">Daily archive</a> · <a href="/about" data-t="about">About &amp; FAQ</a> · <a href="/privacy" data-t="privacy">Privacy</a> · <a href="https://www.met.no/en" rel="noopener">Weather: MET Norway</a></footer>
 <script src="/config.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -105,6 +120,7 @@ let D,appTab;
 // ---------- languages: the 5 most-spoken (Ethnologue 2025) ----------
 const LANGS={en:'English',zh:'中文',es:'Español',hi:'हिन्दी',ar:'العربية'};
 const LOCALE={en:'en-US',zh:'zh-CN',es:'es',hi:'hi-IN',ar:'ar'};
+const TH='dark';
 const TVLOC={en:'en',zh:'zh_CN',es:'es',hi:'en',ar:'ar_AE'}; // TradingView has no Hindi widgets
 const T=JSON.parse($('i18n').textContent);
 const AGO={en:[s=>s+'s ago',m=>m+' min ago'],zh:[s=>s+'秒前',m=>m+'分钟前'],es:[s=>'hace '+s+' s',m=>'hace '+m+' min'],hi:[s=>s+' सेकंड पहले',m=>m+' मिनट पहले'],ar:[s=>'قبل '+s+' ث',m=>'قبل '+m+' د']};
@@ -118,13 +134,15 @@ function setLang(l){try{localStorage.setItem('nw-lang',l)}catch(e){}} // reload 
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
   $('langs').innerHTML=Object.entries(LANGS).map(([k,n])=>`<a class="${k===lang?'on':''}" lang="${k}" hreflang="${k}" href="${k==='en'?'/':'/'+k+'/'}" onclick="setLang('${k}')">${n}</a>`).join('');
+  $('tape').setAttribute('theme',TH);$('home').href=PRE+'/';
+  $('today').textContent=new Date().toLocaleDateString(LOCALE[lang],{weekday:'long',year:'numeric',month:'long',day:'numeric'});
   const al=$('archlink');if(al)al.href=PRE+'/day/';
   for(const w of ['tv-ticker-tape','tv-heatmap']){const s=document.createElement('script');s.type='module';s.src=`https://widgets.tradingview-widget.com/w/${TVLOC[lang]}/${w}.js`;document.head.appendChild(s)}}
 
 // Market map: TradingView's free heatmap widget (their data, their branding). One map at a time keeps the page light.
 const MAPS={US:'SPX500','China/HK':'HSCEI',Germany:'DAX'};let mapTab='US';
 function renderMap(){$('maptabs').innerHTML=Object.keys(MAPS).map(k=>`<button class="${k===mapTab?'on':''}" onclick="mapTab='${k}';renderMap()">${t(k)}</button>`).join('');
-  $('map').innerHTML=`<tv-heatmap heatmap-type="stock" data-source="${MAPS[mapTab]}" grouping="sector" block-size="market_cap_basic" block-color="change" theme="dark" transparent></tv-heatmap>`}
+  $('map').innerHTML=`<tv-heatmap heatmap-type="stock" data-source="${MAPS[mapTab]}" grouping="sector" block-size="market_cap_basic" block-color="change" theme="${TH}" transparent></tv-heatmap>`}
 
 function renderApps(){const a=D.apps||{};if(!a[appTab])appTab=Object.keys(a)[0];
   $('apptabs').innerHTML=Object.keys(a).map(k=>`<button class="${k===appTab?'on':''}" onclick="appTab='${k}';renderApps()">${t(k)}</button>`).join('');
@@ -169,9 +187,11 @@ async function loadStatic(){try{S=window.__DATA__||await(await fetch('/data.json
 async function loadLive(){if(document.hidden)return; // no requests from background tabs
   try{if(window.__LIVE__){L=window.__LIVE__;L.updated=new Date().toISOString()}else{const r=await fetch('/api/live',{cache:'no-store'});if(!r.ok)return;L=await r.json()}renderLive()}catch(e){}}
 
+const WXW=(s='')=>/thunder/.test(s)?'Thunderstorms':/snow/.test(s)?'Snow':/sleet/.test(s)?'Sleet':/showers/.test(s)?'Showers':/rain/.test(s)?'Rain':/fog/.test(s)?'Fog':s==='cloudy'?'Cloudy':/partlycloudy/.test(s)?'Partly cloudy':/fair/.test(s)?'Mostly clear':/clearsky/.test(s)?'Clear':'';
 // weather: city comes from the visitor's IP (approximate); nothing is stored
 async function loadWx(){try{const r=await fetch('/api/weather');if(!r.ok)return;const w=await r.json();const e=$('wx');
-  e.innerHTML=`<span class="i">${w.icon}</span><b>${w.temp}°${w.unit}</b><span class="m"><span class="c" dir="auto">${esc(w.city)} · </span>${w.hi}° / ${w.lo}°</span>`;
+  const cond=lang==='en'?WXW(w.sym):'';
+  e.innerHTML=`<span class="c" dir="auto">${esc(w.city)}</span><b>${w.temp}°${w.unit}</b><span class="m">${cond?esc(cond)+' · ':''}H ${w.hi}° L ${w.lo}°</span>`;
   e.title=`${w.city} · H ${w.hi}° L ${w.lo}° · data: MET Norway (yr.no)`;e.hidden=false}catch(e){}}
 applyLang();loadStatic();loadLive();loadAds();loadWx();setInterval(loadWx,18e5);
 setInterval(loadLive,3e4);setInterval(loadStatic,3e5);setInterval(tick,1e3);

@@ -105,17 +105,20 @@ ${ld(graph)}<script>window.__LANG__=${JSON.stringify(lang)}</script>`;
 }
 
 // ---------- archive pages ----------
-const PAGE_CSS = `:root{--bg:#0e1014;--card:#171a21;--line:#262a33;--tx:#e6e8eb;--mut:#8a919e;--acc:#ffd23f}*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:820px;margin:auto;padding:20px 16px}
-a{color:inherit}header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:20px}.logo{font-weight:800;font-size:24px;letter-spacing:-1px;text-decoration:none}.logo b{color:var(--acc)}
-.langs{margin-inline-start:auto;display:flex;gap:4px;flex-wrap:wrap;font-size:13px}.langs a{color:var(--mut);text-decoration:none;padding:2px 6px;border-radius:6px}.langs a.on{color:var(--tx);background:var(--card)}
-h1{font-size:clamp(24px,4vw,34px);line-height:1.2;letter-spacing:-.02em;margin-bottom:16px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:28px 0 10px}
-.lead{background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--acc);border-radius:8px;padding:16px 18px;font-size:19px;font-weight:600;line-height:1.45}
-ol,ul{list-style:none}li{padding:10px 0;border-top:1px solid var(--line)}li:first-child{border:0}.mut{color:var(--mut);font-size:13px}.st a{font-weight:600;text-decoration:none}.st a:hover{text-decoration:underline}
-.good,.brief{list-style:none}.good li,.brief li{padding:10px 0;border-top:1px solid var(--line)}.good li:first-child,.brief li:first-child{border:0}
-.good a{font-weight:650;text-decoration:none}.good p{color:var(--mut);font-size:14px;margin-top:2px}.good small,.brief .src{font-size:12px;color:var(--mut)}
-.brief b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}.brief .src a{color:var(--mut)}
-nav.pn{display:flex;justify-content:space-between;gap:12px;margin-top:28px;font-size:14px}footer{margin-top:32px;color:var(--mut);font-size:13px}`;
+const PAGE_CSS = `@font-face{font-family:"Newsreader";src:url(/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}@font-face{font-family:"Franklin";src:url(/fonts/franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}:root{--bg:#121212;--card:#1c1c1b;--line:#2e2e2c;--tx:#ececea;--mut:#9b9b97;--acc:#ff6b5e;--rule:#ececea;--serif:"Newsreader","Noto Serif SC","Songti SC",Georgia,serif;--sans:"Franklin","Helvetica Neue",Arial,"PingFang SC",sans-serif;color-scheme:dark}*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:17px/1.6 var(--serif);max-width:760px;margin:auto;padding:0 20px 32px}
+a{color:inherit;text-underline-offset:2px}header{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding:14px 0 10px;border-bottom:3px double var(--rule);margin-bottom:28px;font-family:var(--sans)}
+.logo{font:700 30px/1 var(--serif);letter-spacing:-.02em;text-decoration:none}.logo b{font-weight:inherit;color:inherit}
+.langs{margin-inline-start:auto;display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.langs a{color:var(--mut);text-decoration:none}.langs a.on{color:var(--tx);font-weight:600}
+h1{font:700 clamp(28px,4.5vw,40px)/1.15 var(--serif);letter-spacing:-.02em;margin-bottom:18px}
+h2{font:700 15px var(--sans);border-top:2px solid var(--rule);padding-top:8px;margin:32px 0 10px}
+.lead{font-size:21px;line-height:1.45;font-weight:500;padding-bottom:18px;border-bottom:1px solid var(--line)}
+ol,ul{list-style:none}li{padding:12px 0;border-top:1px solid var(--line)}li:first-child{border:0}.mut{color:var(--mut);font:13px/1.5 var(--sans)}
+.st a{font-weight:600;text-decoration:none;font-size:19px;line-height:1.3}.st a:hover{text-decoration:underline}
+.good li,.brief li{padding:12px 0;border-top:1px solid var(--line)}.good li:first-child,.brief li:first-child{border:0}
+.good a{font-weight:600;text-decoration:none}.good p{color:var(--mut);font:14px/1.5 var(--sans);margin-top:4px}.good small,.brief .src{font:italic 12px var(--sans);color:var(--mut)}
+.brief b{display:block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}.brief .src a{color:var(--mut)}
+nav.pn{display:flex;justify-content:space-between;gap:12px;margin-top:32px;font:14px var(--sans)}footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);color:var(--mut);font:13px var(--sans)}`;
 
 function shell(lang, { title, desc, path, body, graph }) {
   const t = tt(lang);
@@ -123,10 +126,10 @@ function shell(lang, { title, desc, path, body, graph }) {
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}${pre(lang)}${path}">${alternates(path)}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${pre(lang)}${path}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="nowwhat"><meta property="og:locale" content="${OG_LOCALE[lang]}"><meta property="og:image" content="${BASE}/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0e1014"><link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121212"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="icon" href="/icon-180.png"><link rel="alternate" type="application/rss+xml" title="nowwhat" href="${BASE}${pre(lang)}/feed.xml">
 <style>${PAGE_CSS}</style>${ld(graph)}</head><body>
-<header><a class="logo" dir="ltr" href="${pre(lang)}/">now<b>what?</b></a><span class="mut"><a href="${pre(lang)}/">${esc(t("live"))} →</a></span>
+<header><a class="logo" dir="ltr" href="${pre(lang)}/">nowwhat</a><span class="mut"><a href="${pre(lang)}/">${esc(t("live"))} →</a></span>
 <nav class="langs">${LANGS.map((l) => `<a class="${l === lang ? "on" : ""}" lang="${l}" hreflang="${l}" href="${pre(l)}${path}">${LANG_NAME[l]}</a>`).join("")}</nav></header>
 ${body}
 <footer><a href="${pre(lang)}/day/">${esc(t("archive"))}</a> · <a href="/about">${esc(t("about"))}</a> · <a href="/privacy">${esc(t("privacy"))}</a></footer><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e1a3477b0d094818bdf91bd6df95ac94"}'></script>
@@ -146,7 +149,7 @@ export function renderDay(lang, rec, days) {
   const prev = idx > 0 ? days[idx - 1].d : null, next = idx >= 0 && idx < days.length - 1 ? days[idx + 1].d : null;
   const body = `<main><h1>${esc(title)}</h1>
 ${lead ? `<h2>${esc(t("dayLead"))}</h2><p class="lead" id="lead">${esc(lead)}</p>` : ""}
-${rec.good?.items?.length ? `<h2>☀️ ${esc(t("good"))}</h2><ol class="good">${goodHtml(lang, rec.good)}</ol>` : ""}
+${rec.good?.items?.length ? `<h2>${esc(t("good"))}</h2><ol class="good">${goodHtml(lang, rec.good)}</ol>` : ""}
 <h2>${esc(t("dayStories"))}</h2><ol class="st">${stories.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" dir="auto">${esc(pick(lang, s.tr, s.t))}</a><div class="mut">${esc(s.src)} · ${s.cov} ${esc(t("outlets"))} · ${esc(fmtTime(lang, s.first))}</div></li>`).join("")}</ol>
 ${rec.summaries.length > 1 ? `<h2>${esc(t("dayThrough"))}</h2><ul>${rec.summaries.slice(0, -1).map((x) => `<li><div class="mut">${esc(fmtTime(lang, x.at))}</div>${esc(pick(lang, x.tr, x.text))}</li>`).join("")}</ul>` : ""}
 <nav class="pn"><span>${prev ? `<a href="${pre(lang)}/day/${prev}">← ${esc(t("prev"))}</a>` : ""}</span><span>${next ? `<a href="${pre(lang)}/day/${next}">${esc(t("next"))} →</a>` : ""}</span></nav></main>`;
