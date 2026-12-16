@@ -180,7 +180,7 @@ def ios_apps():
                             "icon": a["im:image"][-1]["label"], "url": a["id"]["label"]} for a in e]
     except Exception as ex:
         print("ios grossing failed:", ex)
-    for url in ("https://rss.applemarketingtools.com/api/v2/us/apps/top-free/25/apps.json",):
+    for url in ("https://rss.marketingtools.apple.com/api/v2/us/apps/top-free/25/apps.json",):
         try:
             r = get(url)["feed"]["results"]
             out["free"] = [{"name": a["name"], "dev": a["artistName"], "icon": a["artworkUrl100"], "url": a["url"]} for a in r]
