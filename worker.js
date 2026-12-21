@@ -241,8 +241,8 @@ export class Live extends DurableObject {
       const now = Date.now(), evs = new Set(), out = [];
       for (const m of ms) {
         const c = arguable(m, now, { maxDays: 120 });
-        if (!c || evs.has(c.ev)) continue;
-        evs.add(c.ev);
+        if (!c || evs.has(c.ev) || evs.has(c.question)) continue;
+        evs.add(c.ev); evs.add(c.question);
         out.push({ q: c.question, yes: c.pct, outcome: c.o[0], url: c.url });
         if (out.length === 8) break;
       }
