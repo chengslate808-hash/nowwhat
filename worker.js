@@ -5,6 +5,7 @@
 // Pages are server-rendered for search engines and AI answer engines (see site.js); assets stay static.
 import { DurableObject } from "cloudflare:workers";
 import { LANGS, BASE, pre, renderHome, renderDay, renderDayIndex, renderNotFound, renderSitemap, renderFeed, getTemplate } from "./site.js";
+import { Picks, pickDay, arguable } from "./picks.js";
 
 const REFRESH_MS = 30_000;
 const IDLE_STOP_MS = 10 * 60_000;      // nobody visited for 10 min -> stop refreshing until the next visitor
@@ -85,10 +86,12 @@ export class Live extends DurableObject {
     super(ctx, env);
     this.feedCache = new Map(); // src -> {etag, lastMod, items}  (conditional GETs: polite to publishers)
     this.lastSeen = Date.now(); // after a restart/deploy, keep refreshing for 10 min before assuming nobody's here
+    this.okTx = okTx; this.langs = LANGS_TX; // used by Today's Picks for its translations
   }
 
   async fetch(req) {
     const p = new URL(req.url).pathname;
+    if (p.startsWith("/pk/")) { this.picks ||= new Picks(this); return this.picks.handle(req); } // Today's Picks (picks.js)
     if (p === "/days") return Response.json((await this.ctx.storage.get("days")) || []);
     if (p.startsWith("/day/")) return Response.json((await this.ctx.storage.get("day:" + p.slice(5))) || null);
     this.lastSeen = Date.now();
@@ -233,15 +236,20 @@ export class Live extends DurableObject {
 
   async bets() {
     try {
-      const ms = await getJSON("https://gamma-api.polymarket.com/markets?active=true&closed=false&order=volume24hr&ascending=false&limit=8");
-      const out = ms.map((m) => {
-        const p = JSON.parse(m.outcomePrices || "[]"), o = JSON.parse(m.outcomes || "[]");
-        return p.length ? { q: m.question, yes: Math.round(+p[0] * 100), outcome: o[0] || "Yes", url: "https://polymarket.com/market/" + (m.slug || "") } : null;
-      }).filter(Boolean);
-      if (out.length) return { provider: "polymarket", data: out };
+      // only arguable markets (15-85%, real volume, not started): no more settled 0% / 100% rows
+      const ms = await getJSON("https://gamma-api.polymarket.com/markets?active=true&closed=false&order=volume24hr&ascending=false&limit=150");
+      const now = Date.now(), evs = new Set(), out = [];
+      for (const m of ms) {
+        const c = arguable(m, now, { maxDays: 120 });
+        if (!c || evs.has(c.ev)) continue;
+        evs.add(c.ev);
+        out.push({ q: c.question, yes: c.pct, outcome: c.o[0], url: c.url });
+        if (out.length === 8) break;
+      }
+      if (out.length >= 3) return { provider: "polymarket", data: out };
     } catch (e) { console.log("polymarket:", e.message); }
-    const ms = await getJSON("https://api.manifold.markets/v0/search-markets?term=&sort=24-hour-vol&filter=open&contractType=BINARY&limit=8");
-    const out = ms.filter((m) => m.probability != null).map((m) => ({ q: m.question, yes: Math.round(m.probability * 100), outcome: "Yes", url: m.url }));
+    const ms = await getJSON("https://api.manifold.markets/v0/search-markets?term=&sort=24-hour-vol&filter=open&contractType=BINARY&limit=40");
+    const out = ms.filter((m) => m.probability >= 0.15 && m.probability <= 0.85).slice(0, 8).map((m) => ({ q: m.question, yes: Math.round(m.probability * 100), outcome: "Yes", url: m.url }));
     return out.length ? { provider: "manifold", data: out } : null;
   }
 
@@ -448,6 +456,20 @@ export default {
     const p = url.pathname;
     const k = (suffix = "") => new Request(url.origin + p + suffix);
 
+    // ---------- Today's Picks ----------
+    const pk = (path, init) => liveObj(env).fetch("https://live" + path, init);
+    const ipHdr = { "x-ip": req.headers.get("cf-connecting-ip") || "" };
+    if (p === "/api/picks" && req.method === "GET") {
+      const d = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get("d") || "") ? url.searchParams.get("d") : "";
+      return cached(ctx, new Request(url.origin + "/api/picks?d=" + (d || pickDay())), 15, async () => {
+        const r = await pk("/pk/get?d=" + (d || pickDay()));
+        return new Response(r.body, { status: r.status, headers: { "content-type": "application/json" } });
+      });
+    }
+    if (p === "/api/picks/vote" && req.method === "POST") return pk("/pk/vote", { method: "POST", headers: ipHdr, body: await req.text() });
+    if (p === "/api/e" && req.method === "POST") return pk("/pk/ev", { method: "POST", headers: ipHdr, body: (await req.text()).slice(0, 500) });
+    if (p === "/api/picks/stats") return pk("/pk/stats");
+
     if (p === "/api/weather") return weather(req, ctx).catch(() => new Response('{"error":"weather failed"}', { status: 502, headers: { "content-type": "application/json", "cache-control": "no-store" } }));
     if (p === "/api/live") {
       return cached(ctx, new Request(url.origin + "/api/live"), 10, async () => {
@@ -479,6 +501,23 @@ export default {
           env.ASSETS.fetch(new Request(BASE + "/data.json")).then((r) => r.json()).catch(() => ({})),
         ]);
         return renderHome(env, lang, live, data);
+      });
+    }
+    const pm = rest.match(/^\/pick\/(\d{4}-\d{2}-\d{2})\/?$/);
+    if (pm) { // shareable game page: the home page opened on that day's picks, with its own link preview
+      const D = pm[1], code = (url.searchParams.get("p") || "").replace(/[^ab1-3-]/g, "").slice(0, 3);
+      return cached(ctx, new Request(url.origin + p + "?p=" + code), 120, async () => {
+        const [live, data, day] = await Promise.all([
+          liveJSON(env, ctx, url.origin).catch(() => ({})),
+          env.ASSETS.fetch(new Request(BASE + "/data.json")).then((r) => r.json()).catch(() => ({})),
+          (D <= pickDay() ? liveObj(env).fetch("https://live/pk/get?d=" + D).then((r) => r.json()) : null).catch(() => null),
+        ]);
+        let img = BASE + "/og.png";
+        for (const f of [code && `og-${code}.png`, "og.png"].filter(Boolean)) {
+          const r = await env.ASSETS.fetch(new Request(`${BASE}/cards/${D}/${f}`, { method: "HEAD" })).catch(() => null);
+          if (r?.status === 200) { img = `${BASE}/cards/${D}/${f}`; break; }
+        }
+        return renderHome(env, lang, live, data, { pick: { date: D, qs: day?.qs || [], img } });
       });
     }
     if (rest === "/feed.xml") {

@@ -41,3 +41,18 @@ if zid:
         for d in r["data"]["viewer"]["zones"][0]["httpRequests1dGroups"]:
             print(f'{d["dimensions"]["date"]}  requests {d["sum"]["requests"]:>6}  pageviews {d["sum"]["pageViews"]:>5}  uniques {d["uniq"]["uniques"]:>5}')
 else: print("ZONE LOOKUP:", z.get("errors"))
+
+try:  # Today's Picks: pickers, picks, shares, next-day return (aggregate counts only)
+    req = urllib.request.Request("https://nowwhat.today/api/picks/stats", headers={"User-Agent": "nowwhat traffic report"})
+    st = json.load(urllib.request.urlopen(req, timeout=30))
+    print("=== TODAY'S PICKS (last 14 pick days) ===")
+    for d in st["days"]:
+        if any(d.get(k) for k in ("pickers", "home_view", "pick_view")):
+            print(f'{d["d"]}  home views {d.get("home_view", 0):>4}  saw picks {d.get("pick_view", 0):>4}  pickers {d["pickers"]:>4}  picks {d["picks"]:>4}  '
+                  f'shares {d.get("share_complete", 0):>3}  returned next day {d.get("return_next_day", 0):>3}  D1 {d.get("d1_return", "-")}')
+    if st.get("utm"):
+        print("--- campaign links (utm) ---")
+        for u in st["utm"]:
+            print(f'{u["n"]:>5}  {u["k"]}')
+except Exception as e:
+    print("PICKS STATS:", e)

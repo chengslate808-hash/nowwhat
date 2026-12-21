@@ -1,0 +1,41 @@
+name: preview
+# Deploys branches named preview/... to a separate copy of the site (own worker + own storage) for testing with real data:
+# https://nowwhat-preview.chengslate808.workers.dev   (nowwhat.today is not touched)
+on:
+  push:
+    branches: ["preview/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: preview
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PREVIEW: https://nowwhat-preview.chengslate808.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Copy the live site's hourly data (apps, Wikipedia)
+        run: curl -sf https://nowwhat.today/data.json -o public/data.json || echo '{}' > public/data.json
+      - name: Deploy the preview worker
+        run: npx --yes wrangler@4 deploy --env preview
+      - name: Give the preview the AI key (first run only)
+        run: |
+          if npx --yes wrangler@4 secret list --env preview | grep -q '"ANTHROPIC_API_KEY"'; then echo "AI key already set"
+          else printf '%s' "$ANTHROPIC_API_KEY" | npx --yes wrangler@4 secret put ANTHROPIC_API_KEY --env preview; fi
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Freeze picks, draw share images, redeploy with them
+        run: |
+          sleep 10
+          pip install --quiet pillow
+          SITE_URL=$PREVIEW python scripts/pick_cards.py
+          echo "--- picks served by the preview:"; curl -s "$PREVIEW/api/picks" | head -c 4000; echo
+          npx --yes wrangler@4 deploy --env preview

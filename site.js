@@ -45,10 +45,15 @@ function briefHtml(lang, b, t) {
 }
 
 // ---------- home page ----------
-export async function renderHome(env, lang, live, data) {
+export async function renderHome(env, lang, live, data, opts = {}) {
   const html = await getTemplate(env);
   const t = tt(lang);
-  const url = BASE + pre(lang) + "/";
+  const pk = opts.pick; // shareable Today's Picks page: /pick/YYYY-MM-DD
+  const path = pk ? `/pick/${pk.date}` : "/";
+  const url = BASE + pre(lang) + path;
+  const pkQ = (q) => (lang !== "en" && q.tr?.[lang]?.q) || q.q;
+  const pageTitle = pk ? `${t("picks")} · ${fmtDate(lang, pk.date)} — NowWhat` : t("title");
+  const ogImg = pk?.img || BASE + "/og.png";
   const heads = live.headlines || data.headlines || [];
   const sum = [live.summary, data.summary].filter((x) => x?.text).sort((a, b) => new Date(b.at) - new Date(a.at))[0];
   const sumText = sum ? pick(lang, sum.tr, sum.text) : "";
@@ -74,19 +79,21 @@ export async function renderHome(env, lang, live, data) {
       "@type": "ListItem", position: i + 1, name: ((lang !== "en" && x.tr?.[lang]) || { t: x.title }).t, url: x.url })) }] } : {}),
   }] };
 
-  const head = `<link rel="canonical" href="${url}">${alternates("/")}
+  const pkDesc = pk ? (pk.qs.length ? pk.qs.map(pkQ).join(" · ") + " — " : "") + t("brag") : "";
+  const head = `<link rel="canonical" href="${url}">${alternates(path)}
 <meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="nowwhat">
 <meta property="og:locale" content="${OG_LOCALE[lang]}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:title" content="${esc(t("title"))}"><meta name="twitter:description" content="${esc(sumText || t("desc"))}"><meta name="twitter:image" content="${BASE}/og.png">
+<meta name="twitter:title" content="${esc(pageTitle)}"><meta name="twitter:description" content="${esc(pkDesc || sumText || t("desc"))}"><meta name="twitter:image" content="${ogImg}">
 <link rel="alternate" type="application/rss+xml" title="nowwhat" href="${BASE}${pre(lang)}/feed.xml">
-${ld(graph)}<script>window.__LANG__=${JSON.stringify(lang)}</script>`;
+${ld(graph)}<script>window.__LANG__=${JSON.stringify(lang)}${pk ? ";window.__PICK__=" + JSON.stringify({ date: pk.date }).replace(/</g, "\\u003c") : ""}</script>`;
 
   const rw = new HTMLRewriter()
     .on("html", { element: (e) => { e.setAttribute("lang", lang); e.setAttribute("dir", lang === "ar" ? "rtl" : "ltr"); } })
-    .on("title", { element: (e) => e.setInnerContent(t("title")) })
+    .on("title", { element: (e) => e.setInnerContent(pageTitle) })
     .on('meta[name="description"]', { element: (e) => e.setAttribute("content", t("desc")) })
-    .on('meta[property="og:title"]', { element: (e) => e.setAttribute("content", t("title")) })
-    .on('meta[property="og:description"]', { element: (e) => e.setAttribute("content", sumText || t("desc")) })
+    .on('meta[property="og:title"]', { element: (e) => e.setAttribute("content", pageTitle) })
+    .on('meta[property="og:description"]', { element: (e) => e.setAttribute("content", pkDesc || sumText || t("desc")) })
+    .on('meta[property="og:image"]', { element: (e) => e.setAttribute("content", ogImg) })
     .on("head", { element: (e) => e.append(head, { html: true }) })
     .on("[data-t]", { element: (e) => { const k = e.getAttribute("data-t"); if (I18N?.[k]) e.setInnerContent(t(k)); } })
     .on("#hero", { element: (e) => { if (sumText || brief?.items?.length) e.removeAttribute("hidden"); } })

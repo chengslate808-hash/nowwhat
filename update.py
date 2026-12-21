@@ -250,20 +250,28 @@ def trending():
 
 # ======================= PREDICTION MARKETS =======================
 def bets_polymarket():
-    ms = get("https://gamma-api.polymarket.com/markets?active=true&closed=false&order=volume24hr&ascending=false&limit=8")
-    out = []
+    # only arguable markets: 15-85%, two outcomes, no over/unders, game not started (same rule as the live layer)
+    ms = get("https://gamma-api.polymarket.com/markets?active=true&closed=false&order=volume24hr&ascending=false&limit=150")
+    out, seen = [], set()
     for m in ms:
         p, o = json.loads(m.get("outcomePrices") or "[]"), json.loads(m.get("outcomes") or "[]")
-        if p:
-            out.append({"q": m["question"], "yes": round(float(p[0]) * 100), "outcome": o[0] if o else "Yes",
-                        "url": "https://polymarket.com/market/" + m.get("slug", "")})
-    return out or None
+        if len(p) != 2 or len(o) != 2 or m.get("sportsMarketType") == "totals":
+            continue
+        pct, ev = round(float(p[0]) * 100), str(((m.get("events") or [{}])[0]).get("id") or m.get("id"))
+        gst = (m.get("gameStartTime") or "").replace(" ", "T")
+        if not 15 <= pct <= 85 or ev in seen or (gst and gst[:16] <= NOW.strftime("%Y-%m-%dT%H:%M")):
+            continue
+        seen.add(ev)
+        out.append({"q": m["question"], "yes": pct, "outcome": o[0], "url": "https://polymarket.com/market/" + m.get("slug", "")})
+        if len(out) == 8:
+            break
+    return out if len(out) >= 3 else None
 
 
 def bets_manifold():
-    ms = get("https://api.manifold.markets/v0/search-markets?term=&sort=24-hour-vol&filter=open&contractType=BINARY&limit=8")
+    ms = get("https://api.manifold.markets/v0/search-markets?term=&sort=24-hour-vol&filter=open&contractType=BINARY&limit=40")
     return [{"q": m["question"], "yes": round(m["probability"] * 100), "outcome": "Yes", "url": m["url"]}
-            for m in ms if m.get("probability") is not None] or None
+            for m in ms if m.get("probability") is not None and 0.15 <= m["probability"] <= 0.85][:8] or None
 
 
 # ======================= AI SUMMARY (the page headline) =======================

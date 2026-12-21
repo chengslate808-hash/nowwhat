@@ -9,7 +9,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/", "/index.html", "/day", "/day/*", "/feed.xml", "/sitemap.xml", "/zh", "/zh/*", "/es", "/es/*", "/hi", "/hi/*", "/ar", "/ar/*"]
+    "run_worker_first": ["/api/*", "/", "/index.html", "/day", "/day/*", "/feed.xml", "/sitemap.xml", "/zh", "/zh/*", "/es", "/es/*", "/hi", "/hi/*", "/ar", "/ar/*", "/pick/*"]
   },
   "durable_objects": {
     "bindings": [{ "name": "LIVE", "class_name": "Live" }]
@@ -20,5 +20,15 @@
   "routes": [
     { "pattern": "nowwhat.today", "custom_domain": true },
     { "pattern": "www.nowwhat.today", "custom_domain": true }
-  ]
+  ],
+  // Separate preview copy for testing changes with real data (own worker + own storage, no custom domain):
+  // https://nowwhat-preview.chengslate808.workers.dev  (deployed by .github/workflows/preview.yml from preview/* branches)
+  "env": {
+    "preview": {
+      "name": "nowwhat-preview",
+      "workers_dev": true,
+      "routes": [],
+      "durable_objects": { "bindings": [{ "name": "LIVE", "class_name": "Live" }] }
+    }
+  }
 }

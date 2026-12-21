@@ -1,6 +1,7 @@
-public/data.json
-problems.md
-pr-body.md
-node_modules/
-__pycache__/
 .wrangler/
+__pycache__/
+node_modules/
+pr-body.md
+problems.md
+public/cards/
+public/data.json

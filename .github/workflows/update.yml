@@ -25,6 +25,10 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}              # e.g. https://nowwhat.today (used to read last hour's data)
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Today's Picks - freeze at 6 a.m. ET + draw share images
+        run: pip install --quiet pillow && python scripts/pick_cards.py
+        env:
+          SITE_URL: https://nowwhat.today
       - name: Make sure the account has a workers.dev subdomain (first run only)
         run: |
           api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"
@@ -41,7 +45,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - name: Publish to Cloudflare (site + 30-second live worker)
-        run: npx --yes wrangler@4 deploy
+        run: npx --yes wrangler@4 deploy --env=""
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
