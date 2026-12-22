@@ -66,6 +66,7 @@ export function arguable(m, now = Date.now(), { minLockMs = 0, maxDays = 31 } = 
   const e = (m.events || [])[0] || {};
   const series = String(e.seriesSlug || "");
   const sports = !!(m.sportsMarketType || Number.isFinite(gst) || LEAGUES.test(series));
+  if (!sports && minLockMs && vol < 100000) return null; // picks only: non-sports must be widely traded (no niche markets)
   const days = (end - now) / 864e5;
   const th = THEMES.findIndex((r) => r.test(m.question || ""));
   return {
@@ -124,6 +125,7 @@ export async function freezeDay(D, { callClaude, okTx, langs, recent = new Set()
   const chosen = choose(cands);
   const qs = chosen.map((c) => ({ src: "polymarket", mid: c.mid, ev: c.ev, url: c.url, kind: c.kind, sports: c.sports,
     topic: c.league || "", pct: c.pct, lock: new Date(c.lock).toISOString(), ends: new Date(c.end).toISOString(), raw: c.question, title: c.title, o: c.o, ...plain(c) }));
+  if (qs.length === 3 && !qs.some((q) => !q.sports)) qs.pop(); // no mainstream non-sports market: Bitcoin up/down takes the slot
   if (qs.length < 3) { // curated fallback so the game never shows dead markets: Bitcoin up or down by 6 a.m. tomorrow
     for (const [pair, name] of [["BTC-USD", "Bitcoin"], ["ETH-USD", "Ether"], ["SOL-USD", "Solana"]]) {
       if (qs.length >= 3) break;
@@ -167,7 +169,7 @@ export async function freezeDay(D, { callClaude, okTx, langs, recent = new Set()
     }
   } catch (e) { console.log("picks: wording", e.message); }
   qs.forEach((q, i) => { q.id = "q" + (i + 1); q.res = null; if (!q.topic) q.topic = q.sports ? "Sports" : "World"; });
-  return { date: D, frozen: new Date().toISOString(), ver: 3, qs };
+  return { date: D, frozen: new Date().toISOString(), ver: 4, qs };
 }
 
 // ---------- settlement ----------
@@ -215,7 +217,7 @@ export class Picks {
     const D = pickDay();
     let rec = await this.day(D);
     // a set frozen by an older picker version is re-picked once, but only if nobody has voted on it yet
-    if (rec && (rec.ver || 0) < 3 && ![...this.sql.exec(`SELECT 1 FROM pk_votes WHERE d = ? LIMIT 1`, D)].length) { await this.o.ctx.storage.delete("pk:" + D); rec = null; }
+    if (rec && (rec.ver || 0) < 4 && ![...this.sql.exec(`SELECT 1 FROM pk_votes WHERE d = ? LIMIT 1`, D)].length) { await this.o.ctx.storage.delete("pk:" + D); rec = null; }
     if (rec) return rec;
     if (this.failedAt && Date.now() - this.failedAt < 5 * 60_000) return { date: D, qs: [] }; // sources down: retry in 5 min
     if (!this.freezing) this.freezing = (async () => {
