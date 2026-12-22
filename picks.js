@@ -9,6 +9,8 @@ const ET = "America/New_York";
 const FREEZE_HOUR = 6;                 // 6:00 a.m. ET
 const SETTLE_EVERY_MS = 20 * 60_000;   // check results at most every 20 min
 const EVENTS = new Set(["home_view", "pick_view", "pick_made", "share_click", "share_complete", "return_next_day", "utm", "email_signup"]);
+// one question per theme per day (no two Bitcoin price ladders)
+const THEMES = [/bitcoin|\bbtc\b/i, /ethereum|\beth\b|\bether\b/i, /solana|\bsol\b/i, /elon|musk/i, /\bfed\b|interest rate|fomc/i, /openai|chatgpt|\bai model\b/i, /trump/i];
 const LEAGUES = /^(nfl|nba|nhl|mlb|wnba|ncaa|cfb|cbb|epl|ucl|uel|laliga|la-liga|serie-a|seriea|bundesliga|ligue|mls|ufc|mma|boxing|atp|wta|tennis|f1|nascar|pga|golf|cricket|ipl|euroleague|kbo|npb)/;
 
 // ---------- ET calendar ----------
@@ -50,6 +52,8 @@ export function arguable(m, now = Date.now(), { minLockMs = 0, maxDays = 31 } = 
   // side markets nobody can argue about over coffee: exact scores, halves/quarters/periods, player props, "any other"
   if (/^(exact score|any other)|\b(1st|2nd|first|second) (half|quarter|period|set|inning)|\bboth teams to score\b|\bplayer\b.*\b(points|yards|goals)\b/i.test(m.question || "")) return null;
   if (m.gameStartTime && m.sportsMarketType && !["moneyline", "spreads"].includes(m.sportsMarketType)) return null;
+  // bracket markets ("320-339 tweets", "between 4.1% and 4.3%") are lotteries, not arguments
+  if (/\btweets?\b|\bposts?\b.*\btimes\b|\b\d[\d,.]*\s*[-–]\s*\d[\d,.]*\b(?!\))|\bbetween\b.*\band\b/i.test(m.question || "")) return null;
   const pct = Math.round(p[0] * 100);
   if (pct < 15 || pct > 85) return null;
   const end = parseTime(m.endDate), gst = parseTime(m.gameStartTime);
@@ -63,9 +67,10 @@ export function arguable(m, now = Date.now(), { minLockMs = 0, maxDays = 31 } = 
   const series = String(e.seriesSlug || "");
   const sports = !!(m.sportsMarketType || Number.isFinite(gst) || LEAGUES.test(series));
   const days = (end - now) / 864e5;
+  const th = THEMES.findIndex((r) => r.test(m.question || ""));
   return {
     mid: String(m.id), question: m.question, title: e.title || "", o, pct, end, lock, sports, kind: m.sportsMarketType || (o[0] === "Yes" ? "yesno" : "other"),
-    league: sports && series ? series.split("-")[0].toUpperCase() : "", series, ev: String(e.id || m.id),
+    league: sports && series ? series.split("-")[0].toUpperCase() : "", series: th >= 0 ? "theme" + th : series, ev: String(e.id || m.id),
     url: "https://polymarket.com/event/" + (e.slug || m.slug || ""), vol,
     // closest to a coin flip wins; settling within a week preferred; plain win/lose beats point spreads for casual readers
     score: Math.abs(pct - 50) + Math.max(0, days - 7) * 1.5 + (m.sportsMarketType === "spreads" ? 6 : 0),
@@ -101,12 +106,16 @@ export async function freezeDay(D, { callClaude, okTx, langs }) {
   const now = Date.now();
   const lo = new Date(now + 4 * 3600e3).toISOString(), hi = new Date(now + 31 * 864e5).toISOString();
   let ms = [];
-  for (const extra of [`&end_date_min=${lo}&end_date_max=${hi}`, ""]) { // retry without the date filter if the API rejects it
-    try {
-      ms = await getJSON(`${GAMMA}/markets?active=true&closed=false&order=volume24hr&ascending=false&limit=400${extra}`);
-      if (ms.length) break;
-    } catch (e) { console.log("picks: polymarket", e.message); }
+  // by 24h volume (what people trade now) + by liquidity (tomorrow's games, which barely trade overnight)
+  for (const order of ["volume24hr", "liquidity"]) {
+    for (const extra of [`&end_date_min=${lo}&end_date_max=${hi}`, ""]) { // retry without the date filter if the API rejects it
+      try {
+        const got = await getJSON(`${GAMMA}/markets?active=true&closed=false&order=${order}&ascending=false&limit=400${extra}`);
+        if (got.length) { ms = ms.concat(got); break; }
+      } catch (e) { console.log("picks: polymarket", e.message); }
+    }
   }
+  ms = [...new Map(ms.map((m) => [String(m.id), m])).values()];
   // markets must lock at least 4h after the freeze and settle more than 6h out
   const cands = ms.map((m) => arguable(m, now, { minLockMs: 4 * 3600e3 })).filter((c) => c && c.end > now + 6 * 3600e3);
   const chosen = choose(cands);
@@ -115,6 +124,7 @@ export async function freezeDay(D, { callClaude, okTx, langs }) {
   if (qs.length < 3) { // curated fallback so the game never shows dead markets: Bitcoin up or down by 6 a.m. tomorrow
     for (const [pair, name] of [["BTC-USD", "Bitcoin"], ["ETH-USD", "Ether"], ["SOL-USD", "Solana"]]) {
       if (qs.length >= 3) break;
+      if (qs.some((q) => new RegExp(name + "|" + pair.split("-")[0], "i").test(q.raw))) continue; // theme already picked
       try {
         const s = await getJSON(`https://api.exchange.coinbase.com/products/${pair}/ticker`);
         const base = +s.price;
@@ -154,7 +164,7 @@ export async function freezeDay(D, { callClaude, okTx, langs }) {
     }
   } catch (e) { console.log("picks: wording", e.message); }
   qs.forEach((q, i) => { q.id = "q" + (i + 1); q.res = null; if (!q.topic) q.topic = q.sports ? "Sports" : "World"; });
-  return { date: D, frozen: new Date().toISOString(), qs };
+  return { date: D, frozen: new Date().toISOString(), ver: 2, qs };
 }
 
 // ---------- settlement ----------
@@ -201,6 +211,8 @@ export class Picks {
   async today() {
     const D = pickDay();
     let rec = await this.day(D);
+    // a set frozen by an older picker version is re-picked once, but only if nobody has voted on it yet
+    if (rec && !rec.ver && ![...this.sql.exec(`SELECT 1 FROM pk_votes WHERE d = ? LIMIT 1`, D)].length) { await this.o.ctx.storage.delete("pk:" + D); rec = null; }
     if (rec) return rec;
     if (this.failedAt && Date.now() - this.failedAt < 5 * 60_000) return { date: D, qs: [] }; // sources down: retry in 5 min
     if (!this.freezing) this.freezing = (async () => {
