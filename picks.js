@@ -73,7 +73,8 @@ export function arguable(m, now = Date.now(), { minLockMs = 0, maxDays = 31 } = 
     league: sports && series ? series.split("-")[0].toUpperCase() : "", series: th >= 0 ? "theme" + th : series, ev: String(e.id || m.id),
     url: "https://polymarket.com/event/" + (e.slug || m.slug || ""), vol,
     // closest to a coin flip wins; settling within a week preferred; plain win/lose beats point spreads for casual readers
-    score: Math.abs(pct - 50) + Math.max(0, days - 7) * 1.5 + (m.sportsMarketType === "spreads" ? 6 : 0),
+    // "results tomorrow": each day past ~36h costs 2 points, past a week 1.5 more
+    score: Math.abs(pct - 50) + Math.max(0, days - 1.5) * 2 + Math.max(0, days - 7) * 1.5 + (m.sportsMarketType === "spreads" ? 6 : 0),
   };
 }
 
@@ -102,7 +103,7 @@ function plain(c) {
 }
 
 // ---------- freeze ----------
-export async function freezeDay(D, { callClaude, okTx, langs }) {
+export async function freezeDay(D, { callClaude, okTx, langs, recent = new Set() }) {
   const now = Date.now();
   const lo = new Date(now + 4 * 3600e3).toISOString(), hi = new Date(now + 31 * 864e5).toISOString();
   let ms = [];
@@ -117,9 +118,11 @@ export async function freezeDay(D, { callClaude, okTx, langs }) {
   }
   ms = [...new Map(ms.map((m) => [String(m.id), m])).values()];
   // markets must lock at least 4h after the freeze and settle more than 6h out
-  const cands = ms.map((m) => arguable(m, now, { minLockMs: 4 * 3600e3 })).filter((c) => c && c.end > now + 6 * 3600e3);
+  // no repeats: skip markets (and games) used in the last 3 days' sets
+  const cands = ms.map((m) => arguable(m, now, { minLockMs: 4 * 3600e3 }))
+    .filter((c) => c && c.end > now + 6 * 3600e3 && !recent.has(c.mid) && !recent.has(c.ev));
   const chosen = choose(cands);
-  const qs = chosen.map((c) => ({ src: "polymarket", mid: c.mid, url: c.url, kind: c.kind, sports: c.sports,
+  const qs = chosen.map((c) => ({ src: "polymarket", mid: c.mid, ev: c.ev, url: c.url, kind: c.kind, sports: c.sports,
     topic: c.league || "", pct: c.pct, lock: new Date(c.lock).toISOString(), ends: new Date(c.end).toISOString(), raw: c.question, title: c.title, o: c.o, ...plain(c) }));
   if (qs.length < 3) { // curated fallback so the game never shows dead markets: Bitcoin up or down by 6 a.m. tomorrow
     for (const [pair, name] of [["BTC-USD", "Bitcoin"], ["ETH-USD", "Ether"], ["SOL-USD", "Solana"]]) {
@@ -164,7 +167,7 @@ export async function freezeDay(D, { callClaude, okTx, langs }) {
     }
   } catch (e) { console.log("picks: wording", e.message); }
   qs.forEach((q, i) => { q.id = "q" + (i + 1); q.res = null; if (!q.topic) q.topic = q.sports ? "Sports" : "World"; });
-  return { date: D, frozen: new Date().toISOString(), ver: 2, qs };
+  return { date: D, frozen: new Date().toISOString(), ver: 3, qs };
 }
 
 // ---------- settlement ----------
@@ -212,12 +215,14 @@ export class Picks {
     const D = pickDay();
     let rec = await this.day(D);
     // a set frozen by an older picker version is re-picked once, but only if nobody has voted on it yet
-    if (rec && !rec.ver && ![...this.sql.exec(`SELECT 1 FROM pk_votes WHERE d = ? LIMIT 1`, D)].length) { await this.o.ctx.storage.delete("pk:" + D); rec = null; }
+    if (rec && (rec.ver || 0) < 3 && ![...this.sql.exec(`SELECT 1 FROM pk_votes WHERE d = ? LIMIT 1`, D)].length) { await this.o.ctx.storage.delete("pk:" + D); rec = null; }
     if (rec) return rec;
     if (this.failedAt && Date.now() - this.failedAt < 5 * 60_000) return { date: D, qs: [] }; // sources down: retry in 5 min
     if (!this.freezing) this.freezing = (async () => {
       try {
-        const r = await freezeDay(D, { callClaude: (s, u, n) => this.o.callClaude(s, u, n), okTx: this.o.okTx, langs: this.o.langs });
+        const recent = new Set();
+        for (let i = 1; i <= 3; i++) for (const q of (await this.day(addDays(D, -i)))?.qs || []) { if (q.mid) recent.add(q.mid); if (q.ev) recent.add(q.ev); }
+        const r = await freezeDay(D, { callClaude: (s, u, n) => this.o.callClaude(s, u, n), okTx: this.o.okTx, langs: this.o.langs, recent });
         if (r.qs.length) {
           await this.o.ctx.storage.put("pk:" + D, r);
           const days = (await this.o.ctx.storage.get("pk:days")) || [];
