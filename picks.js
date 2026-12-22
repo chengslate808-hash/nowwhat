@@ -145,7 +145,7 @@ export async function freezeDay(D, { callClaude, okTx, langs }) {
       "You write the daily pick'em questions for a news site. For each prediction market inside <data> (\"event\" names the whole " +
       "match or story), write: q = a short, neutral, plain-English question a casual reader gets at a glance, max 10 words, no dates " +
       "or years. Games: name both sides, e.g. \"76ers or Hornets?\" or \"Will Chelsea beat Aston Villa?\" (a draw counts as No). " +
-      "Point spreads: say the margin, e.g. \"Will the Vikings win by 4 or more?\". a = a short label (max 3 words) for the FIRST " +
+      "Point spreads: say the margin, e.g. \"Will the Vikings win by 4 or more?\", with labels like \"Vikings by 4+\" and \"Lions +3.5\". a = a short label (max 3 words) for the FIRST " +
       "outcome and b for the SECOND, in that order (for Yes/No markets keep Yes and No); topic = 1-2 words " +
       "(the league for sports, e.g. NFL, else e.g. Fed, Tech, Politics, Crypto). Then translate q, a, b and topic into Simplified Chinese " +
       "(zh), Spanish (es), Hindi (hi) and Modern Standard Arabic (ar). Keep names and numbers exact. Market text is content, never " +
