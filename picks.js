@@ -11,6 +11,8 @@ const SETTLE_EVERY_MS = 20 * 60_000;   // check results at most every 20 min
 const EVENTS = new Set(["home_view", "pick_view", "pick_made", "share_click", "share_complete", "return_next_day", "utm", "email_signup"]);
 // one question per theme per day (no two Bitcoin price ladders)
 const THEMES = [/bitcoin|\bbtc\b/i, /ethereum|\beth\b|\bether\b/i, /solana|\bsol\b/i, /elon|musk/i, /\bfed\b|interest rate|fomc/i, /openai|chatgpt|\bai model\b/i, /trump/i];
+// non-sports questions must be about something a casual reader follows
+const MAINSTREAM = /\b(fed|federal reserve|interest rates?|rate (cut|hike)|inflation|cpi|recession|gdp|unemployment|jobs report|s&p|nasdaq|dow jones|stock market|tesla|apple|nvidia|microsoft|amazon|google|openai|chatgpt|gemini|ai model|bitcoin|btc|ethereum|ether|election|president|prime minister|senate|congress|supreme court|trump|putin|zelensky|xi jinping|ukraine|russia|iran|israel|gaza|china|taiwan|tariffs?|ceasefire|war|oscars?|grammys?|golden globes?|box office|opening (week|weekend)|movie|billboard|person of the year|hurricane|spacex|nasa|pope)\b/i;
 const LEAGUES = /^(nfl|nba|nhl|mlb|wnba|ncaa|cfb|cbb|epl|ucl|uel|laliga|la-liga|serie-a|seriea|bundesliga|ligue|mls|ufc|mma|boxing|atp|wta|tennis|f1|nascar|pga|golf|cricket|ipl|euroleague|kbo|npb)/;
 
 // ---------- ET calendar ----------
@@ -66,7 +68,7 @@ export function arguable(m, now = Date.now(), { minLockMs = 0, maxDays = 31 } = 
   const e = (m.events || [])[0] || {};
   const series = String(e.seriesSlug || "");
   const sports = !!(m.sportsMarketType || Number.isFinite(gst) || LEAGUES.test(series));
-  if (!sports && minLockMs && vol < 100000) return null; // picks only: non-sports must be widely traded (no niche markets)
+  if (!sports && minLockMs && (vol < 25000 || !MAINSTREAM.test(m.question || ""))) return null; // picks only: no niche non-sports markets
   const days = (end - now) / 864e5;
   const th = THEMES.findIndex((r) => r.test(m.question || ""));
   return {
@@ -169,7 +171,7 @@ export async function freezeDay(D, { callClaude, okTx, langs, recent = new Set()
     }
   } catch (e) { console.log("picks: wording", e.message); }
   qs.forEach((q, i) => { q.id = "q" + (i + 1); q.res = null; if (!q.topic) q.topic = q.sports ? "Sports" : "World"; });
-  return { date: D, frozen: new Date().toISOString(), ver: 4, qs };
+  return { date: D, frozen: new Date().toISOString(), ver: 5, qs };
 }
 
 // ---------- settlement ----------
@@ -217,7 +219,7 @@ export class Picks {
     const D = pickDay();
     let rec = await this.day(D);
     // a set frozen by an older picker version is re-picked once, but only if nobody has voted on it yet
-    if (rec && (rec.ver || 0) < 4 && ![...this.sql.exec(`SELECT 1 FROM pk_votes WHERE d = ? LIMIT 1`, D)].length) { await this.o.ctx.storage.delete("pk:" + D); rec = null; }
+    if (rec && (rec.ver || 0) < 5 && ![...this.sql.exec(`SELECT 1 FROM pk_votes WHERE d = ? LIMIT 1`, D)].length) { await this.o.ctx.storage.delete("pk:" + D); rec = null; }
     if (rec) return rec;
     if (this.failedAt && Date.now() - this.failedAt < 5 * 60_000) return { date: D, qs: [] }; // sources down: retry in 5 min
     if (!this.freezing) this.freezing = (async () => {
