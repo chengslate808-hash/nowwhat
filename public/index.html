@@ -67,7 +67,7 @@ ol.news li::before{content:counter(n);font:600 20px/1.2 var(--serif);color:var(-
 .good a{font:600 17px/1.25 var(--serif);display:block}
 .good p{font-size:13.5px;color:var(--mut);line-height:1.45;margin-top:6px}.good small{display:block;font-size:12px;color:var(--mut);margin-top:6px;font-style:italic}
 /* today's picks */
-#picks{grid-column:1/-1}
+#picks{margin-bottom:28px}
 .pkstat{font-weight:400;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}.pkstat b{color:var(--tx);font-weight:700}
 .pksub{font-size:13px;color:var(--mut);margin:-6px 0 14px}.pksub a{color:var(--tx);text-decoration:underline;text-underline-offset:3px}
 .pkbanner{font-size:14px;padding:0 0 12px;margin-bottom:14px;border-bottom:1px solid var(--line)}.pkbanner b{font-weight:700}
@@ -123,15 +123,15 @@ footer .fl{font:700 22px var(--serif);display:block;margin-bottom:4px}
 <header class="mast"><div class="logo" dir="ltr"><a href="/" id="home">NowWhat</a></div></header>
 <div class="dateline"><span id="today"></span><span class="tag" data-t="tagline">the world, right now</span><span><span class="dot" id="dot" hidden></span><span data-t="updated">updated</span> <span id="upd">…</span></span></div>
 <section id="hero" hidden><div class="kicker" data-t="briefing">World briefing</div><p id="sum"></p><span class="mut"><span data-t="hero">AI-written from the stories below</span> · <span id="sumat"></span></span></section>
+<section id="picks" class="card" hidden><h2><span data-t="picks">Today's Picks</span><span class="pkstat" id="pkstat"></span></h2>
+    <p class="pksub" id="pksub"><span data-t="picksSub">3 questions. Tap a side. Results tomorrow.</span></p><div class="pkbanner" id="pkbanner" hidden></div>
+    <div class="pkgrid" id="pkgrid"></div>
+    <div class="pkfoot"><span><span data-t="brag">For bragging rights only — no money, no prizes.</span> <span data-t="oddsNote">Market odds from Polymarket, frozen at 6 a.m. ET.</span></span><button class="pkall" id="pkall" hidden></button><span class="pkmsg" id="pkmsg" role="status"></span></div></section>
 <tv-ticker-tape id="tape" theme="dark" transparent symbols="FOREXCOM:SPXUSD,FOREXCOM:NSXUSD,FOREXCOM:DJI,OANDA:JP225USD,OANDA:DE30EUR,OANDA:HK33HKD,OANDA:CN50USD,TVC:US10Y,OANDA:XAUUSD,TVC:USOIL,BITSTAMP:BTCUSD,BITSTAMP:ETHUSD"></tv-ticker-tape>
 <div class="ad" id="ad-top"><small data-t="ad">Advertisement</small></div>
 <div class="grid">
   <section class="card s5"><h2><span data-t="top5">Top 5 stories</span> <span data-t="bycov">by cross-outlet coverage</span></h2><ol class="news" id="news"></ol></section>
   <section class="card s7 col-rule"><h2><span data-t="map">Market map</span> <span class="tabs" id="maptabs"></span></h2><div id="map"></div><div class="mnote" data-t="mnote">Size = market cap · color = % change today · data by TradingView (delayed) · Japan: Nikkei 225 in the ticker above</div></section>
-  <section id="picks" class="card" hidden><h2><span data-t="picks">Today's Picks</span><span class="pkstat" id="pkstat"></span></h2>
-    <p class="pksub" id="pksub"><span data-t="picksSub">3 questions. Tap a side. Results tomorrow.</span></p><div class="pkbanner" id="pkbanner" hidden></div>
-    <div class="pkgrid" id="pkgrid"></div>
-    <div class="pkfoot"><span><span data-t="brag">For bragging rights only — no money, no prizes.</span> <span data-t="oddsNote">Market odds from Polymarket, frozen at 6 a.m. ET.</span></span><button class="pkall" id="pkall" hidden></button><span class="pkmsg" id="pkmsg" role="status"></span></div></section>
   <section id="goodcard" hidden><h2><span data-t="good">Good news today</span></h2><ol class="good" id="good"></ol></section>
   <div class="ad ad-mid" id="ad-mid"><small data-t="ad">Advertisement</small></div>
   <section class="card s4"><h2><span data-t="apps">Top apps · iPhone + Android</span> <span class="tabs" id="apptabs"></span></h2><ul class="list" id="apps"></ul></section>
