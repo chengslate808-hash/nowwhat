@@ -124,6 +124,7 @@ ol,ul{list-style:none}li{padding:12px 0;border-top:1px solid var(--line)}li:firs
 .st a{font-weight:600;text-decoration:none;font-size:19px;line-height:1.3}.st a:hover{text-decoration:underline}
 .good li,.brief li{padding:12px 0;border-top:1px solid var(--line)}.good li:first-child,.brief li:first-child{border:0}
 .good a{font-weight:600;text-decoration:none}.good p{color:var(--mut);font:14px/1.5 var(--sans);margin-top:4px}.good small,.brief .src{font:italic 12px var(--sans);color:var(--mut)}
+.pk li{padding:12px 0;border-top:1px solid var(--line)}.pk li:first-child{border:0}.pk span{font-weight:600}.pk b{font-weight:700}
 .brief b{display:block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}.brief .src a{color:var(--mut)}
 nav.pn{display:flex;justify-content:space-between;gap:12px;margin-top:32px;font:14px var(--sans)}footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);color:var(--mut);font:13px var(--sans)}`;
 
@@ -143,26 +144,39 @@ ${body}
 </body></html>`;
 }
 
-export function renderDay(lang, rec, days) {
+function picksHtml(lang, pk, t) {
+  if (!pk?.qs?.length) return "";
+  const L = (q, k) => (lang !== "en" && q.tr?.[lang]?.[k]) || q[k];
+  return `<h2>${esc(t("picks"))}</h2><ol class="pk">${pk.qs.map((q) => {
+    const n = pk.n?.[q.id] || [0, 0], tot = n[0] + n[1], pa = tot ? Math.round((n[0] / tot) * 100) : null;
+    const res = q.res === "void" ? esc(t("void")) : q.res ? `${esc(t("result"))}: <b dir="auto">${esc(L(q, q.res))}</b>` : esc(t("pending"));
+    return `<li><span dir="auto">${esc(L(q, "q"))}</span><div class="mut">${q.pct != null ? `${esc(t("market"))}: ${esc(L(q, "a"))} ${q.pct}% · ${esc(L(q, "b"))} ${100 - q.pct}%` : esc(t("noMarket"))}` +
+      `${pa != null ? ` · ${esc(t("crowd"))}: ${pa}% ${esc(L(q, "a"))} (${tot})` : ""} · ${res}</div></li>`;
+  }).join("")}</ol><p class="mut"><a href="${pre(lang)}/#picks">${esc(t("todayLink"))}</a></p>`;
+}
+
+export function renderDay(lang, rec, days, picks) {
   const t = tt(lang);
   const date = fmtDate(lang, rec.date);
   const title = t("dayTitle").replace("{date}", date);
   const path = `/day/${rec.date}`;
   const last = rec.summaries[rec.summaries.length - 1];
-  const lead = last ? pick(lang, last.tr, last.text) : "";
+  const lead = rec.brief ? pick(lang, rec.brief.tr, rec.brief.text) : last ? pick(lang, last.tr, last.text) : "";
   const stories = Object.entries(rec.stories || {}).map(([url, s]) => ({ url, ...s }))
     .sort((a, b) => b.cov - a.cov || a.first.localeCompare(b.first)).slice(0, 25);
   const idx = days.findIndex((d) => d.d === rec.date);
   const prev = idx > 0 ? days[idx - 1].d : null, next = idx >= 0 && idx < days.length - 1 ? days[idx + 1].d : null;
   const body = `<main><h1>${esc(title)}</h1>
-${lead ? `<h2>${esc(t("dayLead"))}</h2><p class="lead" id="lead">${esc(lead)}</p>` : ""}
-${rec.good?.items?.length ? `<h2>${esc(t("good"))}</h2><ol class="good">${goodHtml(lang, rec.good)}</ol>` : ""}
+${lead ? `<h2>${esc(t("dayLead"))}</h2><p class="lead" id="lead" dir="auto">${esc(lead)}</p>` : ""}
 <h2>${esc(t("dayStories"))}</h2><ol class="st">${stories.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" dir="auto">${esc(pick(lang, s.tr, s.t))}</a><div class="mut">${esc(s.src)} · ${s.cov} ${esc(t("outlets"))} · ${esc(fmtTime(lang, s.first))}</div></li>`).join("")}</ol>
+${picksHtml(lang, picks, t)}
+${rec.good?.items?.length ? `<h2>${esc(t("good"))}</h2><ol class="good">${goodHtml(lang, rec.good)}</ol>` : ""}
 ${rec.summaries.length > 1 ? `<h2>${esc(t("dayThrough"))}</h2><ul>${rec.summaries.slice(0, -1).map((x) => `<li><div class="mut">${esc(fmtTime(lang, x.at))}</div>${esc(pick(lang, x.tr, x.text))}</li>`).join("")}</ul>` : ""}
 <nav class="pn"><span>${prev ? `<a href="${pre(lang)}/day/${prev}">← ${esc(t("prev"))}</a>` : ""}</span><span>${next ? `<a href="${pre(lang)}/day/${next}">${esc(t("next"))} →</a>` : ""}</span></nav></main>`;
   const graph = { "@context": "https://schema.org", "@graph": [ORG, SITE, {
     "@type": "Article", "@id": BASE + pre(lang) + path, headline: title, description: lead || t("archiveDesc"), inLanguage: lang,
-    datePublished: rec.summaries[0]?.at || rec.date + "T00:00:00Z", dateModified: last?.at || rec.date + "T23:59:59Z",
+    datePublished: rec.summaries[0]?.at || rec.date + "T00:00:00Z", dateModified: [rec.brief?.at, last?.at].filter(Boolean).sort().pop() || rec.date + "T23:59:59Z",
+    articleBody: lead || undefined, wordCount: lead ? lead.split(/\s+/).length : undefined,
     author: { "@id": BASE + "/#org" }, publisher: { "@id": BASE + "/#org" }, image: BASE + "/og.png",
     mainEntityOfPage: BASE + pre(lang) + path, isPartOf: { "@id": BASE + "/#website" },
     speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "#lead"] },
