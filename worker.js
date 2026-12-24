@@ -499,6 +499,10 @@ async function weather(req, ctx) {
 const html = (body, status = 200, ttl = 300) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${ttl}` } });
 
 export default {
+  // hourly: makes sure today's picks are frozen at 6 a.m. ET even before the first visitor, and settles results
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(liveObj(env).fetch("https://live/pk/get?d=" + pickDay()).catch((e) => console.log("picks cron", e.message)));
+  },
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const p = url.pathname;

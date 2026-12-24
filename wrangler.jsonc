@@ -16,6 +16,8 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Live"] }],
   "observability": { "enabled": true },
+  // Today's Picks: every hour at :01 — freezes the day's 3 questions right after 6:00 a.m. ET and settles finished ones
+  "triggers": { "crons": ["1 * * * *"] },
   "workers_dev": true,
   "routes": [
     { "pattern": "nowwhat.today", "custom_domain": true },
@@ -28,6 +30,7 @@
       "name": "nowwhat-preview",
       "workers_dev": true,
       "routes": [],
+      "triggers": { "crons": [] },
       "durable_objects": { "bindings": [{ "name": "LIVE", "class_name": "Live" }] }
     }
   }

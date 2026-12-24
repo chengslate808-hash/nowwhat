@@ -297,7 +297,10 @@ export class Picks {
     if (p === "/pk/ev" && req.method === "POST") {
       if (this.limited("e" + ip, 120)) return json({ ok: false }, 429);
       let b; try { b = JSON.parse(await req.text()); } catch { return json({ ok: false }, 400); }
-      const e = String(b?.e || ""), k = String(b?.k || "").slice(0, 64);
+      const e = String(b?.e || "");
+      // u = the visitor's first-touch UTM (source/medium/campaign), kept in their browser and sent with every event
+      const u = String(b?.u || "").toLowerCase().replace(/[^a-z0-9_./-]/g, "").slice(0, 60);
+      const k = (String(b?.k || "").slice(0, 64) + (u ? "@" + u : "")).slice(0, 128);
       if (!EVENTS.has(e)) return json({ ok: false }, 400);
       this.sql.exec(`INSERT INTO pk_events(d, name, k, n) VALUES (?, ?, ?, 1) ON CONFLICT(d, name, k) DO UPDATE SET n = n + 1`, pickDay(), e, k);
       return json({ ok: true });
@@ -313,7 +316,13 @@ export class Picks {
       }
       out.forEach((r, i) => { const prev = out[i - 1]; if (prev?.pickers) r.d1_return = Math.round(((r.return_next_day || 0) / prev.pickers) * 100) + "%"; });
       const utm = [...this.sql.exec(`SELECT k, SUM(n) AS n FROM pk_events WHERE name = 'utm' GROUP BY k ORDER BY n DESC LIMIT 10`)];
-      return json({ days: out, utm });
+      // the same events split by where the visitor first came from (e.g. instagram/reel/pickem), last 14 days
+      const bySrc = {};
+      for (const r of this.sql.exec(`SELECT name, k, SUM(n) AS n FROM pk_events WHERE d >= ? AND name != 'utm' GROUP BY name, k`, addDays(cur, -13))) {
+        const src = String(r.k).includes("@") ? String(r.k).split("@").pop() : "direct";
+        (bySrc[src] ||= {})[r.name] = (bySrc[src][r.name] || 0) + r.n;
+      }
+      return json({ days: out, utm, bySource: bySrc });
     }
     return json({ error: "not found" }, 404);
   }

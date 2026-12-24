@@ -1,0 +1,14 @@
+{
+  "name": "NowWhat — the world, right now",
+  "short_name": "NowWhat",
+  "description": "The world in one page, plus Today's Picks: 3 questions a day. Call it, keep your streak.",
+  "start_url": "/?utm_source=pwa&utm_medium=homescreen#picks",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "icons": [
+    { "src": "/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
