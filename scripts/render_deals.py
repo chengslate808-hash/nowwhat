@@ -39,7 +39,6 @@ def link(u, label="Details"):
 GROUPS = [
     ("food", "Free food & restaurant deals", "National chains. Most need the chain's app or a promo code."),
     ("anyone", "Anyone can use", "Payment promos (PayPal, Paze, Apple Pay and more) that don't need a specific card."),
-    ("card", "Credit card offers", "Add the offer in your card's app before you pay. \"Targeted\" means not every cardholder gets it."),
 ]
 
 
@@ -47,7 +46,9 @@ def main():
     data = json.load(open(SRC))
     today = et_today()
     live = lambda x: not x.get("ends") or x["ends"] >= today.isoformat()
-    deals = sorted([d for d in data.get("deals", []) if live(d)], key=lambda d: d.get("ends") or "9999")
+    # NowDeals is for everyone: card-specific offers and points bonuses live in NowPerks, matched to the visitor's cards
+    deals = sorted([d for d in data.get("deals", []) if live(d) and d.get("kind") in ("food", "anyone")], key=lambda d: d.get("ends") or "9999")
+    n_card = sum(1 for d in data.get("deals", []) if live(d) and d.get("kind") == "card")
     bonuses = sorted([b for b in data.get("bonuses", []) if live(b)], key=lambda b: b.get("ends") or "9999")
     updated = datetime.strptime(data.get("updated", today.isoformat()), "%Y-%m-%d").date()
 
@@ -62,7 +63,7 @@ def main():
         g = [d for d in deals if d.get("kind") == k]
         if g:
             secs.append(f'<section class="grp" data-k="{k}"><h2>{e(title)} <span class="n">{len(g)}</span></h2><p class="sub">{e(sub)}</p><ol class="deals">{"".join(row(d) for d in g)}</ol></section>')
-    if bonuses:
+    if False:
         rows = "".join(
             f'<li class="deal"><div class="dmain"><div class="dt"><span class="name">{e(b.get("partner"))}</span><span class="chip">{e(b.get("program"))}</span></div>'
             f'<div class="how">{e(b.get("note"))}{" · " + e(b.get("ratio")) if b.get("ratio") else ""}{link(b.get("source"))}</div></div>'
@@ -73,18 +74,18 @@ def main():
 
     n_food = sum(d.get("kind") == "food" for d in deals)
     soon = [d for d in deals if d.get("ends") and (datetime.strptime(d["ends"], "%Y-%m-%d").date() - today).days <= 2]
-    title = "NowDeals — free food, promos and card offers you can use today"
-    desc = f"{len(deals)} live US deals as of {fmt(today)}: {n_food} free-food and restaurant deals at national chains, payment promos anyone can use, card offers and {len(bonuses)} points-transfer bonuses. Updated twice a week."
+    title = "NowDeals — free food and promos anyone can use today"
+    desc = f"{len(deals)} live US deals as of {fmt(today)}: {n_food} free-food and restaurant deals at national chains, plus payment promos anyone can use. No special card needed. Updated twice a week."
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": BASE + "/deals", "url": BASE + "/deals", "name": "NowDeals", "description": desc, "inLanguage": "en", "dateModified": updated.isoformat(),
-         "isPartOf": {"@id": BASE + "/#website"}, "about": "Restaurant deals, free food, payment promotions and credit card offers in the United States",
+         "isPartOf": {"@id": BASE + "/#website"}, "about": "Restaurant deals, free food and payment promotions in the United States",
          "mainEntity": {"@type": "ItemList", "numberOfItems": len(deals), "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "name": f'{d.get("title")} ({d.get("card") or ""}, {d.get("value") or ""})', **({"url": d["source"]} if str(d.get("source", "")).startswith("https://") else {})}
              for i, d in enumerate(deals[:40])]}},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NowWhat", "item": BASE + "/"},
                                                         {"@type": "ListItem", "position": 2, "name": "NowDeals", "item": BASE + "/deals"}]}]}
     chips = "".join(f'<button data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{lab}</button>' for k, lab in
-                    [("all", "All"), ("food", "Free food"), ("anyone", "Anyone can use"), ("card", "Card offers"), ("points", "Points bonuses")])
+                    [("all", "All"), ("food", "Free food"), ("anyone", "Anyone can use")])
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
@@ -117,11 +118,11 @@ h1{{font:700 clamp(34px,6vw,52px)/1.05 var(--serif);letter-spacing:-.02em;margin
 <div class="top"><a class="logo" href="/">NowWhat</a><nav class="nav"><a href="/">News</a><a href="/deals" class="on">NowDeals</a><a href="/perks">NowPerks</a></nav></div>
 <main>
 <h1>NowDeals</h1>
-<p class="lede">The best deals you can use today: free food at national chains, promos anyone can use, and credit card offers worth adding.</p>
+<p class="lede">The best deals you can use today: free food at national chains and promos anyone can use. No special credit card needed.</p>
 <p class="meta">{len(deals)} live deals{f" · {len(soon)} ending in the next 2 days" if soon else ""} · United States · updated {fmt(updated)}, expired deals removed hourly</p>
 <div class="filters" role="group" aria-label="Filter deals">{chips}</div>
 {"".join(secs)}
-<div class="callout"><b>Got a card with monthly credits?</b> NowPerks turns your cards into a checklist of every statement credit and its deadline, so you stop leaving money on the table. <a class="src" href="/perks">Open NowPerks →</a></div>
+<div class="callout"><b>Have a rewards credit card?</b> NowPerks shows {n_card} card offers and {len(bonuses)} points bonuses running now, matched to the cards you carry, plus every statement credit and its deadline. <a class="src" href="/perks">Open NowPerks →</a></div>
 </main>
 <footer>NowWhat isn't affiliated with any brand or card issuer listed here and isn't paid for these listings. Deals change fast: check the app, the offer terms or the linked source before you buy. Card offers usually have to be added in your card's app first. Not financial advice. · <a href="/">NowWhat</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a></footer>
 <script>
@@ -151,6 +152,11 @@ def perks():
     upd = datetime.strptime(p.get("updated", "2026-12-24"), "%Y-%m-%d").date()
     t = open(os.path.join(ROOT, "scripts", "perks_template.html")).read()
     t = t.replace("__STATIC__", "".join(blocks)).replace("__UPDATED__", upd.strftime("%b %-d, %Y"))
+    d = json.load(open(SRC))
+    today = et_today().isoformat()
+    live = lambda x: not x.get("ends") or x["ends"] >= today
+    p = dict(p, OFFERS=[x for x in d.get("deals", []) if x.get("kind") == "card" and live(x)],
+             BONUSES=[x for x in d.get("bonuses", []) if live(x)], OFFERS_UPDATED=d.get("updated"))
     t = t.replace("__DATA__", json.dumps(p, ensure_ascii=False).replace("</", "<\\/"))
     open(os.path.join(ROOT, "public", "perks.html"), "w").write(t)
     print(f"perks page: {len(p['CARDS'])} cards, {len(p['CREDITS'])} credits")

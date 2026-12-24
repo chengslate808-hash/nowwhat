@@ -42,6 +42,8 @@ h1{font:700 clamp(34px,6vw,52px)/1.05 var(--serif);letter-spacing:-.02em;margin:
 .btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 details{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}details summary{cursor:pointer;font-weight:700}details .inner{margin-top:10px}
 .all h3{font:700 14px var(--sans);margin:16px 0 4px}.all li{font-size:13.5px;color:var(--mut);margin:3px 0 3px 18px}.all li b{color:var(--tx);font-weight:600}
+.off{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.off .val{font:700 18px var(--serif);white-space:nowrap}.off .right{gap:4px}.chip.warn{color:var(--amb);border-color:var(--amb)}
+.offh{font:700 13px var(--sans);color:var(--mut);margin:14px 0 2px}
 .callout{border:1px solid var(--line);padding:14px 16px;margin-top:30px;font-size:14px}.callout b{font-family:var(--serif);font-size:17px}.src{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--mut);line-height:1.6}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -52,10 +54,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="top"><a class="logo" href="/">NowWhat</a><nav class="nav"><a href="/">News</a><a href="/deals">NowDeals</a><a href="/perks" class="on">NowPerks</a></nav></div>
 <main>
 <h1>NowPerks</h1>
-<p class="lede">Your credit cards pay you back only if you remember to use the credits. Pick your cards and get every statement credit as one checklist, sorted by deadline.</p>
+<p class="lede">Your credit cards pay you back only if you remember to use them. Pick your cards and see the offers and points bonuses running now, plus every statement credit as one checklist, sorted by deadline.</p>
 <p class="meta">Free · no sign-up · your picks and checkmarks stay in this browser only · credit terms checked __UPDATED__</p>
 
 <section class="sec" aria-label="Your cards"><h2>Your cards</h2><p class="sub">Tap every card you carry.</p><div class="picker" id="picker"></div></section>
+
+<section class="sec" id="offersSec" hidden><h2>Offers for your cards <span class="n" id="offersN"></span></h2><p class="sub" id="offersSub"></p><div id="offersOut"></div></section>
 
 <section class="summary" id="summary" hidden>
   <div><div class="k">Unused this cycle</div><div class="v" id="sumUnused">—</div><div class="s" id="sumUnusedN"></div></div>
@@ -90,7 +94,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 <details class="all"><summary>Every credit we track, by card</summary><div class="inner">__STATIC__</div></details>
 
-<div class="callout"><b>Free food and promos today?</b> NowDeals lists the best deals you can use right now, from free fries to card offers worth adding. <a class="src" href="/deals">Open NowDeals →</a></div>
+<div class="callout"><b>Free food and promos today?</b> NowDeals lists the best deals anyone can use right now, no special card needed. <a class="src" href="/deals">Open NowDeals →</a></div>
 </main>
 <footer>Credit terms as published by the card issuers; issuers change credits often, so confirm enrollment in each card's app. Amounts are maximums. NowPerks doesn't connect to any bank account and isn't affiliated with any issuer. Not financial advice. · <a href="/">NowWhat</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a></footer>
 
@@ -196,6 +200,26 @@ $("restoreBtn").onclick=()=>{const msg=$("backupMsg");
   try{const d=JSON.parse(decodeURIComponent(escape(atob($("restoreBox").value.trim()))));if(!Array.isArray(d.cards))throw 0;
     S.cards=d.cards.filter(id=>CARDS[id]);S.anniv=d.anniv||{};S.checks=d.checks||{};S.custom=Array.isArray(d.custom)?d.custom:[];save();renderPicker();render();msg.textContent="Restored.";}
   catch(err){msg.textContent="That code didn't work. Copy the whole code and try again.";}};
+// ---- offers + points bonuses for the picked cards (from the NowDeals feed) ----
+const OFF=P.OFFERS||[],BON=P.BONUSES||[];
+const OFFER_CARDS={"amex plat":["amexplat"],"amex gold":["amexgold"],"amex":["amexplat","amexgold"],"sapphire":["csr","csp"],"reserve":["csr"],"chase":["csr","csp","united","cff","cfu","inkp"],"freedom":["cff","cfu"],"ink":["inkp"],"united":["united"],"venture x":["ventx"],"capital one":["ventx"]};
+const PROG_CARDS={"Amex Membership Rewards":["amexplat","amexgold"],"Chase Ultimate Rewards":["csr","csp","inkp","cff","cfu"],"Capital One Miles":["ventx"]};
+const offerCards=o=>{const l=String(o.card||"").toLowerCase();const out=new Set();for(const[k,v]of Object.entries(OFFER_CARDS))if(l.includes(k))v.forEach(x=>out.add(x));return[...out];};
+const endTxt=s=>{if(!validISO(s))return'<span class="pill">Ongoing</span>';const left=days(today,parseISO(s));return'<span class="pill '+(left<=2?"red":left<=7?"amber":"")+'">'+(left===0?"Ends today":left===1?"Ends tomorrow":"Ends "+fmt(parseISO(s)))+'</span>';};
+const srcA=u=>/^https:\/\//.test(u||"")?' <a class="src" href="'+esc(u)+'" target="_blank" rel="noopener nofollow">Details →</a>':'';
+function renderOffers(){
+  const mine=S.cards.length?S.cards:null;
+  const o=OFF.filter(x=>!mine||offerCards(x).some(c=>mine.includes(c)));
+  const b=BON.filter(x=>!mine||(PROG_CARDS[x.program]||[]).some(c=>mine.includes(c)));
+  $("offersSec").hidden=!(o.length||b.length)&&!mine;
+  $("offersN").textContent=(o.length+b.length)?(o.length+b.length)+" live":"";
+  $("offersSub").textContent=mine?"Running now for the cards you picked. Card offers only pay out if you add them in your card's app first; \"Targeted\" ones may not be in your account.":"Pick your cards above to see only the offers that apply to you.";
+  let h="";
+  if(o.length)h+='<div class="offh">Card offers</div>'+o.map(x=>'<div class="off"><div style="min-width:0"><div class="t"><span class="name">'+esc(x.title)+'</span>'+(x.card?'<span class="chip">'+esc(x.card)+'</span>':'')+(x.targeted?'<span class="chip warn">Targeted</span>':'')+'</div><div class="how">'+esc(x.how||"")+srcA(x.source)+'</div></div><div class="right"><span class="val">'+esc(x.value||"")+'</span>'+endTxt(x.ends)+'</div></div>').join("");
+  if(b.length)h+='<div class="offh">Points transfer bonuses</div>'+b.map(x=>'<div class="off"><div style="min-width:0"><div class="t"><span class="name">'+esc(x.partner)+'</span><span class="chip">'+esc(x.program)+'</span></div><div class="how">'+esc(x.note||"")+(x.ratio?" · "+esc(x.ratio):"")+srcA(x.source)+'</div></div><div class="right"><span class="val">+'+esc(x.bonus)+'%</span>'+endTxt(x.ends)+'</div></div>').join("");
+  if(mine&&!h)h='<p class="empty">No offers or points bonuses running for your cards right now. Offers refresh twice a week.</p>';
+  $("offersOut").innerHTML=h;}
+const _render=render;render=function(){_render();renderOffers();};
 renderPicker();render();
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e1a3477b0d094818bdf91bd6df95ac94"}'></script>
