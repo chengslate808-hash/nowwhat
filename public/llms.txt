@@ -5,12 +5,14 @@
 ## Pages
 - [Live front page (English)](https://nowwhat.today/): top 5 stories, AI summary of the moment, markets, trends
 - [中文](https://nowwhat.today/zh/) · [Español](https://nowwhat.today/es/) · [हिन्दी](https://nowwhat.today/hi/) · [العربية](https://nowwhat.today/ar/)
-- [Daily archive](https://nowwhat.today/day/): one page per day (UTC) with the day's AI summary and its biggest stories, e.g. https://nowwhat.today/day/2026-11-21
+- [Today's Picks](https://nowwhat.today/#picks): a free daily 3-question pick'em (sports and news) built from Polymarket prediction markets. A new set freezes at 6 a.m. US Eastern; votes are anonymous; results settle when the events end. Each day's set has a share page at https://nowwhat.today/pick/YYYY-MM-DD
+- [Daily archive](https://nowwhat.today/day/): one page per day (UTC) that answers "what happened in the world on <date>": a 5-sentence brief of the day, its biggest stories with outlet counts, and that day's Picks with results, e.g. https://nowwhat.today/day/2026-12-24
 - [RSS feed of daily summaries](https://nowwhat.today/feed.xml)
 - [About & FAQ](https://nowwhat.today/about)
 
 ## Machine-readable data
 - [Live JSON](https://nowwhat.today/api/live): current top stories (with source URLs and outlet counts), AI summary with translations, prediction-market odds. Refreshed every 30 seconds.
+- [Picks JSON](https://nowwhat.today/api/picks): today's 3 Picks questions with market odds and results; add ?d=YYYY-MM-DD for a past day.
 - [Hourly JSON](https://nowwhat.today/data.json): top apps (iPhone + Android), most-read Wikipedia articles.
 
 ## How stories are ranked
