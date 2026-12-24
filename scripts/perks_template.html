@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NowPerks — every credit card statement credit and its deadline, in one checklist</title>
+<meta name="description" content="Pick your cards (Amex Platinum, Amex Gold, Chase Sapphire Reserve and Preferred, Venture X and more) and get a checklist of every statement credit, sorted by deadline. Free, no sign-up, saved only in your browser.">
+<link rel="canonical" href="https://nowwhat.today/perks"><meta name="theme-color" content="#121212">
+<meta property="og:title" content="NowPerks — use every card credit before it expires"><meta property="og:description" content="A free checklist of every statement credit on your cards, sorted by deadline."><meta property="og:url" content="https://nowwhat.today/perks"><meta property="og:type" content="website"><meta property="og:image" content="https://nowwhat.today/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon-180.png"><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Newsreader";src:url(/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Franklin";src:url(/fonts/franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#121212;--tx:#ececea;--mut:#9b9b97;--line:#2e2e2c;--rule:#ececea;--acc:#ff6b5e;--up:#46c27a;--amb:#e8b44a;--serif:"Newsreader",Georgia,serif;--sans:"Franklin","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--tx);font:15px/1.5 var(--sans);max-width:900px;margin:auto;padding:0 20px 40px;-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+.top{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding:14px 0 10px;border-bottom:3px double var(--rule)}
+.logo{font:700 28px/1 var(--serif);letter-spacing:-.02em;text-decoration:none}.nav{display:flex;gap:16px;font-size:14px;margin-inline-start:auto}.nav a{color:var(--mut);text-decoration:none}.nav a.on{color:var(--tx);font-weight:600}
+h1{font:700 clamp(34px,6vw,52px)/1.05 var(--serif);letter-spacing:-.02em;margin:26px 0 8px}.lede{font:400 19px/1.4 var(--serif);max-width:62ch}.meta{font-size:13px;color:var(--mut);margin:10px 0 0}
+.sec{border-top:2px solid var(--rule);padding-top:10px;margin-top:26px}.sec>h2{font:700 16px var(--sans);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}.sec>h2 .n{font-weight:400;font-size:13px;color:var(--mut)}
+.sub{font-size:13px;color:var(--mut);margin:2px 0 10px}
+.picker{display:flex;flex-wrap:wrap;gap:8px}.pick{border:1px solid var(--line);background:none;padding:8px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.pick .fee{color:var(--mut);font-weight:400;margin-inline-start:6px;font-size:12px}.pick[aria-pressed="true"]{background:var(--tx);color:var(--bg);border-color:var(--tx)}.pick[aria-pressed="true"] .fee{color:var(--bg);opacity:.7}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.summary>div{position:relative;min-width:0}.summary>div+div::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:-16px;border-inline-start:1px solid var(--line)}
+.k{font-size:12px;color:var(--mut)}.v{font:700 28px/1.2 var(--serif);font-variant-numeric:tabular-nums}.s{font-size:12.5px;color:var(--mut)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px}
+.seg{display:flex;gap:6px}.seg button{border:1px solid var(--line);background:none;padding:6px 12px;cursor:pointer;font-size:13px;font-weight:600;color:var(--mut)}.seg button[aria-pressed="true"]{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.toggle{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center;cursor:pointer}
+.group{margin-top:22px}.group h3{font:700 14px var(--sans);display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--rule);padding-bottom:6px}.group h3 .fee{font-weight:400;color:var(--mut);font-size:12px}
+.row{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
+.row input[type=checkbox]{width:19px;height:19px;margin-top:3px;accent-color:var(--up);cursor:pointer}
+.t{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}.name{font:600 17px/1.3 var(--serif)}
+.chip{font-size:11px;font-weight:600;color:var(--mut);border:1px solid var(--line);padding:1px 7px;white-space:nowrap}
+.how{font-size:13.5px;color:var(--mut);margin-top:3px}.cyc{font-size:12px;color:var(--mut);margin-top:4px;font-variant-numeric:tabular-nums}
+.right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right}.amt{font:700 18px var(--serif);font-variant-numeric:tabular-nums}
+.pill{font-size:12px;color:var(--mut);white-space:nowrap}.pill.red{color:var(--acc);font-weight:600}.pill.amber{color:var(--amb)}.pill.ok{color:var(--up)}
+.row.used .name,.row.used .amt{text-decoration:line-through;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);padding:10px 0;border-bottom:1px solid var(--line)}
+.linkbtn{border:0;background:none;color:var(--tx);text-decoration:underline;cursor:pointer;font-size:12px;padding:0}
+.empty{color:var(--mut);padding:16px 0;border-bottom:1px solid var(--line)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fields label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;min-width:0}
+.fields input,.fields select,textarea{font-size:14px;padding:8px 10px;border:1px solid var(--line);background:#1a1a1a;width:100%}
+.btn{border:1px solid var(--tx);background:var(--tx);color:var(--bg);padding:9px 14px;cursor:pointer;font-weight:600;font-size:13px;justify-self:start}.btn.ghost{background:none;color:var(--tx)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+details{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}details summary{cursor:pointer;font-weight:700}details .inner{margin-top:10px}
+.all h3{font:700 14px var(--sans);margin:16px 0 4px}.all li{font-size:13.5px;color:var(--mut);margin:3px 0 3px 18px}.all li b{color:var(--tx);font-weight:600}
+.callout{border:1px solid var(--line);padding:14px 16px;margin-top:30px;font-size:14px}.callout b{font-family:var(--serif);font-size:17px}.src{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--mut);line-height:1.6}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:600px){body{padding:0 16px 32px}.summary{grid-template-columns:1fr;row-gap:12px}.summary>div+div::before{display:none}.fields{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nowwhat.today/perks","url":"https://nowwhat.today/perks","name":"NowPerks","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free checklist of every credit card statement credit (Amex Platinum, Amex Gold, Chase Sapphire Reserve, Sapphire Preferred, Capital One Venture X and more), sorted by deadline. Saved only in your browser.","isPartOf":{"@id":"https://nowwhat.today/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NowWhat","item":"https://nowwhat.today/"},{"@type":"ListItem","position":2,"name":"NowPerks","item":"https://nowwhat.today/perks"}]}]}</script>
+</head><body>
+<div class="top"><a class="logo" href="/">NowWhat</a><nav class="nav"><a href="/">News</a><a href="/deals">NowDeals</a><a href="/perks" class="on">NowPerks</a></nav></div>
+<main>
+<h1>NowPerks</h1>
+<p class="lede">Your credit cards pay you back only if you remember to use the credits. Pick your cards and get every statement credit as one checklist, sorted by deadline.</p>
+<p class="meta">Free · no sign-up · your picks and checkmarks stay in this browser only · credit terms checked __UPDATED__</p>
+
+<section class="sec" aria-label="Your cards"><h2>Your cards</h2><p class="sub">Tap every card you carry.</p><div class="picker" id="picker"></div></section>
+
+<section class="summary" id="summary" hidden>
+  <div><div class="k">Unused this cycle</div><div class="v" id="sumUnused">—</div><div class="s" id="sumUnusedN"></div></div>
+  <div><div class="k">Expiring in 14 days</div><div class="v" id="sumSoon">—</div><div class="s" id="sumSoonN"></div></div>
+  <div><div class="k">Next deadline</div><div class="v" id="sumNext">—</div><div class="s" id="sumNextN"></div></div>
+</section>
+<div class="bar" id="bar" hidden>
+  <div class="seg" role="group" aria-label="View"><button id="vDeadline" aria-pressed="true">By deadline</button><button id="vCard" aria-pressed="false">By card</button></div>
+  <label class="toggle" for="hideUsed"><input type="checkbox" id="hideUsed"> Hide used</label>
+</div>
+<div id="out"></div>
+
+<section class="sec" id="annPanel" hidden><h2>Card open dates</h2><p class="sub">Some credits reset on the day you opened the card, not January 1. Enter the open date (any year works).</p><div class="fields" id="annFields"></div></section>
+
+<details><summary>Add your own credit</summary><div class="inner">
+  <p class="sub">Card not listed, or a perk we missed? Add it and it joins your checklist.</p>
+  <form id="customForm" class="fields">
+    <label for="cCard">Card<input id="cCard" required placeholder="e.g. Citi Strata Elite" maxlength="60"></label>
+    <label for="cName">Credit<input id="cName" required placeholder="e.g. Splurge credit" maxlength="80"></label>
+    <label for="cAmt">Amount per cycle ($)<input id="cAmt" type="number" min="0" step="0.01" placeholder="200"></label>
+    <label for="cCycle">Resets<select id="cCycle"><option value="month">Every month</option><option value="quarter">Every quarter</option><option value="half">Every 6 months (Jun 30 / Dec 31)</option><option value="year" selected>Every year (Dec 31)</option><option value="anniv">Every card anniversary</option><option value="date">On a specific date</option></select></label>
+    <label for="cDate">Date (anniversary or deadline)<input id="cDate" type="date"></label>
+    <label for="cHow">How to use it (optional)<input id="cHow" maxlength="140" placeholder="e.g. Book through the card's travel portal"></label>
+    <button class="btn" type="submit">Add credit</button>
+  </form></div></details>
+
+<details><summary>Move your setup to another device</summary><div class="inner">
+  <p class="sub">Everything lives in this browser. Copy your backup code, then paste it into NowPerks on your other phone or computer.</p>
+  <div class="btns"><button class="btn ghost" id="copyBackup" type="button">Copy backup code</button></div>
+  <textarea id="restoreBox" rows="3" placeholder="Paste a backup code here" aria-label="Backup code" style="margin-top:8px"></textarea>
+  <div class="btns"><button class="btn ghost" id="restoreBtn" type="button">Restore</button><span class="sub" id="backupMsg" role="status"></span></div></div></details>
+
+<details class="all"><summary>Every credit we track, by card</summary><div class="inner">__STATIC__</div></details>
+
+<div class="callout"><b>Free food and promos today?</b> NowDeals lists the best deals you can use right now, from free fries to card offers worth adding. <a class="src" href="/deals">Open NowDeals →</a></div>
+</main>
+<footer>Credit terms as published by the card issuers; issuers change credits often, so confirm enrollment in each card's app. Amounts are maximums. NowPerks doesn't connect to any bank account and isn't affiliated with any issuer. Not financial advice. · <a href="/">NowWhat</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a></footer>
+
+<script type="application/json" id="perksData">__DATA__</script>
+<script>
+const P=JSON.parse(document.getElementById('perksData').textContent),CARDS=P.CARDS,CARD_NOTES=P.CARD_NOTES||{},CREDITS=P.CREDITS;
+const $=id=>document.getElementById(id);
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const today=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());})();
+const fmt=d=>MON[d.getMonth()]+" "+d.getDate()+(d.getFullYear()!==today.getFullYear()?", "+d.getFullYear():"");
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const parseISO=s=>{const [y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d);};
+const validISO=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
+const days=(a,b)=>Math.round((b-a)/86400000);
+const money=n=>n==null||n===""?"":"$"+(Number.isInteger(n)?n.toLocaleString():Number(n).toFixed(2));
+const esc=s=>String(s??"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const KEY="nw-perks.v1";
+let S={cards:[],anniv:{},checks:{},custom:[],view:"deadline",hideUsed:false};
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function allCredits(){
+  const custom=S.custom.map(c=>({id:c.id,card:"custom:"+c.card,cardLabel:c.card,name:c.name,amt:c.amt,cycle:c.cycle==="date"?"once":c.cycle,deadline:c.cycle==="date"?c.date:null,annDate:c.cycle==="anniv"?c.date:null,how:c.how||"",custom:true}));
+  return CREDITS.filter(c=>S.cards.includes(c.card)).concat(custom);}
+const cardLabel=c=>c.custom?c.cardLabel:CARDS[c.card].short;
+function cycleFor(c){
+  const y=today.getFullYear(),m=today.getMonth();
+  if(c.cycle==="month")return{key:y+"-"+String(m+1).padStart(2,"0"),end:new Date(y,m+1,0),label:MON[m]+" "+y};
+  if(c.cycle==="quarter"){const q=Math.floor(m/3);return{key:y+"-Q"+(q+1),end:new Date(y,q*3+3,0),label:"Q"+(q+1)+" "+y};}
+  if(c.cycle==="half"){const h=m<6?0:1;return{key:y+"-H"+(h+1),end:new Date(y,h?12:6,0),label:(h?"Jul–Dec ":"Jan–Jun ")+y};}
+  if(c.cycle==="year")return{key:String(y),end:new Date(y,11,31),label:"Calendar "+y};
+  if(c.cycle==="qact"){let q=Math.floor(m/3),yy=y;let end=new Date(yy,q*3+2,14);if(end<today){q++;if(q>3){q=0;yy++;}end=new Date(yy,q*3+2,14);}return{key:yy+"-Q"+(q+1),end,label:"Q"+(q+1)+" "+yy+" categories"};}
+  if(c.cycle==="once")return{key:"once",end:validISO(c.deadline)?parseISO(c.deadline):null,label:c.every||"One-time"};
+  if(c.cycle==="anniv"){
+    const a=c.custom?c.annDate:S.anniv[c.card];if(!validISO(a))return{key:null,end:null,label:"Card-year credit",needsDate:true};
+    const o=parseISO(a);let start=new Date(y,o.getMonth(),o.getDate());if(start>today)start=new Date(y-1,o.getMonth(),o.getDate());
+    const next=new Date(start.getFullYear()+1,o.getMonth(),o.getDate());const end=new Date(next.getFullYear(),next.getMonth(),next.getDate()-1);
+    return{key:"A"+iso(start),end,label:"Card year "+fmt(start)+" – "+fmt(end)};}
+  return{key:null,end:null,label:""};}
+const amountFor=c=>(c.decAmt&&today.getMonth()===11)?c.decAmt:c.amt;
+function rowsData(){return allCredits().map(c=>{const cy=cycleFor(c);const k=cy.key?c.id+"__"+cy.key:null;const used=!!(k&&S.checks[k]);const left=cy.end?days(today,cy.end):null;return{c,cy,k,used,left,amt:amountFor(c)};});}
+function pill(r){
+  if(r.used)return'<span class="pill ok">Used</span>';
+  if(r.cy.needsDate)return'<span class="pill amber">Add open date</span>';
+  if(r.left==null)return'<span class="pill">No deadline</span>';
+  if(r.left<0)return'<span class="pill">Expired</span>';
+  const cls=r.left<=7?"red":r.left<=21?"amber":"";
+  return'<span class="pill '+cls+'">'+(r.left===0?"Ends today":r.left===1?"1 day left":r.left+" days left")+'</span>';}
+function rowHTML(r,showCard){
+  const end=r.cy.end?"Ends "+fmt(r.cy.end)+" · ":"";
+  return'<div class="row'+(r.used?' used':'')+'"><input type="checkbox" data-key="'+esc(r.k||"")+'"'+(r.used?' checked':'')+(r.k?'':' disabled')+' aria-label="Used: '+esc(r.c.name)+'">'+
+    '<div style="min-width:0"><div class="t"><span class="name">'+esc(r.c.name)+'</span>'+(showCard?'<span class="chip">'+esc(cardLabel(r.c))+'</span>':'')+'</div>'+
+    (r.c.how?'<div class="how">'+esc(r.c.how)+'</div>':'')+'<div class="cyc">'+end+esc(r.cy.label)+(r.c.custom?' · <button class="linkbtn" data-del="'+esc(r.c.id)+'">Remove</button>':'')+'</div></div>'+
+    '<div class="right"><span class="amt">'+money(r.amt)+'</span>'+pill(r)+'</div></div>';}
+function renderPicker(){
+  $("picker").innerHTML=Object.entries(CARDS).map(([id,c])=>'<button class="pick" data-card="'+id+'" aria-pressed="'+S.cards.includes(id)+'">'+esc(c.name)+'<span class="fee">'+esc(c.fee)+'/yr</span></button>').join("");
+  const annCards=S.cards.filter(id=>CREDITS.some(c=>c.card===id&&c.cycle==="anniv"));
+  $("annPanel").hidden=!annCards.length;
+  $("annFields").innerHTML=annCards.map(id=>'<label for="ann-'+id+'">'+esc(CARDS[id].name)+'<input type="date" id="ann-'+id+'" data-ann="'+id+'" value="'+esc(S.anniv[id]||"")+'"></label>').join("");}
+function render(){
+  const rows=rowsData(),has=rows.length>0;
+  $("summary").hidden=!has;$("bar").hidden=!has;
+  const open=rows.filter(r=>!r.used&&r.k&&r.amt&&(r.left==null||r.left>=0));
+  const soon=open.filter(r=>r.left!=null&&r.left<=14);
+  $("sumUnused").textContent=money(Math.round(open.reduce((s,r)=>s+Number(r.amt),0)));
+  $("sumUnusedN").textContent=open.length+" credits still open";
+  $("sumSoon").textContent=money(Math.round(soon.reduce((s,r)=>s+Number(r.amt),0)));
+  $("sumSoonN").textContent=soon.length?soon.length+" credits, use them first":"Nothing urgent";
+  const nxt=rows.filter(r=>!r.used&&r.left!=null&&r.left>=0).sort((a,b)=>a.left-b.left)[0];
+  $("sumNext").textContent=nxt?fmt(nxt.cy.end):"—";$("sumNextN").textContent=nxt?nxt.c.name:"";
+  const vis=rows.filter(r=>!(S.hideUsed&&r.used));let html="";
+  if(!has)html='<p class="empty">Pick a card above and its credits show up here, sorted by deadline. Example: Amex Gold adds a $10 monthly dining credit, $10 Uber Cash, $7 Dunkin\' and $50 Resy every six months.</p>';
+  else if(S.view==="deadline"){
+    const order=r=>r.used?1e6:(r.cy.needsDate?5e5:(r.left==null?9e5:r.left));
+    vis.sort((a,b)=>order(a)-order(b)||(b.amt||0)-(a.amt||0));
+    const thisMonth=r=>r.left!=null&&r.cy.end.getMonth()===today.getMonth()&&r.cy.end.getFullYear()===today.getFullYear();
+    for(const[t,fn]of[["Ends this month",r=>!r.used&&thisMonth(r)],["Later",r=>!r.used&&!thisMonth(r)],["Used this cycle",r=>r.used]]){
+      const g=vis.filter(fn);if(!g.length)continue;
+      html+='<section class="group"><h3>'+t+'<span class="fee">'+g.length+'</span></h3>'+g.map(r=>rowHTML(r,true)).join("")+'</section>';}
+  }else{
+    const ids=[...S.cards.filter(id=>CARDS[id]),...new Set(S.custom.map(c=>"custom:"+c.card))];
+    for(const id of ids){
+      const g=vis.filter(r=>r.c.card===id).sort((a,b)=>(a.used-b.used)||((a.left??9e5)-(b.left??9e5)));
+      const isCustom=id.startsWith("custom:"),nm=isCustom?id.slice(7):CARDS[id].name;
+      html+='<section class="group"><h3>'+esc(nm)+'<span class="fee">'+(isCustom?"Custom":esc(CARDS[id].fee)+"/yr")+'</span></h3>'+
+        (CARD_NOTES[id]?'<div class="note">'+esc(CARD_NOTES[id])+'</div>':'')+(g.length?g.map(r=>rowHTML(r,false)).join(""):(CARD_NOTES[id]?'':'<p class="empty">Nothing to track.</p>'))+'</section>';}}
+  $("out").innerHTML=html;
+  $("vDeadline").setAttribute("aria-pressed",S.view==="deadline");$("vCard").setAttribute("aria-pressed",S.view==="card");$("hideUsed").checked=S.hideUsed;}
+$("picker").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(!b)return;const id=b.dataset.card;S.cards=S.cards.includes(id)?S.cards.filter(x=>x!==id):[...S.cards,id];save();renderPicker();render();});
+$("annFields").addEventListener("change",e=>{const el=e.target;if(!el.dataset.ann)return;S.anniv[el.dataset.ann]=el.value;save();render();});
+$("out").addEventListener("change",e=>{const el=e.target;if(!el.matches("input[type=checkbox]")||!el.dataset.key)return;if(el.checked)S.checks[el.dataset.key]=new Date().toISOString().slice(0,10);else delete S.checks[el.dataset.key];save();render();});
+$("out").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;S.custom=S.custom.filter(c=>c.id!==b.dataset.del);save();render();});
+$("vDeadline").onclick=()=>{S.view="deadline";save();render();};$("vCard").onclick=()=>{S.view="card";save();render();};
+$("hideUsed").onchange=e=>{S.hideUsed=e.target.checked;save();render();};
+$("customForm").addEventListener("submit",e=>{e.preventDefault();const v=id=>$(id).value.trim();const cycle=v("cCycle"),date=v("cDate");
+  if((cycle==="anniv"||cycle==="date")&&!validISO(date)){$("cDate").setCustomValidity("Add the date for this credit");$("cDate").reportValidity();return;}
+  $("cDate").setCustomValidity("");const amt=v("cAmt")===""?null:Math.max(0,Number(v("cAmt")));
+  S.custom.push({id:"c"+Date.now().toString(36),card:v("cCard"),name:v("cName"),amt,cycle,date,how:v("cHow")});save();e.target.reset();$("cCycle").value="year";render();});
+$("cDate").addEventListener("input",e=>e.target.setCustomValidity(""));
+$("copyBackup").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify({cards:S.cards,anniv:S.anniv,checks:S.checks,custom:S.custom}))));
+  const box=$("restoreBox"),msg=$("backupMsg"),fb=()=>{box.value=code;box.select();msg.textContent="Code is in the box. Copy it from there.";};
+  try{navigator.clipboard.writeText(code).then(()=>{msg.textContent="Backup code copied.";},fb);}catch(err){fb();}};
+$("restoreBtn").onclick=()=>{const msg=$("backupMsg");
+  try{const d=JSON.parse(decodeURIComponent(escape(atob($("restoreBox").value.trim()))));if(!Array.isArray(d.cards))throw 0;
+    S.cards=d.cards.filter(id=>CARDS[id]);S.anniv=d.anniv||{};S.checks=d.checks||{};S.custom=Array.isArray(d.custom)?d.custom:[];save();renderPicker();render();msg.textContent="Restored.";}
+  catch(err){msg.textContent="That code didn't work. Copy the whole code and try again.";}};
+renderPicker();render();
+</script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e1a3477b0d094818bdf91bd6df95ac94"}'></script>
+</body></html>

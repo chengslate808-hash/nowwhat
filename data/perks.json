@@ -1,0 +1,428 @@
+{
+ "CARDS": {
+  "amexplat": {
+   "name": "Amex Platinum",
+   "short": "Amex Plat",
+   "fee": "$895"
+  },
+  "amexgold": {
+   "name": "Amex Gold",
+   "short": "Amex Gold",
+   "fee": "$325"
+  },
+  "csr": {
+   "name": "Chase Sapphire Reserve",
+   "short": "Reserve",
+   "fee": "$795"
+  },
+  "csp": {
+   "name": "Chase Sapphire Preferred",
+   "short": "Sapphire Pref",
+   "fee": "$95"
+  },
+  "united": {
+   "name": "Chase United Explorer",
+   "short": "United",
+   "fee": "$150"
+  },
+  "cff": {
+   "name": "Chase Freedom Flex",
+   "short": "Freedom Flex",
+   "fee": "$0"
+  },
+  "cfu": {
+   "name": "Chase Freedom Unlimited",
+   "short": "Freedom Unl",
+   "fee": "$0"
+  },
+  "inkp": {
+   "name": "Chase Ink Business Preferred",
+   "short": "Ink Pref",
+   "fee": "$95"
+  },
+  "ventx": {
+   "name": "Capital One Venture X",
+   "short": "Venture X",
+   "fee": "$395"
+  }
+ },
+ "CARD_NOTES": {
+  "cfu": "No statement credits. 3% on dining and drugstores, 1.5% on everything else. Move the points to a Sapphire or Ink Preferred to transfer them.",
+  "cff": "5% back on rotating categories each quarter, but only if you activate them in the Chase app by the 14th of the quarter's last month.",
+  "inkp": "3x on the first $150,000 a year in travel, shipping, internet/cable/phone, and social or search ads."
+ },
+ "CREDITS": [
+  {
+   "id": "plat-uber",
+   "card": "amexplat",
+   "name": "Uber Cash",
+   "amt": 15,
+   "decAmt": 35,
+   "cycle": "month",
+   "how": "Loads in the Uber app when the Platinum is a payment method. Rides or Uber Eats in the US."
+  },
+  {
+   "id": "plat-digital",
+   "card": "amexplat",
+   "name": "Digital entertainment",
+   "amt": 25,
+   "cycle": "month",
+   "how": "Enroll, then pay Disney+, Hulu, ESPN+, Peacock, Paramount+, YouTube Premium, NYT or WSJ with the card."
+  },
+  {
+   "id": "plat-walmart",
+   "card": "amexplat",
+   "name": "Walmart+ membership",
+   "amt": 12.95,
+   "cycle": "month",
+   "how": "Pay the monthly Walmart+ membership with the Platinum."
+  },
+  {
+   "id": "plat-resy",
+   "card": "amexplat",
+   "name": "Resy dining",
+   "amt": 100,
+   "cycle": "quarter",
+   "how": "Enroll, then pay at US restaurants listed on Resy."
+  },
+  {
+   "id": "plat-lulu",
+   "card": "amexplat",
+   "name": "lululemon",
+   "amt": 75,
+   "cycle": "quarter",
+   "how": "Enroll. lululemon stores or lululemon.com only."
+  },
+  {
+   "id": "plat-hotel",
+   "card": "amexplat",
+   "name": "Hotel (FHR / Hotel Collection)",
+   "amt": 300,
+   "cycle": "half",
+   "how": "Prepaid Fine Hotels + Resorts or The Hotel Collection booking through Amex Travel."
+  },
+  {
+   "id": "plat-airline",
+   "card": "amexplat",
+   "name": "Airline fee credit",
+   "amt": 200,
+   "cycle": "year",
+   "how": "Pick one airline at americanexpress.com/airlinechoice. Covers bag and seat fees, not tickets."
+  },
+  {
+   "id": "plat-equinox",
+   "card": "amexplat",
+   "name": "Equinox",
+   "amt": 300,
+   "cycle": "year",
+   "how": "Enroll. Equinox club membership or the Equinox+ app."
+  },
+  {
+   "id": "plat-clear",
+   "card": "amexplat",
+   "name": "CLEAR Plus",
+   "amt": 209,
+   "cycle": "year",
+   "how": "Pay the CLEAR Plus membership with the card."
+  },
+  {
+   "id": "plat-oura",
+   "card": "amexplat",
+   "name": "Oura Ring",
+   "amt": 200,
+   "cycle": "year",
+   "how": "Buy a ring at ouraring.com. The membership fee doesn't count."
+  },
+  {
+   "id": "plat-uberone",
+   "card": "amexplat",
+   "name": "Uber One membership",
+   "amt": 120,
+   "cycle": "year",
+   "how": "Pay Uber One (monthly or annual) with the Platinum."
+  },
+  {
+   "id": "plat-ge",
+   "card": "amexplat",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "every": "Every 4–4.5 years",
+   "how": "Pay the application fee with the card."
+  },
+  {
+   "id": "gold-dining",
+   "card": "amexgold",
+   "name": "Dining credit",
+   "amt": 10,
+   "cycle": "month",
+   "how": "Enroll, then pay at Grubhub/Seamless, Five Guys, The Cheesecake Factory, Buffalo Wild Wings or Wonder."
+  },
+  {
+   "id": "gold-uber",
+   "card": "amexgold",
+   "name": "Uber Cash",
+   "amt": 10,
+   "cycle": "month",
+   "how": "Add the Gold card in the Uber app. US rides or Uber Eats."
+  },
+  {
+   "id": "gold-dunkin",
+   "card": "amexgold",
+   "name": "Dunkin'",
+   "amt": 7,
+   "cycle": "month",
+   "how": "Enroll, then pay at US Dunkin' locations."
+  },
+  {
+   "id": "gold-resy",
+   "card": "amexgold",
+   "name": "Resy dining",
+   "amt": 50,
+   "cycle": "half",
+   "how": "Enroll, then pay at US restaurants listed on Resy."
+  },
+  {
+   "id": "gold-hotel",
+   "card": "amexgold",
+   "name": "Hotel Collection credit",
+   "amt": 100,
+   "cycle": "once",
+   "every": "Per 2+ night booking",
+   "how": "Book 2+ nights at The Hotel Collection through Amex Travel for a $100 on-property credit."
+  },
+  {
+   "id": "csr-travel",
+   "card": "csr",
+   "name": "Travel credit",
+   "amt": 300,
+   "cycle": "anniv",
+   "how": "Automatic on any travel purchase: flights, hotels, Uber, parking, transit."
+  },
+  {
+   "id": "csr-edit",
+   "card": "csr",
+   "name": "The Edit hotel credit",
+   "amt": 500,
+   "cycle": "year",
+   "how": "Up to $250 back on each prepaid 2+ night stay from The Edit in Chase Travel."
+  },
+  {
+   "id": "csr-dining",
+   "card": "csr",
+   "name": "Exclusive Tables dining",
+   "amt": 150,
+   "cycle": "half",
+   "how": "Dine at Sapphire Reserve Exclusive Tables restaurants booked through OpenTable."
+  },
+  {
+   "id": "csr-stubhub",
+   "card": "csr",
+   "name": "StubHub / viagogo",
+   "amt": 150,
+   "cycle": "half",
+   "how": "Activate in the Chase app, then buy tickets on StubHub. Runs through 2027."
+  },
+  {
+   "id": "csr-doordash",
+   "card": "csr",
+   "name": "DoorDash promos",
+   "amt": 35,
+   "cycle": "month",
+   "how": "$15 off one order plus two $10 off non-restaurant orders. Needs DashPass on this card."
+  },
+  {
+   "id": "csr-lyft",
+   "card": "csr",
+   "name": "Lyft",
+   "amt": 10,
+   "cycle": "month",
+   "how": "Add the card in the Lyft app and ride. Runs through Sep 2027."
+  },
+  {
+   "id": "csr-peloton",
+   "card": "csr",
+   "name": "Peloton membership",
+   "amt": 10,
+   "cycle": "month",
+   "how": "Activate in the Chase app, then sign up through Peloton's Chase page."
+  },
+  {
+   "id": "csr-apple",
+   "card": "csr",
+   "name": "Activate Apple TV+ and Apple Music",
+   "amt": null,
+   "cycle": "once",
+   "deadline": "2027-06-22",
+   "how": "One-time activation in the Chase app for 12+ months free."
+  },
+  {
+   "id": "csr-dashpass",
+   "card": "csr",
+   "name": "Activate DashPass",
+   "amt": null,
+   "cycle": "once",
+   "deadline": "2029-12-31",
+   "how": "Add the card in DoorDash and activate."
+  },
+  {
+   "id": "csr-ge",
+   "card": "csr",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "every": "Every 4 years",
+   "how": "Pay the application fee with the card."
+  },
+  {
+   "id": "csp-hotel",
+   "card": "csp",
+   "name": "Chase Travel hotel credit",
+   "amt": 100,
+   "cycle": "anniv",
+   "how": "Book a hotel through Chase Travel with the card."
+  },
+  {
+   "id": "csp-dd",
+   "card": "csp",
+   "name": "DoorDash $10 off",
+   "amt": 10,
+   "cycle": "month",
+   "how": "One $10 promo a month on non-restaurant orders. Needs DashPass on this card."
+  },
+  {
+   "id": "csp-appletv",
+   "card": "csp",
+   "name": "Activate free Apple TV+",
+   "amt": null,
+   "cycle": "once",
+   "deadline": "2026-12-31",
+   "how": "Activate by Dec 31, 2026 for at least 12 months free."
+  },
+  {
+   "id": "csp-dashpass",
+   "card": "csp",
+   "name": "Activate DashPass",
+   "amt": null,
+   "cycle": "once",
+   "deadline": "2029-12-31",
+   "how": "Add the card in DoorDash and activate."
+  },
+  {
+   "id": "csp-ge",
+   "card": "csp",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "every": "Every 4 years",
+   "how": "Pay the application fee with the card."
+  },
+  {
+   "id": "ua-ride",
+   "card": "united",
+   "name": "Rideshare",
+   "amt": 5,
+   "cycle": "month",
+   "how": "Enroll each year, then pay for Uber/Lyft rides with the card."
+  },
+  {
+   "id": "ua-instacart",
+   "card": "united",
+   "name": "Instacart",
+   "amt": 10,
+   "cycle": "month",
+   "how": "Needs an Instacart+ membership. Order with the card."
+  },
+  {
+   "id": "ua-hotels",
+   "card": "united",
+   "name": "United Hotels",
+   "amt": 100,
+   "cycle": "anniv",
+   "how": "$50 back on each of your first two prepaid stays booked through United Hotels."
+  },
+  {
+   "id": "ua-jsx",
+   "card": "united",
+   "name": "JSX flights",
+   "amt": 100,
+   "cycle": "anniv",
+   "how": "Book JSX directly with the card."
+  },
+  {
+   "id": "ua-avis",
+   "card": "united",
+   "name": "Avis / Budget",
+   "amt": 50,
+   "cycle": "anniv",
+   "how": "$25 back on each of your first two rentals of 2+ days booked through United's car site."
+  },
+  {
+   "id": "ua-club",
+   "card": "united",
+   "name": "2 United Club passes",
+   "amt": null,
+   "cycle": "anniv",
+   "how": "Passes post on your anniversary. Use them before the next ones arrive."
+  },
+  {
+   "id": "ua-10k",
+   "card": "united",
+   "name": "$100 travel credit at $10k spend",
+   "amt": 100,
+   "cycle": "year",
+   "how": "Spend $10,000 on the card this calendar year."
+  },
+  {
+   "id": "ua-ge",
+   "card": "united",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "every": "Every 4 years",
+   "how": "Pay the application fee with the card."
+  },
+  {
+   "id": "cff-activate",
+   "card": "cff",
+   "name": "Activate this quarter's 5% categories",
+   "amt": null,
+   "cycle": "qact",
+   "how": "Tap Activate in the Chase app. Purchases earlier in the quarter still count once activated."
+  },
+  {
+   "id": "ink-phone",
+   "card": "inkp",
+   "name": "Pay the cell phone bill on Ink",
+   "amt": null,
+   "cycle": "month",
+   "how": "Unlocks up to $1,000 per claim of phone protection, plus 3x points."
+  },
+  {
+   "id": "vx-travel",
+   "card": "ventx",
+   "name": "Capital One Travel credit",
+   "amt": 300,
+   "cycle": "anniv",
+   "how": "Book flights, hotels or cars through Capital One Travel."
+  },
+  {
+   "id": "vx-miles",
+   "card": "ventx",
+   "name": "10,000 anniversary miles",
+   "amt": null,
+   "cycle": "anniv",
+   "how": "Posts automatically each card anniversary. Worth about $100 in travel."
+  },
+  {
+   "id": "vx-ge",
+   "card": "ventx",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "every": "Every 4 years",
+   "how": "Pay the application fee with the card."
+  }
+ ],
+ "updated": "2026-12-24"
+}

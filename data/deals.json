@@ -1,0 +1,166 @@
+{
+ "updated": "2026-12-24",
+ "region": "US",
+ "deals": [
+  {
+   "title": "Use Apple Pay three times, get $10 back",
+   "card": "Amex Plat",
+   "value": "$10",
+   "ends": "2026-12-31",
+   "how": "Add the offer in the Amex app, then make three Apple Pay purchases with the card.",
+   "targeted": true,
+   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
+   "kind": "card"
+  },
+  {
+   "title": "Best Buy: $25 back on $250",
+   "card": "Amex Plat",
+   "value": "$25",
+   "ends": "2026-12-31",
+   "how": "Add the offer in the Amex app before buying.",
+   "targeted": true,
+   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
+   "kind": "card"
+  },
+  {
+   "title": "$50 back on a $500+ Fine Hotels + Resorts stay",
+   "card": "Amex Plat",
+   "value": "$50",
+   "ends": "2026-12-31",
+   "how": "Add the offer in the Amex app. Stacks with the $300 hotel credit.",
+   "targeted": true,
+   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
+   "kind": "card"
+  },
+  {
+   "title": "McDonald's app: $5 back on $15 (3 times)",
+   "card": "Amex Plat",
+   "value": "$15",
+   "ends": "2026-12-31",
+   "how": "Add the offer in the Amex app, then pay in the McDonald's app with that card.",
+   "targeted": true,
+   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
+   "kind": "card"
+  },
+  {
+   "title": "Walmart.com: $20 off $60 (twice) or 25% back up to $25",
+   "card": "Amex Plat",
+   "value": "$40",
+   "ends": "2026-12-31",
+   "how": "Add the offer in the Amex app, then check out on Walmart.com with the Platinum.",
+   "targeted": true,
+   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
+   "kind": "card"
+  },
+  {
+   "title": "Chase Offers: DirecTV, $50 back on $100 (twice)",
+   "card": "Chase",
+   "value": "$100",
+   "ends": "2026-12-31",
+   "how": "Add it in the Chase app under Chase Offers before paying.",
+   "targeted": true,
+   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
+   "kind": "card"
+  },
+  {
+   "title": "10x points checking out with Paze",
+   "card": "Sapphire / Freedom",
+   "value": "10x",
+   "ends": "2026-12-31",
+   "how": "Pay with Paze at participating online stores using your Sapphire Preferred or Freedom Unlimited.",
+   "targeted": false,
+   "source": "https://milesbeyondborders.com/paze-chase-guide/",
+   "kind": "card"
+  },
+  {
+   "title": "Chase Travel: $100 back on $600",
+   "card": "Sapphire",
+   "value": "$100",
+   "ends": "2026-12-31",
+   "how": "Check the Sapphire Preferred offers page; book $600+ through Chase Travel.",
+   "targeted": true,
+   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
+   "kind": "card"
+  },
+  {
+   "title": "Chase Offers: YouTube TV, $20 back on $39.99",
+   "card": "Chase",
+   "value": "$20",
+   "ends": "2026-12-31",
+   "how": "Add it in the Chase app under Chase Offers.",
+   "targeted": true,
+   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
+   "kind": "card"
+  },
+  {
+   "title": "Free medium fries with a $1+ purchase, once a week",
+   "card": "McDonald's",
+   "value": "Free item",
+   "ends": "2026-12-31",
+   "how": "Order in the McDonald's app and spend at least $1.",
+   "targeted": false,
+   "source": "https://thefreebieguy.com/cheap-tuesday-food-deals/",
+   "kind": "food"
+  },
+  {
+   "title": "$3 Personal Pan Pizza, Tuesdays",
+   "card": "Pizza Hut",
+   "value": "$3",
+   "ends": null,
+   "how": "Order online or in the Pizza Hut app on a Tuesday.",
+   "targeted": false,
+   "source": "https://thefreebieguy.com/cheap-tuesday-food-deals/",
+   "kind": "food"
+  },
+  {
+   "title": "Free 6-piece wings with $10+ order, Mondays",
+   "card": "Popeyes",
+   "value": "Free item",
+   "ends": "2027-01-04",
+   "how": "Order online or in the Popeyes app on a Monday.",
+   "targeted": false,
+   "source": "https://sporked.com/article/every-fast-food-deal-this-week-9/",
+   "kind": "food"
+  },
+  {
+   "title": "Free ShackBurger, Chicken Shack or 6-pc bites with $10+ order, Sundays",
+   "card": "Shake Shack",
+   "value": "Free item",
+   "ends": "2026-12-27",
+   "how": "Code SHACKSUNDAY in the app, online or at the kiosk.",
+   "targeted": false,
+   "source": "https://sporked.com/article/every-fast-food-deal-this-week-9/",
+   "kind": "food"
+  },
+  {
+   "title": "Second Footlong half off, 4 PM to close (all day weekends)",
+   "card": "Subway",
+   "value": "BOGO 50%",
+   "ends": null,
+   "how": "Code BOGO50 online or in the app.",
+   "targeted": false,
+   "source": "https://sporked.com/article/every-fast-food-deal-this-week-9/",
+   "kind": "food"
+  }
+ ],
+ "bonuses": [
+  {
+   "program": "Capital One Miles",
+   "partner": "Copa ConnectMiles",
+   "bonus": 30,
+   "ratio": "1:0.975",
+   "ends": "2026-12-31",
+   "note": "Low value for NYC flyers even with the bonus; Frequent Miler lists it as ending Dec 1, so confirm in the Capital One portal first.",
+   "source": "https://awardwallet.com/news/credit-card-transfer-bonuses/"
+  },
+  {
+   "program": "Chase Ultimate Rewards",
+   "partner": "Virgin Atlantic Flying Club",
+   "bonus": 40,
+   "ratio": "1:1.4",
+   "ends": "2026-12-30",
+   "note": "Best bonus this month: Virgin miles book Delta One from JFK to Europe and ANA business class from JFK to Tokyo at low rates.",
+   "source": "https://frequentmiler.com/current-point-transfer-bonuses/"
+  }
+ ]
+}

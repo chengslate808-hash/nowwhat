@@ -25,6 +25,8 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}              # e.g. https://nowwhat.today (used to read last hour's data)
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: NowDeals + NowPerks pages (drops expired deals)
+        run: python3 scripts/render_deals.py
       - name: Today's Picks - freeze at 6 a.m. ET + draw share images
         run: pip install --quiet pillow && python scripts/pick_cards.py
         env:

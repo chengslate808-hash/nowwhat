@@ -215,6 +215,8 @@ export function renderSitemap(days) {
   for (const l of LANGS) add(pre(l) + "/day/", now, "hourly", "0.7");
   for (const d of [...days].reverse()) for (const l of LANGS) add(`${pre(l)}/day/${d.d}`, d.at || d.d, "daily", "0.6");
   urls.push(`<url><loc>${BASE}/about</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>`);
+  urls.push(`<url><loc>${BASE}/deals</loc><lastmod>${now.slice(0, 10)}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>`);
+  urls.push(`<url><loc>${BASE}/perks</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.join("")}</urlset>`;
 }
 
