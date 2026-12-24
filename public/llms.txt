@@ -9,7 +9,6 @@
 - [Daily archive](https://nowwhat.today/day/): one page per day (UTC) that answers "what happened in the world on <date>": a 5-sentence brief of the day, its biggest stories with outlet counts, and that day's Picks with results, e.g. https://nowwhat.today/day/2026-12-24
 - [RSS feed of daily summaries](https://nowwhat.today/feed.xml)
 - [About & FAQ](https://nowwhat.today/about)
-- [Today's Picks](https://nowwhat.today/#picks): a free daily game with 3 arguable prediction-market questions (frozen 6 a.m. ET), market odds vs. the NowWhat crowd, results the next day; each day also has a share page like https://nowwhat.today/pick/2026-12-22
 - [NowDeals](https://nowwhat.today/deals): live US deals you can use today (free food at national chains, payment promos anyone can use, credit card offers, points transfer bonuses), each with end date and source link; refreshed twice a week, expired deals removed hourly
 - [NowPerks](https://nowwhat.today/perks): free checklist of credit card statement credits (Amex Platinum/Gold, Chase Sapphire Reserve/Preferred, Capital One Venture X and more) with reset dates and how to use each
 
