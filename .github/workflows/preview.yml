@@ -26,6 +26,8 @@ jobs:
         run: curl -sf https://nowwhat.today/data.json -o public/data.json || echo '{}' > public/data.json
       - name: NowDeals + NowPerks pages
         run: python3 scripts/render_deals.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Deploy the preview worker
         run: npx --yes wrangler@4 deploy --env preview
       - name: Give the preview the AI key (first run only)

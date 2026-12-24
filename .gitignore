@@ -7,3 +7,6 @@ public/cards/
 public/data.json
 public/deals.html
 public/perks.html
+public/deals-*.html
+public/perks-*.html
+public/i18n/

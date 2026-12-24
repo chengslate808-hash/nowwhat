@@ -595,6 +595,7 @@ export default {
         return rec ? html(renderDay(lang, rec, days, picks)) : html(renderNotFound(lang), 404, 60);
       });
     }
+    if (m && (rest === "/deals" || rest === "/perks")) return env.ASSETS.fetch(new Request(url.origin + rest + "-" + lang, req)); // /zh/deals -> deals-zh.html
     if (m) return env.ASSETS.fetch(new Request(url.origin + rest, req)); // e.g. /es/privacy.html -> /privacy.html
     return env.ASSETS.fetch(req);
   },

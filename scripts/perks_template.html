@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NowPerks — every credit card statement credit and its deadline, in one checklist</title>
-<meta name="description" content="Pick your cards (Amex Platinum, Amex Gold, Chase Sapphire Reserve and Preferred, Venture X and more) and get a checklist of every statement credit, sorted by deadline. Free, no sign-up, saved only in your browser.">
-<link rel="canonical" href="https://nowwhat.today/perks"><meta name="theme-color" content="#121212">
-<meta property="og:title" content="NowPerks — use every card credit before it expires"><meta property="og:description" content="A free checklist of every statement credit on your cards, sorted by deadline."><meta property="og:url" content="https://nowwhat.today/perks"><meta property="og:type" content="website"><meta property="og:image" content="https://nowwhat.today/og.png"><meta name="twitter:card" content="summary_large_image">
+<html lang="__LANG__" dir="__DIR__"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{p_title}}</title>
+<meta name="description" content="{{p_desc}}">__ALTERNATES__
+<link rel="canonical" href="__CANON__"><meta name="theme-color" content="#121212">
+<meta property="og:title" content="{{p_title}}"><meta property="og:description" content="{{p_desc}}"><meta property="og:url" content="__CANON__"><meta property="og:type" content="website"><meta property="og:image" content="https://nowwhat.today/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon-180.png"><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Newsreader";src:url(/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
@@ -44,6 +44,7 @@ details{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}detail
 .all h3{font:700 14px var(--sans);margin:16px 0 4px}.all li{font-size:13.5px;color:var(--mut);margin:3px 0 3px 18px}.all li b{color:var(--tx);font-weight:600}
 .off{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.off .val{font:700 18px var(--serif);white-space:nowrap}.off .right{gap:4px}.chip.warn{color:var(--amb);border-color:var(--amb)}
 .offh{font:700 13px var(--sans);color:var(--mut);margin:14px 0 2px}
+.langs{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:8px}.langs a{color:var(--mut);text-decoration:none}.langs a.on{color:var(--tx);font-weight:600}
 .callout{border:1px solid var(--line);padding:14px 16px;margin-top:30px;font-size:14px}.callout b{font-family:var(--serif);font-size:17px}.src{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--mut);line-height:1.6}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -51,60 +52,62 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://nowwhat.today/perks","url":"https://nowwhat.today/perks","name":"NowPerks","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free checklist of every credit card statement credit (Amex Platinum, Amex Gold, Chase Sapphire Reserve, Sapphire Preferred, Capital One Venture X and more), sorted by deadline. Saved only in your browser.","isPartOf":{"@id":"https://nowwhat.today/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NowWhat","item":"https://nowwhat.today/"},{"@type":"ListItem","position":2,"name":"NowPerks","item":"https://nowwhat.today/perks"}]}]}</script>
 </head><body>
-<div class="top"><a class="logo" href="/">NowWhat</a><nav class="nav"><a href="/">News</a><a href="/deals">NowDeals</a><a href="/perks" class="on">NowPerks</a></nav></div>
+<div class="top"><a class="logo" href="__PRE__/" dir="ltr">NowWhat</a><nav class="nav"><a href="__PRE__/">{{nav_news}}</a><a href="__PRE__/deals">NowDeals</a><a href="__PRE__/perks" class="on">NowPerks</a></nav></div><nav class="langs" aria-label="Language">__LANGS__</nav>
 <main>
 <h1>NowPerks</h1>
-<p class="lede">Your credit cards pay you back only if you remember to use them. Pick your cards and see the offers and points bonuses running now, plus every statement credit as one checklist, sorted by deadline.</p>
-<p class="meta">Free · no sign-up · your picks and checkmarks stay in this browser only · credit terms checked __UPDATED__</p>
+<p class="lede">{{p_lede}}</p>
+<p class="meta">{{p_meta}}</p>
 
-<section class="sec" aria-label="Your cards"><h2>Your cards</h2><p class="sub">Tap every card you carry.</p><div class="picker" id="picker"></div></section>
+<section class="sec" aria-label="{{your_cards}}"><h2>{{your_cards}}</h2><p class="sub">{{tap_cards}}</p><div class="picker" id="picker"></div></section>
 
-<section class="sec" id="offersSec" hidden><h2>Offers for your cards <span class="n" id="offersN"></span></h2><p class="sub" id="offersSub"></p><div id="offersOut"></div></section>
+<section class="sec" id="offersSec" hidden><h2>{{offers_h}} <span class="n" id="offersN"></span></h2><p class="sub" id="offersSub"></p><div id="offersOut"></div></section>
 
 <section class="summary" id="summary" hidden>
-  <div><div class="k">Unused this cycle</div><div class="v" id="sumUnused">—</div><div class="s" id="sumUnusedN"></div></div>
-  <div><div class="k">Expiring in 14 days</div><div class="v" id="sumSoon">—</div><div class="s" id="sumSoonN"></div></div>
-  <div><div class="k">Next deadline</div><div class="v" id="sumNext">—</div><div class="s" id="sumNextN"></div></div>
+  <div><div class="k">{{unused}}</div><div class="v" id="sumUnused">—</div><div class="s" id="sumUnusedN"></div></div>
+  <div><div class="k">{{soon14}}</div><div class="v" id="sumSoon">—</div><div class="s" id="sumSoonN"></div></div>
+  <div><div class="k">{{next_dl}}</div><div class="v" id="sumNext">—</div><div class="s" id="sumNextN"></div></div>
 </section>
 <div class="bar" id="bar" hidden>
-  <div class="seg" role="group" aria-label="View"><button id="vDeadline" aria-pressed="true">By deadline</button><button id="vCard" aria-pressed="false">By card</button></div>
-  <label class="toggle" for="hideUsed"><input type="checkbox" id="hideUsed"> Hide used</label>
+  <div class="seg" role="group"><button id="vDeadline" aria-pressed="true">{{by_deadline}}</button><button id="vCard" aria-pressed="false">{{by_card}}</button></div>
+  <label class="toggle" for="hideUsed"><input type="checkbox" id="hideUsed"> {{hide_used}}</label>
 </div>
 <div id="out"></div>
 
-<section class="sec" id="annPanel" hidden><h2>Card open dates</h2><p class="sub">Some credits reset on the day you opened the card, not January 1. Enter the open date (any year works).</p><div class="fields" id="annFields"></div></section>
+<section class="sec" id="annPanel" hidden><h2>{{open_dates_h}}</h2><p class="sub">{{open_dates_sub}}</p><div class="fields" id="annFields"></div></section>
 
-<details><summary>Add your own credit</summary><div class="inner">
-  <p class="sub">Card not listed, or a perk we missed? Add it and it joins your checklist.</p>
+<details><summary>{{add_own}}</summary><div class="inner">
+  <p class="sub">{{add_own_sub}}</p>
   <form id="customForm" class="fields">
-    <label for="cCard">Card<input id="cCard" required placeholder="e.g. Citi Strata Elite" maxlength="60"></label>
-    <label for="cName">Credit<input id="cName" required placeholder="e.g. Splurge credit" maxlength="80"></label>
-    <label for="cAmt">Amount per cycle ($)<input id="cAmt" type="number" min="0" step="0.01" placeholder="200"></label>
-    <label for="cCycle">Resets<select id="cCycle"><option value="month">Every month</option><option value="quarter">Every quarter</option><option value="half">Every 6 months (Jun 30 / Dec 31)</option><option value="year" selected>Every year (Dec 31)</option><option value="anniv">Every card anniversary</option><option value="date">On a specific date</option></select></label>
-    <label for="cDate">Date (anniversary or deadline)<input id="cDate" type="date"></label>
-    <label for="cHow">How to use it (optional)<input id="cHow" maxlength="140" placeholder="e.g. Book through the card's travel portal"></label>
-    <button class="btn" type="submit">Add credit</button>
+    <label for="cCard">{{f_card}}<input id="cCard" required placeholder="{{ph_card}}" maxlength="60"></label>
+    <label for="cName">{{f_credit}}<input id="cName" required placeholder="{{ph_credit}}" maxlength="80"></label>
+    <label for="cAmt">{{f_amt}}<input id="cAmt" type="number" min="0" step="0.01" placeholder="200"></label>
+    <label for="cCycle">{{f_resets}}<select id="cCycle"><option value="month">{{r_month}}</option><option value="quarter">{{r_quarter}}</option><option value="half">{{r_half}}</option><option value="year" selected>{{r_year}}</option><option value="anniv">{{r_anniv}}</option><option value="date">{{r_date}}</option></select></label>
+    <label for="cDate">{{f_date}}<input id="cDate" type="date"></label>
+    <label for="cHow">{{f_how}}<input id="cHow" maxlength="140" placeholder="{{ph_how}}"></label>
+    <button class="btn" type="submit">{{add_btn}}</button>
   </form></div></details>
 
-<details><summary>Move your setup to another device</summary><div class="inner">
-  <p class="sub">Everything lives in this browser. Copy your backup code, then paste it into NowPerks on your other phone or computer.</p>
-  <div class="btns"><button class="btn ghost" id="copyBackup" type="button">Copy backup code</button></div>
-  <textarea id="restoreBox" rows="3" placeholder="Paste a backup code here" aria-label="Backup code" style="margin-top:8px"></textarea>
-  <div class="btns"><button class="btn ghost" id="restoreBtn" type="button">Restore</button><span class="sub" id="backupMsg" role="status"></span></div></div></details>
+<details><summary>{{move_h}}</summary><div class="inner">
+  <p class="sub">{{move_sub}}</p>
+  <div class="btns"><button class="btn ghost" id="copyBackup" type="button">{{copy_backup}}</button></div>
+  <textarea id="restoreBox" rows="3" placeholder="{{paste}}" aria-label="{{paste}}" style="margin-top:8px"></textarea>
+  <div class="btns"><button class="btn ghost" id="restoreBtn" type="button">{{restore}}</button><span class="sub" id="backupMsg" role="status"></span></div></div></details>
 
-<details class="all"><summary>Every credit we track, by card</summary><div class="inner">__STATIC__</div></details>
+<details class="all"><summary>{{all_h}}</summary><div class="inner">__STATIC__</div></details>
 
-<div class="callout"><b>Free food and promos today?</b> NowDeals lists the best deals anyone can use right now, no special card needed. <a class="src" href="/deals">Open NowDeals →</a></div>
+<div class="callout"><b>{{p_callout_b}}</b> {{p_callout}} <a class="src" href="__PRE__/deals">{{open_deals}}</a></div>
 </main>
-<footer>Credit terms as published by the card issuers; issuers change credits often, so confirm enrollment in each card's app. Amounts are maximums. NowPerks doesn't connect to any bank account and isn't affiliated with any issuer. Not financial advice. · <a href="/">NowWhat</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a></footer>
+<footer>{{p_footer}} · <a href="__PRE__/" dir="ltr">NowWhat</a> · <a href="/about">{{about}}</a> · <a href="/privacy">{{privacy}}</a></footer>
 
 <script type="application/json" id="perksData">__DATA__</script>
+<script type="application/json" id="perksL">__L__</script>
 <script>
+const L=JSON.parse(document.getElementById('perksL').textContent),LOC=document.documentElement.lang,F=(k,o)=>(L[k]||k).replace(/\{(\w+)\}/g,(_,x)=>o?.[x]??"");
 const P=JSON.parse(document.getElementById('perksData').textContent),CARDS=P.CARDS,CARD_NOTES=P.CARD_NOTES||{},CREDITS=P.CREDITS;
 const $=id=>document.getElementById(id);
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const today=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());})();
-const fmt=d=>MON[d.getMonth()]+" "+d.getDate()+(d.getFullYear()!==today.getFullYear()?", "+d.getFullYear():"");
+const fmt=d=>d.toLocaleDateString(LOC,d.getFullYear()!==today.getFullYear()?{month:"short",day:"numeric",year:"numeric"}:{month:"short",day:"numeric"});
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const parseISO=s=>{const [y,m,d]=String(s).split("-").map(Number);return new Date(y,m-1,d);};
 const validISO=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
@@ -121,35 +124,35 @@ function allCredits(){
 const cardLabel=c=>c.custom?c.cardLabel:CARDS[c.card].short;
 function cycleFor(c){
   const y=today.getFullYear(),m=today.getMonth();
-  if(c.cycle==="month")return{key:y+"-"+String(m+1).padStart(2,"0"),end:new Date(y,m+1,0),label:MON[m]+" "+y};
+  if(c.cycle==="month")return{key:y+"-"+String(m+1).padStart(2,"0"),end:new Date(y,m+1,0),label:new Date(y,m,1).toLocaleDateString(LOC,{month:"long",year:"numeric"})};
   if(c.cycle==="quarter"){const q=Math.floor(m/3);return{key:y+"-Q"+(q+1),end:new Date(y,q*3+3,0),label:"Q"+(q+1)+" "+y};}
-  if(c.cycle==="half"){const h=m<6?0:1;return{key:y+"-H"+(h+1),end:new Date(y,h?12:6,0),label:(h?"Jul–Dec ":"Jan–Jun ")+y};}
-  if(c.cycle==="year")return{key:String(y),end:new Date(y,11,31),label:"Calendar "+y};
-  if(c.cycle==="qact"){let q=Math.floor(m/3),yy=y;let end=new Date(yy,q*3+2,14);if(end<today){q++;if(q>3){q=0;yy++;}end=new Date(yy,q*3+2,14);}return{key:yy+"-Q"+(q+1),end,label:"Q"+(q+1)+" "+yy+" categories"};}
-  if(c.cycle==="once")return{key:"once",end:validISO(c.deadline)?parseISO(c.deadline):null,label:c.every||"One-time"};
+  if(c.cycle==="half"){const h=m<6?0:1;return{key:y+"-H"+(h+1),end:new Date(y,h?12:6,0),label:F(h?"lab_jul_dec":"lab_jan_jun",{y})};}
+  if(c.cycle==="year")return{key:String(y),end:new Date(y,11,31),label:F("lab_calendar",{y})};
+  if(c.cycle==="qact"){let q=Math.floor(m/3),yy=y;let end=new Date(yy,q*3+2,14);if(end<today){q++;if(q>3){q=0;yy++;}end=new Date(yy,q*3+2,14);}return{key:yy+"-Q"+(q+1),end,label:F("lab_q_cat",{q:q+1,y:yy})};}
+  if(c.cycle==="once")return{key:"once",end:validISO(c.deadline)?parseISO(c.deadline):null,label:c.every||L.lab_one_time};
   if(c.cycle==="anniv"){
-    const a=c.custom?c.annDate:S.anniv[c.card];if(!validISO(a))return{key:null,end:null,label:"Card-year credit",needsDate:true};
+    const a=c.custom?c.annDate:S.anniv[c.card];if(!validISO(a))return{key:null,end:null,label:L.lab_card_year_credit,needsDate:true};
     const o=parseISO(a);let start=new Date(y,o.getMonth(),o.getDate());if(start>today)start=new Date(y-1,o.getMonth(),o.getDate());
     const next=new Date(start.getFullYear()+1,o.getMonth(),o.getDate());const end=new Date(next.getFullYear(),next.getMonth(),next.getDate()-1);
-    return{key:"A"+iso(start),end,label:"Card year "+fmt(start)+" – "+fmt(end)};}
+    return{key:"A"+iso(start),end,label:F("lab_card_year",{a:fmt(start),b:fmt(end)})};}
   return{key:null,end:null,label:""};}
 const amountFor=c=>(c.decAmt&&today.getMonth()===11)?c.decAmt:c.amt;
 function rowsData(){return allCredits().map(c=>{const cy=cycleFor(c);const k=cy.key?c.id+"__"+cy.key:null;const used=!!(k&&S.checks[k]);const left=cy.end?days(today,cy.end):null;return{c,cy,k,used,left,amt:amountFor(c)};});}
 function pill(r){
-  if(r.used)return'<span class="pill ok">Used</span>';
-  if(r.cy.needsDate)return'<span class="pill amber">Add open date</span>';
-  if(r.left==null)return'<span class="pill">No deadline</span>';
-  if(r.left<0)return'<span class="pill">Expired</span>';
+  if(r.used)return'<span class="pill ok">'+L.pill_used+'</span>';
+  if(r.cy.needsDate)return'<span class="pill amber">'+L.pill_add_date+'</span>';
+  if(r.left==null)return'<span class="pill">'+L.pill_no_dl+'</span>';
+  if(r.left<0)return'<span class="pill">'+L.pill_expired+'</span>';
   const cls=r.left<=7?"red":r.left<=21?"amber":"";
-  return'<span class="pill '+cls+'">'+(r.left===0?"Ends today":r.left===1?"1 day left":r.left+" days left")+'</span>';}
+  return'<span class="pill '+cls+'">'+(r.left===0?L.ends_today:r.left===1?L.pill_day_left:F("pill_days_left",{n:r.left}))+'</span>';}
 function rowHTML(r,showCard){
-  const end=r.cy.end?"Ends "+fmt(r.cy.end)+" · ":"";
-  return'<div class="row'+(r.used?' used':'')+'"><input type="checkbox" data-key="'+esc(r.k||"")+'"'+(r.used?' checked':'')+(r.k?'':' disabled')+' aria-label="Used: '+esc(r.c.name)+'">'+
+  const end=r.cy.end?F("ends_on",{date:fmt(r.cy.end)})+" · ":"";
+  return'<div class="row'+(r.used?' used':'')+'"><input type="checkbox" data-key="'+esc(r.k||"")+'"'+(r.used?' checked':'')+(r.k?'':' disabled')+' aria-label="'+esc(L.pill_used+': '+r.c.name)+'">'+
     '<div style="min-width:0"><div class="t"><span class="name">'+esc(r.c.name)+'</span>'+(showCard?'<span class="chip">'+esc(cardLabel(r.c))+'</span>':'')+'</div>'+
-    (r.c.how?'<div class="how">'+esc(r.c.how)+'</div>':'')+'<div class="cyc">'+end+esc(r.cy.label)+(r.c.custom?' · <button class="linkbtn" data-del="'+esc(r.c.id)+'">Remove</button>':'')+'</div></div>'+
+    (r.c.how?'<div class="how">'+esc(r.c.how)+'</div>':'')+'<div class="cyc">'+end+esc(r.cy.label)+(r.c.custom?' · <button class="linkbtn" data-del="'+esc(r.c.id)+'">'+L.remove+'</button>':'')+'</div></div>'+
     '<div class="right"><span class="amt">'+money(r.amt)+'</span>'+pill(r)+'</div></div>';}
 function renderPicker(){
-  $("picker").innerHTML=Object.entries(CARDS).map(([id,c])=>'<button class="pick" data-card="'+id+'" aria-pressed="'+S.cards.includes(id)+'">'+esc(c.name)+'<span class="fee">'+esc(c.fee)+'/yr</span></button>').join("");
+  $("picker").innerHTML=Object.entries(CARDS).map(([id,c])=>'<button class="pick" data-card="'+id+'" aria-pressed="'+S.cards.includes(id)+'">'+esc(c.name)+'<span class="fee">'+esc(c.fee)+L.per_year+'</span></button>').join("");
   const annCards=S.cards.filter(id=>CREDITS.some(c=>c.card===id&&c.cycle==="anniv"));
   $("annPanel").hidden=!annCards.length;
   $("annFields").innerHTML=annCards.map(id=>'<label for="ann-'+id+'">'+esc(CARDS[id].name)+'<input type="date" id="ann-'+id+'" data-ann="'+id+'" value="'+esc(S.anniv[id]||"")+'"></label>').join("");}
@@ -159,18 +162,18 @@ function render(){
   const open=rows.filter(r=>!r.used&&r.k&&r.amt&&(r.left==null||r.left>=0));
   const soon=open.filter(r=>r.left!=null&&r.left<=14);
   $("sumUnused").textContent=money(Math.round(open.reduce((s,r)=>s+Number(r.amt),0)));
-  $("sumUnusedN").textContent=open.length+" credits still open";
+  $("sumUnusedN").textContent=F("open_n",{n:open.length});
   $("sumSoon").textContent=money(Math.round(soon.reduce((s,r)=>s+Number(r.amt),0)));
-  $("sumSoonN").textContent=soon.length?soon.length+" credits, use them first":"Nothing urgent";
+  $("sumSoonN").textContent=soon.length?F("soon_n",{n:soon.length}):L.nothing_urgent;
   const nxt=rows.filter(r=>!r.used&&r.left!=null&&r.left>=0).sort((a,b)=>a.left-b.left)[0];
   $("sumNext").textContent=nxt?fmt(nxt.cy.end):"—";$("sumNextN").textContent=nxt?nxt.c.name:"";
   const vis=rows.filter(r=>!(S.hideUsed&&r.used));let html="";
-  if(!has)html='<p class="empty">Pick a card above and its credits show up here, sorted by deadline. Example: Amex Gold adds a $10 monthly dining credit, $10 Uber Cash, $7 Dunkin\' and $50 Resy every six months.</p>';
+  if(!has)html='<p class="empty">'+esc(L.empty_pick)+'</p>';
   else if(S.view==="deadline"){
     const order=r=>r.used?1e6:(r.cy.needsDate?5e5:(r.left==null?9e5:r.left));
     vis.sort((a,b)=>order(a)-order(b)||(b.amt||0)-(a.amt||0));
     const thisMonth=r=>r.left!=null&&r.cy.end.getMonth()===today.getMonth()&&r.cy.end.getFullYear()===today.getFullYear();
-    for(const[t,fn]of[["Ends this month",r=>!r.used&&thisMonth(r)],["Later",r=>!r.used&&!thisMonth(r)],["Used this cycle",r=>r.used]]){
+    for(const[t,fn]of[[L.g_this_month,r=>!r.used&&thisMonth(r)],[L.g_later,r=>!r.used&&!thisMonth(r)],[L.g_used,r=>r.used]]){
       const g=vis.filter(fn);if(!g.length)continue;
       html+='<section class="group"><h3>'+t+'<span class="fee">'+g.length+'</span></h3>'+g.map(r=>rowHTML(r,true)).join("")+'</section>';}
   }else{
@@ -178,8 +181,8 @@ function render(){
     for(const id of ids){
       const g=vis.filter(r=>r.c.card===id).sort((a,b)=>(a.used-b.used)||((a.left??9e5)-(b.left??9e5)));
       const isCustom=id.startsWith("custom:"),nm=isCustom?id.slice(7):CARDS[id].name;
-      html+='<section class="group"><h3>'+esc(nm)+'<span class="fee">'+(isCustom?"Custom":esc(CARDS[id].fee)+"/yr")+'</span></h3>'+
-        (CARD_NOTES[id]?'<div class="note">'+esc(CARD_NOTES[id])+'</div>':'')+(g.length?g.map(r=>rowHTML(r,false)).join(""):(CARD_NOTES[id]?'':'<p class="empty">Nothing to track.</p>'))+'</section>';}}
+      html+='<section class="group"><h3>'+esc(nm)+'<span class="fee">'+(isCustom?L.custom:esc(CARDS[id].fee)+L.per_year)+'</span></h3>'+
+        (CARD_NOTES[id]?'<div class="note">'+esc(CARD_NOTES[id])+'</div>':'')+(g.length?g.map(r=>rowHTML(r,false)).join(""):(CARD_NOTES[id]?'':'<p class="empty">'+L.nothing_track+'</p>'))+'</section>';}}
   $("out").innerHTML=html;
   $("vDeadline").setAttribute("aria-pressed",S.view==="deadline");$("vCard").setAttribute("aria-pressed",S.view==="card");$("hideUsed").checked=S.hideUsed;}
 $("picker").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(!b)return;const id=b.dataset.card;S.cards=S.cards.includes(id)?S.cards.filter(x=>x!==id):[...S.cards,id];save();renderPicker();render();});
@@ -189,35 +192,35 @@ $("out").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(
 $("vDeadline").onclick=()=>{S.view="deadline";save();render();};$("vCard").onclick=()=>{S.view="card";save();render();};
 $("hideUsed").onchange=e=>{S.hideUsed=e.target.checked;save();render();};
 $("customForm").addEventListener("submit",e=>{e.preventDefault();const v=id=>$(id).value.trim();const cycle=v("cCycle"),date=v("cDate");
-  if((cycle==="anniv"||cycle==="date")&&!validISO(date)){$("cDate").setCustomValidity("Add the date for this credit");$("cDate").reportValidity();return;}
+  if((cycle==="anniv"||cycle==="date")&&!validISO(date)){$("cDate").setCustomValidity(L.date_needed);$("cDate").reportValidity();return;}
   $("cDate").setCustomValidity("");const amt=v("cAmt")===""?null:Math.max(0,Number(v("cAmt")));
   S.custom.push({id:"c"+Date.now().toString(36),card:v("cCard"),name:v("cName"),amt,cycle,date,how:v("cHow")});save();e.target.reset();$("cCycle").value="year";render();});
 $("cDate").addEventListener("input",e=>e.target.setCustomValidity(""));
 $("copyBackup").onclick=()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify({cards:S.cards,anniv:S.anniv,checks:S.checks,custom:S.custom}))));
-  const box=$("restoreBox"),msg=$("backupMsg"),fb=()=>{box.value=code;box.select();msg.textContent="Code is in the box. Copy it from there.";};
-  try{navigator.clipboard.writeText(code).then(()=>{msg.textContent="Backup code copied.";},fb);}catch(err){fb();}};
+  const box=$("restoreBox"),msg=$("backupMsg"),fb=()=>{box.value=code;box.select();msg.textContent=L.code_in_box;};
+  try{navigator.clipboard.writeText(code).then(()=>{msg.textContent=L.copied_code;},fb);}catch(err){fb();}};
 $("restoreBtn").onclick=()=>{const msg=$("backupMsg");
   try{const d=JSON.parse(decodeURIComponent(escape(atob($("restoreBox").value.trim()))));if(!Array.isArray(d.cards))throw 0;
-    S.cards=d.cards.filter(id=>CARDS[id]);S.anniv=d.anniv||{};S.checks=d.checks||{};S.custom=Array.isArray(d.custom)?d.custom:[];save();renderPicker();render();msg.textContent="Restored.";}
-  catch(err){msg.textContent="That code didn't work. Copy the whole code and try again.";}};
+    S.cards=d.cards.filter(id=>CARDS[id]);S.anniv=d.anniv||{};S.checks=d.checks||{};S.custom=Array.isArray(d.custom)?d.custom:[];save();renderPicker();render();msg.textContent=L.restored;}
+  catch(err){msg.textContent=L.bad_code;}};
 // ---- offers + points bonuses for the picked cards (from the NowDeals feed) ----
 const OFF=P.OFFERS||[],BON=P.BONUSES||[];
 const OFFER_CARDS={"amex plat":["amexplat"],"amex gold":["amexgold"],"amex":["amexplat","amexgold"],"sapphire":["csr","csp"],"reserve":["csr"],"chase":["csr","csp","united","cff","cfu","inkp"],"freedom":["cff","cfu"],"ink":["inkp"],"united":["united"],"venture x":["ventx"],"capital one":["ventx"]};
 const PROG_CARDS={"Amex Membership Rewards":["amexplat","amexgold"],"Chase Ultimate Rewards":["csr","csp","inkp","cff","cfu"],"Capital One Miles":["ventx"]};
 const offerCards=o=>{const l=String(o.card||"").toLowerCase();const out=new Set();for(const[k,v]of Object.entries(OFFER_CARDS))if(l.includes(k))v.forEach(x=>out.add(x));return[...out];};
-const endTxt=s=>{if(!validISO(s))return'<span class="pill">Ongoing</span>';const left=days(today,parseISO(s));return'<span class="pill '+(left<=2?"red":left<=7?"amber":"")+'">'+(left===0?"Ends today":left===1?"Ends tomorrow":"Ends "+fmt(parseISO(s)))+'</span>';};
-const srcA=u=>/^https:\/\//.test(u||"")?' <a class="src" href="'+esc(u)+'" target="_blank" rel="noopener nofollow">Details →</a>':'';
+const endTxt=s=>{if(!validISO(s))return'<span class="pill">'+L.ongoing+'</span>';const left=days(today,parseISO(s));return'<span class="pill '+(left<=2?"red":left<=7?"amber":"")+'">'+(left===0?L.ends_today:left===1?L.ends_tomorrow:F("ends_on",{date:fmt(parseISO(s))}))+'</span>';};
+const srcA=u=>/^https:\/\//.test(u||"")?' <a class="src" href="'+esc(u)+'" target="_blank" rel="noopener nofollow">'+L.details+'</a>':'';
 function renderOffers(){
   const mine=S.cards.length?S.cards:null;
   const o=OFF.filter(x=>!mine||offerCards(x).some(c=>mine.includes(c)));
   const b=BON.filter(x=>!mine||(PROG_CARDS[x.program]||[]).some(c=>mine.includes(c)));
   $("offersSec").hidden=!(o.length||b.length)&&!mine;
-  $("offersN").textContent=(o.length+b.length)?(o.length+b.length)+" live":"";
-  $("offersSub").textContent=mine?"Running now for the cards you picked. Card offers only pay out if you add them in your card's app first; \"Targeted\" ones may not be in your account.":"Pick your cards above to see only the offers that apply to you.";
+  $("offersN").textContent=(o.length+b.length)?F("offers_live",{n:o.length+b.length}):"";
+  $("offersSub").textContent=mine?L.offers_sub_mine:L.offers_sub_none;
   let h="";
-  if(o.length)h+='<div class="offh">Card offers</div>'+o.map(x=>'<div class="off"><div style="min-width:0"><div class="t"><span class="name">'+esc(x.title)+'</span>'+(x.card?'<span class="chip">'+esc(x.card)+'</span>':'')+(x.targeted?'<span class="chip warn">Targeted</span>':'')+'</div><div class="how">'+esc(x.how||"")+srcA(x.source)+'</div></div><div class="right"><span class="val">'+esc(x.value||"")+'</span>'+endTxt(x.ends)+'</div></div>').join("");
-  if(b.length)h+='<div class="offh">Points transfer bonuses</div>'+b.map(x=>'<div class="off"><div style="min-width:0"><div class="t"><span class="name">'+esc(x.partner)+'</span><span class="chip">'+esc(x.program)+'</span></div><div class="how">'+esc(x.note||"")+(x.ratio?" · "+esc(x.ratio):"")+srcA(x.source)+'</div></div><div class="right"><span class="val">+'+esc(x.bonus)+'%</span>'+endTxt(x.ends)+'</div></div>').join("");
-  if(mine&&!h)h='<p class="empty">No offers or points bonuses running for your cards right now. Offers refresh twice a week.</p>';
+  if(o.length)h+='<div class="offh">'+L.offers_card+'</div>'+o.map(x=>'<div class="off"><div style="min-width:0"><div class="t"><span class="name">'+esc(x.title)+'</span>'+(x.card?'<span class="chip">'+esc(x.card)+'</span>':'')+(x.targeted?'<span class="chip warn">'+L.targeted+'</span>':'')+'</div><div class="how">'+esc(x.how||"")+srcA(x.source)+'</div></div><div class="right"><span class="val">'+esc(x.value||"")+'</span>'+endTxt(x.ends)+'</div></div>').join("");
+  if(b.length)h+='<div class="offh">'+L.offers_points+'</div>'+b.map(x=>'<div class="off"><div style="min-width:0"><div class="t"><span class="name">'+esc(x.partner)+'</span><span class="chip">'+esc(x.program)+'</span></div><div class="how">'+esc(x.note||"")+(x.ratio?" · "+esc(x.ratio):"")+srcA(x.source)+'</div></div><div class="right"><span class="val">+'+esc(x.bonus)+'%</span>'+endTxt(x.ends)+'</div></div>').join("");
+  if(mine&&!h)h='<p class="empty">'+L.offers_empty+'</p>';
   $("offersOut").innerHTML=h;}
 const _render=render;render=function(){_render();renderOffers();};
 renderPicker();render();
