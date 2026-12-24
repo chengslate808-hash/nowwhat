@@ -159,6 +159,7 @@ export class Live extends DurableObject {
     snap._health = health;
     await this.ctx.storage.put("snap", snap);
     try { await this.recordDay(snap); } catch (e) { console.log("archive failed:", e.message); }
+    try { await this.backfillBrief(snap.updated.slice(0, 10)); } catch (e) { console.log("brief backfill failed:", e.message); }
   }
 
   // Daily archive (UTC days): every distinct AI headline + every story that reached the top 5, with its peak coverage.
@@ -175,6 +176,32 @@ export class Live extends DurableObject {
     const j = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
     if (!j.en || j.en.length < 80) return null;
     return { at: new Date().toISOString(), text: j.en, tr: cleanTx(j), n: top.length };
+  }
+
+  // Past days archived before "the day in brief" existed (or whose brief failed) get one: at most one day per 10 min,
+  // newest first, each day tried at most once a day. Same cheap call as dayBrief.
+  async backfillBrief(today) {
+    if (this.briefing_ || Date.now() - (this.backfillAt || 0) < 10 * 60_000) return;
+    this.backfillAt = Date.now();
+    const days = (await this.ctx.storage.get("days")) || [];
+    const tried = (await this.ctx.storage.get("briefTried")) || {};
+    const e = [...days].reverse().find((x) => x.d < today && !x.b && !(Date.now() - (tried[x.d] || 0) < 864e5));
+    if (!e) return;
+    const rec = await this.ctx.storage.get("day:" + e.d);
+    let b = rec?.brief;
+    const few = !rec || Object.keys(rec.stories || {}).length < 5;
+    if (!b && !few && Object.keys(rec.stories || {}).length >= 5) {
+      tried[e.d] = Date.now();
+      await this.ctx.storage.put("briefTried", tried);
+      this.briefing_ = true;
+      try { b = await this.dayBrief(rec); } finally { this.briefing_ = false; }
+      if (b) { rec.brief = b; await this.ctx.storage.put("day:" + e.d, rec); console.log("brief backfilled", e.d); }
+    }
+    const now = (await this.ctx.storage.get("days")) || []; // re-read: recordDay may have written meanwhile
+    const x = now.find((y) => y.d === e.d);
+    if (!x || (!b && !few)) return; // a failed call is retried tomorrow
+    if (b) { x.s = { text: b.text, tr: b.tr }; x.b = 1; } else x.b = -1; // -1: too few stories to brief, never retry
+    await this.ctx.storage.put("days", now);
   }
 
   async recordDay(snap) {
@@ -210,6 +237,7 @@ export class Live extends DurableObject {
     const days = (await this.ctx.storage.get("days")) || [];
     const last = rec.summaries[rec.summaries.length - 1];
     const entry = { d, at: snap.updated, s: rec.brief ? { text: rec.brief.text, tr: rec.brief.tr } : last ? { text: last.text, tr: last.tr } : null };
+    if (rec.brief) entry.b = 1;
     const i = days.findIndex((x) => x.d === d);
     if (i >= 0) days[i] = entry; else days.push(entry);
     await this.ctx.storage.put("days", days.slice(-1000));
