@@ -289,8 +289,12 @@ export class Live extends DurableObject {
       const now = Date.now(), evs = new Set(), out = [];
       for (const m of ms) {
         const c = arguable(m, now, { maxDays: 120 });
-        if (!c || evs.has(c.ev) || evs.has(c.question)) continue;
-        evs.add(c.ev); evs.add(c.question);
+        if (!c) continue;
+        // one row per event, per series/theme (no two Bitcoin ladders) and per question stem (no twin "Will the average Ornn …" rows)
+        const stem = "stem:" + String(c.question).toLowerCase().split(/\s+/).slice(0, 4).join(" ");
+        const ser = c.series && !c.sports ? "ser:" + c.series : "";
+        if (evs.has(c.ev) || evs.has(c.question) || evs.has(stem) || (ser && evs.has(ser))) continue;
+        evs.add(c.ev); evs.add(c.question); evs.add(stem); if (ser) evs.add(ser);
         out.push({ q: c.question, yes: c.pct, outcome: c.o[0], url: c.url });
         if (out.length === 8) break;
       }
