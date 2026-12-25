@@ -9,7 +9,7 @@ AI headline in case the 30-second live layer (worker.js) is down; the page prefe
 - One AI call per hour (Claude Haiku) writes the 2-sentence summary of the day.
   Without ANTHROPIC_API_KEY the summary is skipped; everything else still works.
 """
-import json, os, re, hashlib, subprocess, datetime as dt, urllib.request, urllib.error, xml.etree.ElementTree as ET
+import json, os, re, hashlib, subprocess, datetime as dt, urllib.request, urllib.error, urllib.parse, xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -248,6 +248,37 @@ def trending():
     return None
 
 
+# ======================= GOOGLE SEARCH TRENDS =======================
+# Google Trends' public "trending now" feed (US): what people are searching for most right now, with the story behind it.
+HT = "{https://trends.google.com/trending/rss}"
+
+
+def searches():
+    root = ET.fromstring(get("https://trends.google.com/trending/rss?geo=US", as_json=False))
+    out = []
+    for i, it in enumerate(root.iter("item")):
+        term = (it.findtext("title") or "").strip()
+        if not term:
+            continue
+        traffic = (it.findtext(HT + "approx_traffic") or "").strip()
+        m = re.match(r"([\d.,]+)\s*([KMB]?)", traffic.replace(",", ""), re.I)
+        n = float(m.group(1)) * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[m.group(2).upper()] if m else 0
+        ni = it.find(HT + "news_item")
+        story = None
+        if ni is not None and (ni.findtext(HT + "news_item_url") or "").startswith("https://"):
+            story = {"title": (ni.findtext(HT + "news_item_title") or "").strip()[:160], "url": ni.findtext(HT + "news_item_url"),
+                     "source": (ni.findtext(HT + "news_item_source") or "").strip()[:40]}
+        if term == term.lower():  # Google sends "florence pugh": show "Florence Pugh"
+            term = " ".join(w[:1].upper() + w[1:] for w in term.split())
+        if story:
+            story["source"] = re.split(r"\s[-|–]\s", story["source"])[0]
+        out.append({"term": term[:80], "traffic": traffic, "n": n, "i": i, "story": story,
+                    "url": "https://www.google.com/search?q=" + urllib.parse.quote_plus(term)})
+    out.sort(key=lambda x: (-x["n"], x["i"]))  # most searched first; ties keep Google's order
+    top = [{k: v for k, v in x.items() if k not in ("n", "i")} for x in out[:5]]
+    return top if len(top) >= 3 else None
+
+
 # ======================= PREDICTION MARKETS =======================
 def bets_polymarket():
     # only arguable markets: 15-85%, two outcomes, no over/unders, game not started (same rule as the live layer)
@@ -330,6 +361,7 @@ SECTIONS = [
     ("headlines", [("rss", headlines)]),
     ("apps", [("apple+play", apps)]),
     ("trending", [("wikimedia", trending)]),
+    ("searches", [("google-trends", searches)]),
     ("bets", [("polymarket", bets_polymarket), ("manifold", bets_manifold)]),
 ]
 

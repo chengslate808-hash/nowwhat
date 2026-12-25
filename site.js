@@ -65,6 +65,7 @@ export async function renderHome(env, lang, live, data, opts = {}) {
   const bets = (live.bets || data.bets || []).map((b) => `<li>${a(b.url, b.q, ' style="flex:1"')}<span class="r"><b style="color:var(--tx)">${b.yes}%</b> ${esc(b.outcome === "Yes" ? t("Yes") : b.outcome)}</span></li>`).join("");
   const tr = data.trending || [], mx = Math.max(1, ...tr.map((w) => w.views));
   const wiki = tr.map((w) => `<li><div style="flex:1;min-width:0">${a(w.url, w.title, ' style="display:block"')}<div class="bar"><i style="width:${(w.views / mx) * 100}%"></i></div></div><span class="r">${Math.round(w.views / 1e3)}k</span></li>`).join("");
+  const gsearch = (data.searches || []).map((x, i) => `<li><span class="n">${i + 1}</span><div style="flex:1;min-width:0">${a(x.url, x.term, ' style="display:block"')}${x.story ? `<a class="st" href="${esc(x.story.url)}" target="_blank" rel="noopener" dir="auto">${esc(x.story.title)}${x.story.source ? " · " + esc(x.story.source) : ""}</a>` : ""}</div><span class="r">${esc(x.traffic)}</span></li>`).join("");
   const apps = ((data.apps || {}).grossing || []).slice(0, 10).map((x, i) => `<li><span class="mut">${i + 1}</span><img src="${esc(x.icon)}" alt="" loading="lazy" width="28" height="28">${a(x.on?.ios || x.on?.android, x.name)}<span class="r"></span></li>`).join("");
 
   const graph = { "@context": "https://schema.org", "@graph": [ORG, SITE, {
@@ -104,6 +105,7 @@ ${ld(graph)}<script>window.__LANG__=${JSON.stringify(lang)}${pk ? ";window.__PIC
     .on("#upd", { element: (e) => e.setInnerContent(fmtTime(lang, updated)) })
     .on("#news", { element: (e) => e.setInnerContent(news, { html: true }) })
     .on("#bets", { element: (e) => e.setInnerContent(bets, { html: true }) })
+    .on("#gsearch", { element: (e) => e.setInnerContent(gsearch, { html: true }) })
     .on("#wiki", { element: (e) => e.setInnerContent(wiki, { html: true }) })
     .on("#apps", { element: (e) => e.setInnerContent(apps, { html: true }) })
     .on("#archlink", { element: (e) => e.setAttribute("href", pre(lang) + "/day/") })
