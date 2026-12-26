@@ -365,18 +365,18 @@ XBLOCK = re.compile(r"\b(porn|nsfw|onlyfans|sex|nude|naked|fuck|shit|bitch|cum|h
 
 def x_trends():
     html = get("https://trends24.in/united-states/", as_json=False).decode("utf-8", "replace")
-    box = re.search(r'<ol[^>]*class="[^"]*trend-card__list[^"]*"[^>]*>(.*?)</ol>', html, re.S)  # the newest hour comes first
+    box = re.search(r"<ol[^>]*trend-card__list[^>]*>(.*?)</ol>", html, re.S)  # the newest hour comes first
     if not box:
         print("x_trends: no trend list in page:", len(html), "bytes,", re.sub(r"\s+", " ", html[:300]))
         return None
     heads = (CUR.get("headlines") or OLD.get("headlines") or [])
     out = []
-    for li in re.findall(r"<li[^>]*>(.*?)</li>", box.group(1), re.S):
+    for li in re.split(r"<li\b[^>]*>", box.group(1))[1:]:
         a = re.search(r"<a[^>]*>(.*?)</a>", li, re.S)
         if not a:
             continue
         term = htmllib.unescape(re.sub(r"<[^>]+>", "", a.group(1))).strip()
-        cnt = re.search(r'class="[^"]*tweet-count[^"]*"[^>]*>([^<]*)<', li)
+        cnt = re.search(r"tweet-count[^>]*>([^<]*)<", li)
         if not term or len(term) > 40 or XBLOCK.search(term) or any(x["term"].lower() == term.lower() for x in out):
             continue
         word = term.lstrip("#")
