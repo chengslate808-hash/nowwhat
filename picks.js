@@ -81,16 +81,22 @@ export function arguable(m, now = Date.now(), { minLockMs = 0, maxDays = 31 } = 
   };
 }
 
-function choose(cands) {
+// the theme ("theme0" = Bitcoin, ...) of a stored or candidate question, or ""
+export function themeOf(text) { const th = THEMES.findIndex((r) => r.test(String(text || ""))); return th >= 0 ? "theme" + th : ""; }
+
+// recent: markets, games and themes used in the last 3 days. A theme repeat (Bitcoin price two days running) is
+// allowed only when nothing else fits.
+export function choose(cands, recent = new Set()) {
   cands.sort((a, b) => a.score - b.score || b.vol - a.vol);
   const pick = [], evs = new Set(), sers = new Set();
-  const fits = (c, strict) => !evs.has(c.ev) && (!strict || !c.series || !sers.has(c.series)) && (!c.sports || pick.filter((x) => x.sports).length < 2);
+  const stale = (c) => c.series.startsWith("theme") && recent.has(c.series);
+  const fits = (c, strict) => !evs.has(c.ev) && (!strict || !c.series || (!sers.has(c.series) && !stale(c))) && (!c.sports || pick.filter((x) => x.sports).length < 2);
   for (const strict of [true, false]) for (const c of cands) {
     if (pick.length === 3) break;
     if (fits(c, strict)) { pick.push(c); evs.add(c.ev); if (c.series) sers.add(c.series); }
   }
   if (!pick.some((x) => !x.sports)) { // at least one non-sports question when there is one
-    const ns = cands.find((c) => !c.sports && !evs.has(c.ev));
+    const ns = cands.find((c) => !c.sports && !evs.has(c.ev) && !stale(c)) || cands.find((c) => !c.sports && !evs.has(c.ev));
     if (ns) { if (pick.length === 3) pick.pop(); pick.push(ns); }
   }
   return pick;
@@ -131,12 +137,14 @@ export async function freezeDay(D, { callClaude, okTx, langs, recent = new Set()
   // no repeats: skip markets (and games) used in the last 3 days' sets
   const cands = ms.map((m) => arguable(m, now, { minLockMs: 4 * 3600e3 }))
     .filter((c) => c && c.end > now + 6 * 3600e3 && !recent.has(c.mid) && !recent.has(c.ev));
-  const chosen = choose(cands);
+  const chosen = choose(cands, recent);
   const qs = chosen.map((c) => ({ src: "polymarket", mid: c.mid, ev: c.ev, url: c.url, kind: c.kind, sports: c.sports,
     topic: c.league || "", pct: c.pct, lock: new Date(c.lock).toISOString(), ends: new Date(c.end).toISOString(), raw: c.question, title: c.title, o: c.o, ...plain(c) }));
   if (qs.length === 3 && !qs.some((q) => !q.sports)) qs.pop(); // no mainstream non-sports market: Bitcoin up/down takes the slot
   if (qs.length < 3) { // curated fallback so the game never shows dead markets: Bitcoin up or down by 6 a.m. tomorrow
-    for (const [pair, name] of [["BTC-USD", "Bitcoin"], ["ETH-USD", "Ether"], ["SOL-USD", "Solana"]]) {
+    const coins = [["BTC-USD", "Bitcoin"], ["ETH-USD", "Ether"], ["SOL-USD", "Solana"]];
+    coins.sort((x, y) => recent.has(themeOf(x[1])) - recent.has(themeOf(y[1]))); // a coin used in the last 3 days goes last
+    for (const [pair, name] of coins) {
       if (qs.length >= 3) break;
       if (qs.some((q) => new RegExp(name + "|" + pair.split("-")[0], "i").test(q.raw))) continue; // theme already picked
       try {
@@ -234,7 +242,7 @@ export class Picks {
     if (!this.freezing) this.freezing = (async () => {
       try {
         const recent = new Set();
-        for (let i = 1; i <= 3; i++) for (const q of (await this.day(addDays(D, -i)))?.qs || []) { if (q.mid) recent.add(q.mid); if (q.ev) recent.add(q.ev); }
+        for (let i = 1; i <= 3; i++) for (const q of (await this.day(addDays(D, -i)))?.qs || []) { if (q.mid) recent.add(q.mid); if (q.ev) recent.add(q.ev); const th = themeOf(q.raw || q.q); if (th) recent.add(th); }
         const r = await freezeDay(D, { callClaude: (s, u, n) => this.o.callClaude(s, u, n), okTx: this.o.okTx, langs: this.o.langs, recent });
         if (r.qs.length) {
           await this.o.ctx.storage.put("pk:" + D, r);
