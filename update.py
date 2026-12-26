@@ -9,7 +9,7 @@ AI headline in case the 30-second live layer (worker.js) is down; the page prefe
 - One AI call per hour (Claude Haiku) writes the 2-sentence summary of the day.
   Without ANTHROPIC_API_KEY the summary is skipped; everything else still works.
 """
-import json, os, re, hashlib, subprocess, datetime as dt, urllib.request, urllib.error, urllib.parse, xml.etree.ElementTree as ET
+import html as htmllib, json, os, re, hashlib, subprocess, datetime as dt, urllib.request, urllib.error, urllib.parse, xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -20,7 +20,7 @@ UA = {"User-Agent": f"nowwhat.today/1.0 (hourly news dashboard; {CONTACT})"}
 MODEL = os.environ.get("SUMMARY_MODEL", "claude-haiku-5-5")
 NOW = dt.datetime.now(dt.timezone.utc)
 
-OLD, HEALTH, CAPS, BRIEF = {}, {}, {}, []  # filled in main()
+OLD, HEALTH, CAPS, BRIEF, CUR = {}, {}, {}, [], {}  # filled in main()
 
 
 def get(url, as_json=True, data=None, headers=None, timeout=20):
@@ -357,11 +357,44 @@ def summary(data):
 
 # ======================= RUN =======================
 # Each section: providers tried in order. Add a provider = add a (name, function) pair.
+# ======================= TRENDING ON X =======================
+# X has no free trends feed, so this reads trends24.in, a public site that republishes X's US trend list every hour.
+# Top 5 in X's order, with the post count when X gives one and, when a current headline mentions the trend, that story.
+XBLOCK = re.compile(r"\b(porn|nsfw|onlyfans|sex|nude|naked|fuck|shit|bitch|cum|horny|hentai|rape|nazi)", re.I)
+
+
+def x_trends():
+    html = get("https://trends24.in/united-states/", as_json=False).decode("utf-8", "replace")
+    box = re.search(r'<div class="list-container">(.*?)</ol>', html, re.S)
+    if not box:
+        return None
+    heads = (CUR.get("headlines") or OLD.get("headlines") or [])
+    out = []
+    for m in re.finditer(r'<a href="[^"]*" class="trend-link">(.*?)</a><span class="tweet-count" data-count="(\d*)">([^<]*)</span>', box.group(1)):
+        term = re.sub(r"<[^>]+>", "", m.group(1))
+        term = htmllib.unescape(term).strip()
+        if not term or len(term) > 40 or XBLOCK.search(term) or any(x["term"].lower() == term.lower() for x in out):
+            continue
+        word = term.lstrip("#")
+        story = None
+        if len(word) >= 4 and not term.startswith("#"):
+            for h in heads:
+                if re.search(r"(?<!\w)" + re.escape(word) + r"(?!\w)", h.get("title", ""), re.I):
+                    story = {"title": h["title"][:160], "url": h["url"], "source": h.get("source", "")}
+                    break
+        out.append({"term": term, "posts": m.group(3).strip(), "story": story,
+                    "url": "https://x.com/search?q=" + urllib.parse.quote(term) + "&src=trend_click"})
+        if len(out) == 5:
+            break
+    return out if len(out) >= 3 else None
+
+
 SECTIONS = [
     ("headlines", [("rss", headlines)]),
     ("apps", [("apple+play", apps)]),
     ("trending", [("wikimedia", trending)]),
     ("searches", [("google-trends", searches)]),
+    ("xtrends", [("trends24", x_trends)]),
     ("bets", [("polymarket", bets_polymarket), ("manifold", bets_manifold)]),
 ]
 
@@ -378,11 +411,12 @@ def load_previous():
 
 
 def main():
-    global OLD, HEALTH, CAPS
+    global OLD, HEALTH, CAPS, CUR
     OLD = load_previous()
     HEALTH = OLD.get("_health", {})
     CAPS = OLD.get("_caps", {})
     data = {"updated": NOW.isoformat(timespec="minutes")}
+    CUR = data  # sections that run later (x_trends) can match against this run's headlines
     for name, chain in SECTIONS:
         result, used, err = None, None, None
         for pname, fn in chain:
