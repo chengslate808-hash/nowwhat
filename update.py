@@ -365,14 +365,18 @@ XBLOCK = re.compile(r"\b(porn|nsfw|onlyfans|sex|nude|naked|fuck|shit|bitch|cum|h
 
 def x_trends():
     html = get("https://trends24.in/united-states/", as_json=False).decode("utf-8", "replace")
-    box = re.search(r'<div class="list-container">(.*?)</ol>', html, re.S)
+    box = re.search(r'<ol[^>]*class="[^"]*trend-card__list[^"]*"[^>]*>(.*?)</ol>', html, re.S)  # the newest hour comes first
     if not box:
+        print("x_trends: no trend list in page:", len(html), "bytes,", re.sub(r"\s+", " ", html[:300]))
         return None
     heads = (CUR.get("headlines") or OLD.get("headlines") or [])
     out = []
-    for m in re.finditer(r'<a href="[^"]*" class="trend-link">(.*?)</a><span class="tweet-count" data-count="(\d*)">([^<]*)</span>', box.group(1)):
-        term = re.sub(r"<[^>]+>", "", m.group(1))
-        term = htmllib.unescape(term).strip()
+    for li in re.findall(r"<li[^>]*>(.*?)</li>", box.group(1), re.S):
+        a = re.search(r"<a[^>]*>(.*?)</a>", li, re.S)
+        if not a:
+            continue
+        term = htmllib.unescape(re.sub(r"<[^>]+>", "", a.group(1))).strip()
+        cnt = re.search(r'class="[^"]*tweet-count[^"]*"[^>]*>([^<]*)<', li)
         if not term or len(term) > 40 or XBLOCK.search(term) or any(x["term"].lower() == term.lower() for x in out):
             continue
         word = term.lstrip("#")
@@ -382,10 +386,12 @@ def x_trends():
                 if re.search(r"(?<!\w)" + re.escape(word) + r"(?!\w)", h.get("title", ""), re.I):
                     story = {"title": h["title"][:160], "url": h["url"], "source": h.get("source", "")}
                     break
-        out.append({"term": term, "posts": m.group(3).strip(), "story": story,
+        out.append({"term": term, "posts": cnt.group(1).strip() if cnt else "", "story": story,
                     "url": "https://x.com/search?q=" + urllib.parse.quote(term) + "&src=trend_click"})
         if len(out) == 5:
             break
+    if len(out) < 3:
+        print("x_trends: list found but only", len(out), "usable trends:", re.sub(r"\s+", " ", box.group(1)[:300]))
     return out if len(out) >= 3 else None
 
 
