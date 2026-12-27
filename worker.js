@@ -5,7 +5,7 @@
 // Pages are server-rendered for search engines and AI answer engines (see site.js); assets stay static.
 import { DurableObject } from "cloudflare:workers";
 import { LANGS, BASE, pre, renderHome, renderDay, renderDayIndex, renderNotFound, renderSitemap, renderFeed, getTemplate } from "./site.js";
-import { Picks, pickDay, arguable } from "./picks.js";
+import { Picks, pickDay, arguable, spreadWords } from "./picks.js";
 
 const REFRESH_MS = 30_000;
 const IDLE_STOP_MS = 10 * 60_000;      // nobody visited for 10 min -> stop refreshing until the next visitor
@@ -290,12 +290,15 @@ export class Live extends DurableObject {
       for (const m of ms) {
         const c = arguable(m, now, { maxDays: 120 });
         if (!c) continue;
+        // no gossip and no count ladders ("Will 4 Jensen Huang affairs be reported…")
+        if (/\b(affairs?|dating|divorce|pregnan\w*|engaged|cheat\w*|nude|onlyfans|sex\w*)\b|^will \d+\s/i.test(c.question)) continue;
         // one row per event, per series/theme (no two Bitcoin ladders) and per question stem (no twin "Will the average Ornn …" rows)
         const stem = "stem:" + String(c.question).toLowerCase().split(/\s+/).slice(0, 4).join(" ");
         const ser = c.series && !c.sports ? "ser:" + c.series : "";
         if (evs.has(c.ev) || evs.has(c.question) || evs.has(stem) || (ser && evs.has(ser))) continue;
         evs.add(c.ev); evs.add(c.question); evs.add(stem); if (ser) evs.add(ser);
-        out.push({ q: c.question, yes: c.pct, outcome: c.o[0], url: c.url });
+        const sw = spreadWords({ kind: c.kind, question: c.question, o: c.o }); // "Spread: Nuggets (-9.5)" -> "Will the Nuggets win by 10+?"
+        out.push(sw ? { q: `Will the ${sw.fav} win by ${sw.n} or more?`, yes: c.pct, outcome: sw.a, url: c.url } : { q: c.question, yes: c.pct, outcome: c.o[0], url: c.url });
         if (out.length === 8) break;
       }
       if (out.length >= 3) return { provider: "polymarket", data: out };
@@ -524,6 +527,8 @@ export default {
       });
     }
     if (p === "/api/picks/vote" && req.method === "POST") return pk("/pk/vote", { method: "POST", headers: ipHdr, body: await req.text() });
+    // stats count people: crawlers that run the page's script (headless browsers, link previewers) are not recorded
+    if (p === "/api/e" && req.method === "POST" && /bot|crawl|spider|slurp|headless|lighthouse|python|curl|wget|firecrawl|preview|facebookexternalhit/i.test(req.headers.get("user-agent") || "")) return Response.json({ ok: true });
     if (p === "/api/e" && req.method === "POST") return pk("/pk/ev", { method: "POST", headers: ipHdr, body: (await req.text()).slice(0, 500) });
     if (p === "/api/picks/stats") return pk("/pk/stats");
 
