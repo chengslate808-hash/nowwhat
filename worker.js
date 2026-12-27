@@ -31,12 +31,12 @@ const FEEDS = {
 };
 // Positive-news outlets (the AI picks the 5 most significant stories from these, about once an hour)
 const GOOD_FEEDS = {
-  "Positive News": "https://www.positive.news/feed/",
   "Good News Network": "https://www.goodnewsnetwork.org/feed/",
   "Reasons to be Cheerful": "https://reasonstobecheerful.world/feed/",
   "The Optimist Daily": "https://www.optimistdaily.com/feed/",
   "The Guardian (The Upside)": "https://www.theguardian.com/world/series/the-upside/rss",
   "Fix The News": "https://fixthenews.com/feed",
+  "NASA": "https://www.nasa.gov/feed/",
 };
 const GOOD_EVERY_MS = 60 * 60_000;       // good news: re-pick at most hourly
 const BRIEF_EVERY_MS = 60 * 60_000;      // world briefing: at least hourly...
@@ -321,7 +321,7 @@ export class Live extends DurableObject {
     if (prev?.at && Date.now() - Date.parse(prev.at) < GOOD_EVERY_MS) return prev;
     const cands = [];
     let working = 0;
-    const cutoff = Date.now() - 72 * 3600_000;
+    const cutoff = Date.now() - 7 * 24 * 3600_000; // positive-news outlets publish slowly (holiday lulls)
     await Promise.all(Object.entries(GOOD_FEEDS).map(async ([src, url]) => {
       try {
         const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(8000) });
