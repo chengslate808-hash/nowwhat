@@ -95,7 +95,7 @@ def render(lang, data, tr, h):
 <title>{e(T("b_title"))}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">{h["alternates"]("/benefits")}<meta name="theme-color" content="#000080">
 <meta property="og:title" content="{e(T("b_title"))}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icon-180.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{max-width:1000px;margin:auto;padding:0 16px 40px;font:13px/1.5 Verdana,Geneva,Tahoma,sans-serif}}
@@ -118,7 +118,7 @@ h1{{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:18px 0 6px}}.lede{{fo
 footer{{margin-top:24px;padding-top:10px;line-height:1.6}}
 [hidden]{{display:none!important}}
 @media(max-width:600px){{.bfh{{flex-direction:column;gap:2px}}.frow>b{{min-width:100%}}}}
-</style><link rel="stylesheet" href="/retro.css?v=1">
+</style><link rel="stylesheet" href="/retro.css?v=2">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 </head><body>
 <div class="top"><a class="logo" href="{P}/" dir="ltr">NowWhat</a><nav class="nav"><a href="{P}/">{e(tr(lang, h["nav_news"]))}</a><a href="{P}/deals">NowDeals</a><a href="{P}/perks">NowPerks</a><a href="{P}/benefits" class="on">NowBenefits</a></nav></div>

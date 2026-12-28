@@ -140,8 +140,8 @@ function shell(lang, { title, desc, path, body, graph }) {
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${pre(lang)}${path}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="nowwhat"><meta property="og:locale" content="${OG_LOCALE[lang]}"><meta property="og:image" content="${BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000080"><link rel="apple-touch-icon" href="/icon-180.png">
-<link rel="icon" href="/icon-180.png"><link rel="alternate" type="application/rss+xml" title="nowwhat" href="${BASE}${pre(lang)}/feed.xml">
-<style>${PAGE_CSS}</style><link rel="stylesheet" href="/retro.css?v=1">${ld(graph)}</head><body>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="alternate" type="application/rss+xml" title="nowwhat" href="${BASE}${pre(lang)}/feed.xml">
+<style>${PAGE_CSS}</style><link rel="stylesheet" href="/retro.css?v=2">${ld(graph)}</head><body>
 <header><a class="logo" dir="ltr" href="${pre(lang)}/">NowWhat</a><span class="mut"><a href="${pre(lang)}/">${esc(t("live"))} →</a></span>
 <nav class="langs">${LANGS.map((l) => `<a class="${l === lang ? "on" : ""}" lang="${l}" hreflang="${l}" href="${pre(l)}${path}">${LANG_NAME[l]}</a>`).join("")}</nav></header>
 ${body}
