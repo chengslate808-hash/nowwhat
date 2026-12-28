@@ -1,0 +1,1213 @@
+{
+ "updated": "2026-12-28",
+ "levels": {
+  "us": "Everywhere in the US",
+  "ny": "New York State",
+  "nyc": "New York City"
+ },
+ "benefits": [
+  {
+   "id": "us-finder",
+   "level": "us",
+   "cat": "help",
+   "who": [
+    "all"
+   ],
+   "title": "Federal benefit finder",
+   "value": "Free tool",
+   "what": "Answer a few questions and see which federal benefits you may qualify for, by life event.",
+   "who_text": "Anyone.",
+   "how": "Open the finder on USA.gov.",
+   "url": "https://www.usa.gov/benefit-finder"
+  },
+  {
+   "id": "us-atb",
+   "level": "us",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "America the Beautiful pass",
+   "value": "$80/yr",
+   "what": "One pass covers entrance and day-use fees at national parks and 2,000+ federal recreation sites for a year.",
+   "who_text": "US citizens and residents. Non-residents pay $250 since 2026.",
+   "how": "Buy online at Recreation.gov or at a park entrance.",
+   "url": "https://www.nps.gov/planyourvisit/passes.htm"
+  },
+  {
+   "id": "us-atb-senior",
+   "level": "us",
+   "cat": "fun",
+   "who": [
+    "senior"
+   ],
+   "title": "Senior national parks pass",
+   "value": "$20/yr or $80 lifetime",
+   "what": "The same pass for life (or yearly) at a steep discount; often also cuts camping fees in half.",
+   "who_text": "US citizens and permanent residents 62 and older.",
+   "how": "Buy online or at a federal recreation site; bring proof of age.",
+   "url": "https://www.nps.gov/planyourvisit/passes.htm"
+  },
+  {
+   "id": "us-atb-access",
+   "level": "us",
+   "cat": "fun",
+   "who": [
+    "disability"
+   ],
+   "title": "Access Pass",
+   "value": "Free for life",
+   "what": "Free lifetime entry to national parks and federal lands, plus discounts on some camping.",
+   "who_text": "US citizens or permanent residents with a permanent disability.",
+   "how": "Apply in person at a federal recreation site or by mail with documentation.",
+   "url": "https://www.nps.gov/planyourvisit/passes.htm"
+  },
+  {
+   "id": "us-atb-military",
+   "level": "us",
+   "cat": "fun",
+   "who": [
+    "veteran"
+   ],
+   "title": "Military & veteran parks pass",
+   "value": "Free",
+   "what": "Free entry to national parks and federal lands.",
+   "who_text": "Current military members and dependents get a free annual pass; veterans and Gold Star families get free entry.",
+   "how": "Show military ID or veteran ID at the entrance, or get the pass at a site.",
+   "url": "https://www.nps.gov/planyourvisit/passes.htm"
+  },
+  {
+   "id": "us-ekso",
+   "level": "us",
+   "cat": "fun",
+   "who": [
+    "family"
+   ],
+   "title": "Every Kid Outdoors (4th graders)",
+   "value": "Free",
+   "what": "A free annual pass to federal lands for 4th graders and the people with them. New York State Parks also honor it.",
+   "who_text": "Kids in 4th grade (or home-school equivalent), valid through the summer after 4th grade.",
+   "how": "Print the voucher at everykidoutdoors.gov.",
+   "url": "https://everykidoutdoors.gov/"
+  },
+  {
+   "id": "us-nps-free",
+   "level": "us",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "National park free entry days",
+   "value": "Free days",
+   "what": "Entrance fees are waived at every national park on set days each year.",
+   "who_text": "US residents (since 2026). 2026 days: Feb 16, May 25, Jun 14, Jul 3–5, Aug 25, Sep 17, Oct 27, Nov 11.",
+   "how": "Just show up on the day; 2027 dates had not been announced yet.",
+   "url": "https://www.nps.gov/planyourvisit/fee-free-parks.htm"
+  },
+  {
+   "id": "us-smithsonian",
+   "level": "us",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "Smithsonian museums",
+   "value": "Always free",
+   "what": "Free admission to the Smithsonian museums and National Zoo every day, including the National Museum of the American Indian in Lower Manhattan.",
+   "who_text": "Everyone.",
+   "how": "Walk in; a few exhibits need free timed passes.",
+   "url": "https://www.si.edu/visit"
+  },
+  {
+   "id": "us-bluestar",
+   "level": "us",
+   "cat": "fun",
+   "who": [
+    "veteran"
+   ],
+   "title": "Blue Star Museums",
+   "value": "Free in summer",
+   "what": "Free admission at 2,000+ museums for military families.",
+   "who_text": "Active-duty military (incl. Guard and Reserve) and up to 5 family members, Armed Forces Day to Labor Day.",
+   "how": "Show military ID at participating museums.",
+   "url": "https://www.arts.gov/initiatives/blue-star-museums"
+  },
+  {
+   "id": "us-credit",
+   "level": "us",
+   "cat": "money",
+   "who": [
+    "all"
+   ],
+   "title": "Free credit reports and freezes",
+   "value": "Free",
+   "what": "Check your credit reports from all three bureaus every week, and freeze your credit for free to block identity theft.",
+   "who_text": "Everyone.",
+   "how": "Use AnnualCreditReport.com (the only official site).",
+   "url": "https://www.annualcreditreport.com/"
+  },
+  {
+   "id": "us-eitc",
+   "level": "us",
+   "cat": "money",
+   "who": [
+    "lowinc",
+    "family"
+   ],
+   "title": "Earned Income Tax Credit",
+   "value": "Up to $8,231",
+   "what": "A refundable tax credit for working people with low to moderate income; bigger with more children.",
+   "who_text": "Workers under the income limits, with or without kids. Amount is for tax year 2026.",
+   "how": "Claim it on your 2026 tax return (filed in 2027).",
+   "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc"
+  },
+  {
+   "id": "us-ctc",
+   "level": "us",
+   "cat": "money",
+   "who": [
+    "family"
+   ],
+   "title": "Child Tax Credit",
+   "value": "Up to $2,200/child",
+   "what": "Cuts your tax bill for each child under 17; up to $1,700 per child can come back as a refund.",
+   "who_text": "Parents with a qualifying child; full credit up to $200,000 income ($400,000 married).",
+   "how": "Claim it on your tax return.",
+   "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit"
+  },
+  {
+   "id": "us-trump-acct",
+   "level": "us",
+   "cat": "money",
+   "who": [
+    "parent",
+    "family"
+   ],
+   "title": "$1,000 Trump Account for babies",
+   "value": "$1,000",
+   "what": "A government-funded $1,000 deposit into a tax-favored investment account for your child.",
+   "who_text": "US citizen children with a Social Security number born 2025 through 2028.",
+   "how": "Claim with IRS Form 4547 or at trumpaccounts.gov.",
+   "url": "https://trumpaccounts.gov/"
+  },
+  {
+   "id": "us-freefile",
+   "level": "us",
+   "cat": "money",
+   "who": [
+    "all"
+   ],
+   "title": "IRS Free File",
+   "value": "Free filing",
+   "what": "Free brand-name tax software for your federal return. (IRS Direct File was discontinued in 2025.)",
+   "who_text": "Lower- and middle-income filers (the 2026 limit was $89,000 adjusted gross income).",
+   "how": "Start from the IRS site so you land on the free version.",
+   "url": "https://www.irs.gov/filing/irs-free-file-do-your-federal-taxes-for-free"
+  },
+  {
+   "id": "us-vita",
+   "level": "us",
+   "cat": "money",
+   "who": [
+    "lowinc",
+    "senior",
+    "disability"
+   ],
+   "title": "Free tax prep (VITA/TCE)",
+   "value": "Free",
+   "what": "IRS-certified volunteers prepare and file your return for free.",
+   "who_text": "Mostly moderate-income filers, people with disabilities, limited-English speakers; TCE focuses on people 60+.",
+   "how": "Find a site with the IRS locator.",
+   "url": "https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers"
+  },
+  {
+   "id": "us-snap",
+   "level": "us",
+   "cat": "food",
+   "who": [
+    "lowinc"
+   ],
+   "title": "SNAP (food stamps)",
+   "value": "Monthly grocery money",
+   "what": "Money every month on an EBT card for groceries.",
+   "who_text": "Households under the income limits. Since 2026, adults 18–64 without a child under 14 must work, volunteer or train 80 hours a month or get only 3 months in 3 years.",
+   "how": "Apply through your state (NY: ACCESS HRA in NYC, myBenefits elsewhere).",
+   "url": "https://www.fns.usda.gov/snap/recipient/eligibility"
+  },
+  {
+   "id": "us-wic",
+   "level": "us",
+   "cat": "food",
+   "who": [
+    "parent",
+    "family",
+    "lowinc"
+   ],
+   "title": "WIC",
+   "value": "Free food & formula",
+   "what": "Healthy food, baby formula, breastfeeding support and nutrition help.",
+   "who_text": "Pregnant and postpartum women, infants and kids under 5 in lower-income households.",
+   "how": "Apply at a local WIC office.",
+   "url": "https://www.fns.usda.gov/wic"
+  },
+  {
+   "id": "us-schoolmeals",
+   "level": "us",
+   "cat": "food",
+   "who": [
+    "family",
+    "lowinc",
+    "student"
+   ],
+   "title": "Free & reduced-price school meals",
+   "value": "Free",
+   "what": "Free or cheaper breakfast and lunch at school.",
+   "who_text": "Students from households under the income limits (many districts, including NYC, serve all students free).",
+   "how": "Ask your school or fill out the school meal form.",
+   "url": "https://www.fns.usda.gov/nslp"
+  },
+  {
+   "id": "us-summermeals",
+   "level": "us",
+   "cat": "food",
+   "who": [
+    "family",
+    "student"
+   ],
+   "title": "Free summer meals for kids",
+   "value": "Free",
+   "what": "Free meals at summer sites like parks, pools and libraries.",
+   "who_text": "Kids 18 and under. No application.",
+   "how": "Find a site near you when summer starts.",
+   "url": "https://www.fns.usda.gov/summer/sitefinder"
+  },
+  {
+   "id": "us-medicaid",
+   "level": "us",
+   "cat": "health",
+   "who": [
+    "lowinc",
+    "family",
+    "disability"
+   ],
+   "title": "Medicaid & CHIP",
+   "value": "Free or low-cost coverage",
+   "what": "Health coverage for lower-income adults, kids, pregnant people and people with disabilities.",
+   "who_text": "Income limits vary by state. New in 2027: some adults must report work or community service.",
+   "how": "Apply through your state marketplace (NY: NY State of Health).",
+   "url": "https://www.healthcare.gov/medicaid-chip/"
+  },
+  {
+   "id": "us-aca",
+   "level": "us",
+   "cat": "health",
+   "who": [
+    "all"
+   ],
+   "title": "Marketplace health insurance",
+   "value": "Income-based discounts",
+   "what": "Private health plans with tax credits that lower the monthly premium based on income.",
+   "who_text": "People without job-based or government coverage.",
+   "how": "Shop during open enrollment (NY: through Jan 31, 2027).",
+   "url": "https://www.healthcare.gov/"
+  },
+  {
+   "id": "us-extrahelp",
+   "level": "us",
+   "cat": "health",
+   "who": [
+    "senior",
+    "lowinc"
+   ],
+   "title": "Medicare Extra Help",
+   "value": "Cheaper prescriptions",
+   "what": "Lowers Medicare drug plan premiums, deductibles and copays.",
+   "who_text": "People on Medicare with limited income and resources.",
+   "how": "Apply online with Social Security.",
+   "url": "https://www.ssa.gov/medicare/part-d-extra-help"
+  },
+  {
+   "id": "us-ssi",
+   "level": "us",
+   "cat": "money",
+   "who": [
+    "senior",
+    "disability",
+    "lowinc"
+   ],
+   "title": "Supplemental Security Income (SSI)",
+   "value": "Monthly payments",
+   "what": "Monthly cash for people with very little income.",
+   "who_text": "People 65+, or blind, or with a disability, with limited income and resources.",
+   "how": "Apply with Social Security.",
+   "url": "https://www.ssa.gov/ssi"
+  },
+  {
+   "id": "us-liheap",
+   "level": "us",
+   "cat": "home",
+   "who": [
+    "lowinc"
+   ],
+   "title": "Heating & cooling bill help (LIHEAP)",
+   "value": "Bill help",
+   "what": "Money toward heating or cooling bills and emergency help if you are about to be shut off.",
+   "who_text": "Lower-income households. Called HEAP in New York.",
+   "how": "Apply through your state energy assistance office.",
+   "url": "https://www.acf.hhs.gov/ocs/programs/liheap"
+  },
+  {
+   "id": "us-lifeline",
+   "level": "us",
+   "cat": "home",
+   "who": [
+    "lowinc"
+   ],
+   "title": "Lifeline phone & internet discount",
+   "value": "$9.25/mo off",
+   "what": "A monthly discount on phone or internet service (one per household).",
+   "who_text": "Households on SNAP, Medicaid, SSI and similar programs, or under the income limit.",
+   "how": "Apply through the National Verifier.",
+   "url": "https://www.lifelinesupport.org/"
+  },
+  {
+   "id": "us-section8",
+   "level": "us",
+   "cat": "home",
+   "who": [
+    "lowinc"
+   ],
+   "title": "Housing Choice Voucher (Section 8)",
+   "value": "Rent help",
+   "what": "Pays part of your rent to a private landlord.",
+   "who_text": "Lower-income households; waitlists are long and often closed.",
+   "how": "Apply through your local housing authority (NYC: NYCHA).",
+   "url": "https://www.hud.gov/helping-americans/housing-choice-vouchers-tenants"
+  },
+  {
+   "id": "us-pell",
+   "level": "us",
+   "cat": "school",
+   "who": [
+    "student",
+    "lowinc"
+   ],
+   "title": "Pell Grant",
+   "value": "Up to $7,395/yr",
+   "what": "Free college money you never pay back.",
+   "who_text": "Undergraduates with financial need (2026–27 award year).",
+   "how": "File the FAFSA.",
+   "url": "https://studentaid.gov/understand-aid/types/grants/pell"
+  },
+  {
+   "id": "us-pslf",
+   "level": "us",
+   "cat": "school",
+   "who": [
+    "student"
+   ],
+   "title": "Public Service Loan Forgiveness",
+   "value": "Loans forgiven",
+   "what": "Forgives your remaining federal student loans after 120 qualifying payments.",
+   "who_text": "Full-time government or nonprofit workers with federal Direct Loans.",
+   "how": "Certify your employment on StudentAid.gov.",
+   "url": "https://studentaid.gov/manage-loans/forgiveness-cancellation/public-service"
+  },
+  {
+   "id": "us-headstart",
+   "level": "us",
+   "cat": "school",
+   "who": [
+    "family",
+    "lowinc"
+   ],
+   "title": "Head Start",
+   "value": "Free preschool",
+   "what": "Free early learning, meals and health services for young children.",
+   "who_text": "Kids birth to 5 from lower-income families, plus foster and homeless kids.",
+   "how": "Find a program near you.",
+   "url": "https://headstart.gov/center-locator"
+  },
+  {
+   "id": "us-vahealth",
+   "level": "us",
+   "cat": "health",
+   "who": [
+    "veteran"
+   ],
+   "title": "VA health care",
+   "value": "Free or low-cost",
+   "what": "Health care at VA facilities and approved community providers.",
+   "who_text": "Most veterans who served on active duty and weren’t dishonorably discharged.",
+   "how": "Apply online at VA.gov.",
+   "url": "https://www.va.gov/health-care/"
+  },
+  {
+   "id": "us-gibill",
+   "level": "us",
+   "cat": "school",
+   "who": [
+    "veteran"
+   ],
+   "title": "GI Bill",
+   "value": "Tuition + housing",
+   "what": "Pays for college, training and a monthly housing allowance.",
+   "who_text": "Veterans and service members; some benefits transfer to family.",
+   "how": "Apply at VA.gov.",
+   "url": "https://www.va.gov/education/"
+  },
+  {
+   "id": "ny-mybenefits",
+   "level": "ny",
+   "cat": "help",
+   "who": [
+    "all"
+   ],
+   "title": "myBenefits screener (NY outside NYC)",
+   "value": "Free tool",
+   "what": "Check eligibility and apply for SNAP, HEAP, child care help and more in one place.",
+   "who_text": "New York residents outside NYC (NYC residents use ACCESS NYC).",
+   "how": "Answer a few questions online.",
+   "url": "https://mybenefits.ny.gov/"
+  },
+  {
+   "id": "ny-empirepass",
+   "level": "ny",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "Empire Pass",
+   "value": "$80/yr",
+   "what": "Unlimited day-use vehicle entry to state parks, beaches, boat launches and DEC forest areas. 2027 passes are on sale.",
+   "who_text": "Anyone.",
+   "how": "Buy at the NY State Parks store or the Parks Explorer app.",
+   "url": "https://parks.ny.gov/visit/passes"
+  },
+  {
+   "id": "ny-golden",
+   "level": "ny",
+   "cat": "fun",
+   "who": [
+    "senior"
+   ],
+   "title": "Golden Park Program",
+   "value": "Free",
+   "what": "Free vehicle entry to state parks on weekdays (not holidays), plus discounts at some facilities.",
+   "who_text": "New York residents 62 and older.",
+   "how": "Show your NY driver license or state ID at the gate.",
+   "url": "https://parks.ny.gov/visit/passes"
+  },
+  {
+   "id": "ny-access",
+   "level": "ny",
+   "cat": "fun",
+   "who": [
+    "disability"
+   ],
+   "title": "NY Access Pass",
+   "value": "Free",
+   "what": "Free vehicle entry to most state parks and DEC day-use areas, free state park golf and more.",
+   "who_text": "New York residents with qualifying disabilities.",
+   "how": "Email or mail the application with proof.",
+   "url": "https://parks.ny.gov/visit/passes/access-pass"
+  },
+  {
+   "id": "ny-liberty",
+   "level": "ny",
+   "cat": "fun",
+   "who": [
+    "veteran"
+   ],
+   "title": "Lifetime Liberty Pass",
+   "value": "Free",
+   "what": "Free or discounted use of state parks, historic sites and facilities for life.",
+   "who_text": "New York veterans with a 40%+ service-connected disability, and Gold Star family members.",
+   "how": "Order from the NY State Parks store.",
+   "url": "https://parks.ny.gov/visit/passes"
+  },
+  {
+   "id": "ny-fishing",
+   "level": "ny",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "Free fishing days",
+   "value": "Free",
+   "what": "Fish any New York fresh water without a license on set weekends each year.",
+   "who_text": "Everyone.",
+   "how": "Check the DEC calendar for the next free days.",
+   "url": "https://dec.ny.gov/things-to-do/freshwater-fishing/free-fishing-days"
+  },
+  {
+   "id": "ny-museum",
+   "level": "ny",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "New York State Museum",
+   "value": "Free",
+   "what": "Free admission to the State Museum in Albany (suggested donation).",
+   "who_text": "Everyone.",
+   "how": "Walk in.",
+   "url": "https://www.nysm.nysed.gov/"
+  },
+  {
+   "id": "ny-escc",
+   "level": "ny",
+   "cat": "money",
+   "who": [
+    "family"
+   ],
+   "title": "Empire State Child Credit",
+   "value": "Up to $1,000/child",
+   "what": "A refundable state credit: up to $1,000 per child under 4 and $500 per child 4–16 for tax year 2026.",
+   "who_text": "New York families filing a state return with an SSN or ITIN for each child.",
+   "how": "File your NY return with Form IT-213.",
+   "url": "https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm"
+  },
+  {
+   "id": "ny-eitc",
+   "level": "ny",
+   "cat": "money",
+   "who": [
+    "lowinc",
+    "family"
+   ],
+   "title": "New York State EITC",
+   "value": "30% of federal EITC",
+   "what": "A state add-on to the federal Earned Income Credit.",
+   "who_text": "Anyone who gets the federal EITC (NYC residents also get a city credit).",
+   "how": "Claim it on your NY tax return.",
+   "url": "https://www.tax.ny.gov/pit/credits/earned_income_credit.htm"
+  },
+  {
+   "id": "ny-unclaimed",
+   "level": "ny",
+   "cat": "money",
+   "who": [
+    "all"
+   ],
+   "title": "Unclaimed funds",
+   "value": "Your money",
+   "what": "The state holds billions in forgotten bank accounts, refunds, deposits and paychecks.",
+   "who_text": "Anyone who has lived or worked in New York.",
+   "how": "Search your name for free (never pay a finder).",
+   "url": "https://www.osc.ny.gov/unclaimed-funds"
+  },
+  {
+   "id": "ny-star",
+   "level": "ny",
+   "cat": "money",
+   "who": [
+    "all",
+    "senior"
+   ],
+   "title": "STAR property tax relief",
+   "value": "School tax savings",
+   "what": "A credit or exemption on school property taxes; Enhanced STAR gives seniors more.",
+   "who_text": "Homeowners under the income limit; Enhanced STAR for 65+.",
+   "how": "Register with the Tax Department.",
+   "url": "https://www.tax.ny.gov/star/"
+  },
+  {
+   "id": "ny-pfl",
+   "level": "ny",
+   "cat": "money",
+   "who": [
+    "parent",
+    "family"
+   ],
+   "title": "Paid Family Leave",
+   "value": "Up to 12 weeks paid",
+   "what": "Paid, job-protected time off to bond with a new child or care for a seriously ill family member.",
+   "who_text": "Most private-sector workers in New York.",
+   "how": "Request leave with your employer and its insurer.",
+   "url": "https://paidfamilyleave.ny.gov/"
+  },
+  {
+   "id": "ny-essential",
+   "level": "ny",
+   "cat": "health",
+   "who": [
+    "lowinc"
+   ],
+   "title": "Essential Plan",
+   "value": "$0 premium",
+   "what": "Free full health coverage for people who earn too much for Medicaid. Since July 2026 it covers incomes up to 200% of the poverty line (about $31,900 for one person).",
+   "who_text": "New York residents under the income limit without other affordable coverage.",
+   "how": "Apply at NY State of Health.",
+   "url": "https://nystateofhealth.ny.gov/"
+  },
+  {
+   "id": "ny-chp",
+   "level": "ny",
+   "cat": "health",
+   "who": [
+    "family"
+   ],
+   "title": "Child Health Plus",
+   "value": "Free or low-cost",
+   "what": "Health insurance for kids under 19; free for many families.",
+   "who_text": "Any New York child under 19 regardless of immigration status; cost depends on income.",
+   "how": "Apply at NY State of Health.",
+   "url": "https://www.health.ny.gov/health_care/child_health_plus/"
+  },
+  {
+   "id": "ny-epic",
+   "level": "ny",
+   "cat": "health",
+   "who": [
+    "senior"
+   ],
+   "title": "EPIC prescription help",
+   "value": "Cheaper prescriptions",
+   "what": "Helps pay for prescriptions after Medicare Part D.",
+   "who_text": "New York seniors 65+ with income up to $75,000 (single) or $100,000 (married).",
+   "how": "Mail or fax the application.",
+   "url": "https://www.health.ny.gov/health_care/epic/"
+  },
+  {
+   "id": "ny-heap",
+   "level": "ny",
+   "cat": "home",
+   "who": [
+    "lowinc",
+    "senior"
+   ],
+   "title": "HEAP heating help",
+   "value": "Hundreds of $",
+   "what": "Money toward heating bills; emergency help if you are near a shut-off. Regular benefit opened Nov 2, 2026; emergency benefit opens Jan 4, 2027.",
+   "who_text": "Lower-income households.",
+   "how": "Apply online (NYC: ACCESS HRA) or at your county office.",
+   "url": "https://otda.ny.gov/programs/heap/"
+  },
+  {
+   "id": "ny-eap",
+   "level": "ny",
+   "cat": "home",
+   "who": [
+    "lowinc",
+    "all"
+   ],
+   "title": "Energy Affordability Program",
+   "value": "Monthly bill discount",
+   "what": "A discount on every electric and gas bill. Expanded in 2026 to households below state or area median income; about half of New York households qualify.",
+   "who_text": "Customers of major NY utilities under the income limit, or on HEAP, SNAP and similar programs.",
+   "how": "Apply through your utility (links at ny.gov/eap).",
+   "url": "https://dps.ny.gov/energy-affordability-program"
+  },
+  {
+   "id": "ny-excelsior",
+   "level": "ny",
+   "cat": "school",
+   "who": [
+    "student"
+   ],
+   "title": "Excelsior Scholarship",
+   "value": "Free SUNY/CUNY tuition",
+   "what": "Covers tuition at SUNY and CUNY after other aid. The spring 2027 application is open.",
+   "who_text": "Full-time New York students from families earning $125,000 or less.",
+   "how": "Apply with HESC after the FAFSA and TAP.",
+   "url": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/excelsior-scholarship-program"
+  },
+  {
+   "id": "ny-tap",
+   "level": "ny",
+   "cat": "school",
+   "who": [
+    "student",
+    "lowinc"
+   ],
+   "title": "Tuition Assistance Program (TAP)",
+   "value": "Grant",
+   "what": "A state grant for college tuition you don’t pay back.",
+   "who_text": "New York residents at approved NY colleges, under the income limits.",
+   "how": "Apply right after your FAFSA.",
+   "url": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/tuition-assistance-program-tap"
+  },
+  {
+   "id": "ny-childcare",
+   "level": "ny",
+   "cat": "school",
+   "who": [
+    "family",
+    "parent",
+    "lowinc"
+   ],
+   "title": "Child Care Assistance",
+   "value": "Help paying for care",
+   "what": "Pays most of the cost of licensed child care.",
+   "who_text": "Working or in-school parents under the income limit.",
+   "how": "Apply with your local social services office (NYC: ACS).",
+   "url": "https://ocfs.ny.gov/programs/childcare/stateplan/assistance.php"
+  },
+  {
+   "id": "nyc-access",
+   "level": "nyc",
+   "cat": "help",
+   "who": [
+    "all"
+   ],
+   "title": "ACCESS NYC screener",
+   "value": "Free tool",
+   "what": "Check eligibility for 40+ city, state and federal programs in about 10 minutes, in 11 languages.",
+   "who_text": "Anyone in NYC.",
+   "how": "Answer the questions online.",
+   "url": "https://access.nyc.gov/"
+  },
+  {
+   "id": "nyc-idnyc",
+   "level": "nyc",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "IDNYC",
+   "value": "Free museum memberships",
+   "what": "A free city ID that gets you free one-year memberships at 35+ museums, zoos, gardens and concert halls.",
+   "who_text": "NYC residents 10 and older, regardless of immigration status.",
+   "how": "Book an appointment and bring proof of identity and address.",
+   "url": "https://www.nyc.gov/site/idnyc/benefits/museums-and-cultural-institutions.page"
+  },
+  {
+   "id": "nyc-culturepass",
+   "level": "nyc",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "Culture Pass",
+   "value": "Free museum tickets",
+   "what": "Reserve free day passes to 100+ museums, gardens and performance venues with a library card.",
+   "who_text": "NYC library cardholders 13+ (one pass per place per year).",
+   "how": "Reserve at culturepass.nyc.",
+   "url": "https://culturepass.nyc/"
+  },
+  {
+   "id": "nyc-coolculture",
+   "level": "nyc",
+   "cat": "fun",
+   "who": [
+    "family"
+   ],
+   "title": "Cool Culture Family Pass",
+   "value": "Free",
+   "what": "Free unlimited general admission for the family at 90 cultural institutions for a year.",
+   "who_text": "Families with kids in participating early-childhood programs.",
+   "how": "Ask your child’s program.",
+   "url": "https://www.coolculture.org/"
+  },
+  {
+   "id": "nyc-freemuseums",
+   "level": "nyc",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "Free and pay-what-you-wish museum hours",
+   "value": "Free times",
+   "what": "Many museums are free or pay-what-you-wish on set days or evenings.",
+   "who_text": "Everyone (some are for NY residents).",
+   "how": "See the city’s list before you go.",
+   "url": "https://www.nyc.gov/site/dcla/resources/free-and-suggested-admission.page"
+  },
+  {
+   "id": "nyc-nmai",
+   "level": "nyc",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "National Museum of the American Indian",
+   "value": "Always free",
+   "what": "A Smithsonian museum in the old Custom House at Bowling Green.",
+   "who_text": "Everyone.",
+   "how": "Walk in.",
+   "url": "https://americanindian.si.edu/visit/newyork"
+  },
+  {
+   "id": "nyc-rec",
+   "level": "nyc",
+   "cat": "fun",
+   "who": [
+    "youth",
+    "senior",
+    "veteran",
+    "disability",
+    "all"
+   ],
+   "title": "NYC Parks recreation centers",
+   "value": "Free–$150/yr",
+   "what": "Gyms, pools, classes and courts at city rec centers.",
+   "who_text": "Free for 24 and under; $25/yr for 62+, veterans and people with disabilities; $100–$150/yr for adults.",
+   "how": "Sign up at any rec center with photo ID.",
+   "url": "https://www.nycgovparks.org/programs/recreation-centers/membership"
+  },
+  {
+   "id": "nyc-pools",
+   "level": "nyc",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "Outdoor public pools",
+   "value": "Free",
+   "what": "Free outdoor pools in every borough, late June to Labor Day.",
+   "who_text": "Everyone.",
+   "how": "Bring a lock and a white T-shirt if you want one.",
+   "url": "https://www.nycgovparks.org/facilities/outdoor-pools"
+  },
+  {
+   "id": "nyc-swim",
+   "level": "nyc",
+   "cat": "fun",
+   "who": [
+    "youth",
+    "all"
+   ],
+   "title": "Free swim lessons",
+   "value": "Free",
+   "what": "Learn-to-swim classes for kids and adults at city pools.",
+   "who_text": "Everyone; lottery-based in some seasons.",
+   "how": "Register on the NYC Parks site.",
+   "url": "https://www.nycgovparks.org/programs/aquatics"
+  },
+  {
+   "id": "nyc-shapeup",
+   "level": "nyc",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "Shape Up NYC",
+   "value": "Free",
+   "what": "Free fitness classes (yoga, Zumba, boot camp) in parks and rec centers.",
+   "who_text": "Everyone; no membership needed.",
+   "how": "Drop in at any listed class.",
+   "url": "https://www.nycgovparks.org/programs/recreation/shape-up-nyc"
+  },
+  {
+   "id": "nyc-shakespeare",
+   "level": "nyc",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "Shakespeare in the Park",
+   "value": "Free tickets",
+   "what": "Free summer theater at the Delacorte in Central Park.",
+   "who_text": "Everyone.",
+   "how": "Enter the digital lottery or wait in line on show day.",
+   "url": "https://publictheater.org/programs/shakespeare-in-the-park/"
+  },
+  {
+   "id": "nyc-summerstage",
+   "level": "nyc",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "SummerStage",
+   "value": "Free concerts",
+   "what": "Free outdoor concerts in parks across all five boroughs every summer.",
+   "who_text": "Everyone.",
+   "how": "Check the lineup; most shows need no ticket.",
+   "url": "https://cityparksfoundation.org/summerstage/"
+  },
+  {
+   "id": "nyc-library",
+   "level": "nyc",
+   "cat": "school",
+   "who": [
+    "all"
+   ],
+   "title": "Free library card perks",
+   "value": "Free",
+   "what": "Beyond books: museum passes, Wi-Fi hotspot loans, free English classes, streaming movies and job help.",
+   "who_text": "Anyone who lives, works or studies in NY State.",
+   "how": "Get a card online or at any branch.",
+   "url": "https://www.nypl.org/library-card"
+  },
+  {
+   "id": "nyc-ferry",
+   "level": "nyc",
+   "cat": "transit",
+   "who": [
+    "all"
+   ],
+   "title": "Staten Island Ferry",
+   "value": "Always free",
+   "what": "Free 24/7 ferry between Manhattan and Staten Island with Statue of Liberty views.",
+   "who_text": "Everyone.",
+   "how": "Walk on at Whitehall or St. George.",
+   "url": "https://www.siferry.com/"
+  },
+  {
+   "id": "nyc-fairfares",
+   "level": "nyc",
+   "cat": "transit",
+   "who": [
+    "lowinc"
+   ],
+   "title": "Fair Fares NYC",
+   "value": "Half-price subway & bus",
+   "what": "50% off subway, local bus and Access-A-Ride fares. Expanded Nov 30, 2026 to households up to 200% of the poverty line.",
+   "who_text": "NYC residents 18–64 under the income limit, regardless of immigration status.",
+   "how": "Apply online through ACCESS HRA.",
+   "url": "https://www.nyc.gov/site/fairfares/index.page"
+  },
+  {
+   "id": "nyc-reducedfare",
+   "level": "nyc",
+   "cat": "transit",
+   "who": [
+    "senior",
+    "disability"
+   ],
+   "title": "MTA Reduced Fare",
+   "value": "Half-price fares",
+   "what": "Half-price subway and bus rides.",
+   "who_text": "People 65+ and people with qualifying disabilities.",
+   "how": "Apply with the MTA for a Reduced-Fare OMNY card.",
+   "url": "https://www.mta.info/fares/reduced-fare"
+  },
+  {
+   "id": "nyc-studentomny",
+   "level": "nyc",
+   "cat": "transit",
+   "who": [
+    "student",
+    "youth"
+   ],
+   "title": "Student OMNY card",
+   "value": "Free rides",
+   "what": "Free subway and bus rides for getting to school and activities.",
+   "who_text": "NYC public, charter and private school students (K–12).",
+   "how": "Get the card from your school.",
+   "url": "https://www.schools.nyc.gov/school-life/transportation/student-omny-cards"
+  },
+  {
+   "id": "nyc-citibike",
+   "level": "nyc",
+   "cat": "transit",
+   "who": [
+    "lowinc"
+   ],
+   "title": "Citi Bike Reduced Fare",
+   "value": "$5/month",
+   "what": "Unlimited 45-minute classic rides with no annual commitment; e-bike rides capped at $3.65 from Jan 19, 2027.",
+   "who_text": "NYCHA residents and SNAP recipients 16+.",
+   "how": "Sign up on the Citi Bike site with your EBT or NYCHA number.",
+   "url": "https://citibikenyc.com/pricing/reducedfare"
+  },
+  {
+   "id": "nyc-3k",
+   "level": "nyc",
+   "cat": "school",
+   "who": [
+    "family"
+   ],
+   "title": "Free 3-K and Pre-K",
+   "value": "Free (saves ~$26,000/yr)",
+   "what": "Free full-day early education for 3- and 4-year-olds.",
+   "who_text": "All NYC families, regardless of income or immigration status.",
+   "how": "Apply through MySchools when applications open (usually winter).",
+   "url": "https://www.schools.nyc.gov/enrollment/enroll-grade-by-grade/pre-k"
+  },
+  {
+   "id": "nyc-2k",
+   "level": "nyc",
+   "cat": "school",
+   "who": [
+    "family",
+    "parent"
+   ],
+   "title": "Free 2-K child care",
+   "value": "Free (limited seats)",
+   "what": "Free full-day, full-year care for 2-year-olds. 2,000 seats launched fall 2026; 12,000 seats from fall 2027 including all of the Bronx and Staten Island.",
+   "who_text": "NYC families with a 2-year-old in participating areas.",
+   "how": "Apply through MySchools or a Family Welcome Center.",
+   "url": "https://www.schools.nyc.gov/enrollment/enroll-grade-by-grade/2-k"
+  },
+  {
+   "id": "nyc-schoolfood",
+   "level": "nyc",
+   "cat": "food",
+   "who": [
+    "family",
+    "student"
+   ],
+   "title": "Free school breakfast & lunch",
+   "value": "Free",
+   "what": "Free breakfast and lunch for every NYC public school student, no forms.",
+   "who_text": "All NYC public school students.",
+   "how": "Nothing to do.",
+   "url": "https://www.schools.nyc.gov/school-life/food"
+  },
+  {
+   "id": "nyc-summerrising",
+   "level": "nyc",
+   "cat": "school",
+   "who": [
+    "family",
+    "student"
+   ],
+   "title": "Summer Rising",
+   "value": "Free",
+   "what": "Free summer academics, trips and enrichment.",
+   "who_text": "NYC students in grades K–8.",
+   "how": "Apply through the city when registration opens in spring.",
+   "url": "https://www.schools.nyc.gov/enrollment/summer"
+  },
+  {
+   "id": "nyc-syep",
+   "level": "nyc",
+   "cat": "money",
+   "who": [
+    "youth",
+    "student"
+   ],
+   "title": "Summer Youth Employment (SYEP)",
+   "value": "Paid summer job",
+   "what": "Paid summer jobs and internships.",
+   "who_text": "NYC youth 14–24.",
+   "how": "Apply in early spring.",
+   "url": "https://www.nyc.gov/site/dycd/services/jobs-internships/summer-youth-employment-program-syep.page"
+  },
+  {
+   "id": "nyc-taxprep",
+   "level": "nyc",
+   "cat": "money",
+   "who": [
+    "lowinc",
+    "family",
+    "all"
+   ],
+   "title": "NYC Free Tax Prep",
+   "value": "Free",
+   "what": "IRS-certified preparers file your return for free at 140+ sites or online.",
+   "who_text": "Filers earning about $71,000 or less without dependents, or $97,000 with dependents.",
+   "how": "Find a site at nyc.gov/taxprep (2027 season starts in January).",
+   "url": "https://www.nyc.gov/site/dca/consumers/file-your-taxes.page"
+  },
+  {
+   "id": "nyc-eitc",
+   "level": "nyc",
+   "cat": "money",
+   "who": [
+    "lowinc",
+    "family"
+   ],
+   "title": "NYC Earned Income Credit",
+   "value": "City tax credit",
+   "what": "A city add-on to the federal and state EITC.",
+   "who_text": "NYC residents who get the federal EITC.",
+   "how": "Claim it on your NY state return.",
+   "url": "https://access.nyc.gov/programs/earned-income-tax-credit-eitc/"
+  },
+  {
+   "id": "nyc-care",
+   "level": "nyc",
+   "cat": "health",
+   "who": [
+    "all",
+    "lowinc"
+   ],
+   "title": "NYC Care",
+   "value": "Low or no cost",
+   "what": "Primary care, specialists and prescriptions at NYC Health + Hospitals.",
+   "who_text": "NYC residents who can’t get health insurance, regardless of immigration status.",
+   "how": "Call 1-646-NYC-CARE or enroll at a hospital.",
+   "url": "https://www.nyccare.nyc/"
+  },
+  {
+   "id": "nyc-rentfreeze",
+   "level": "nyc",
+   "cat": "home",
+   "who": [
+    "senior",
+    "disability"
+   ],
+   "title": "Rent Freeze (SCRIE/DRIE)",
+   "value": "Rent frozen",
+   "what": "Freezes your rent; the city pays future increases.",
+   "who_text": "Tenants 62+ (SCRIE) or with a disability (DRIE) in rent-regulated apartments with household income of $50,000 or less.",
+   "how": "Apply with the city Department of Finance.",
+   "url": "https://www.nyc.gov/site/rentfreeze/index.page"
+  },
+  {
+   "id": "nyc-bigapple",
+   "level": "nyc",
+   "cat": "home",
+   "who": [
+    "lowinc"
+   ],
+   "title": "Big Apple Connect",
+   "value": "Free internet + TV",
+   "what": "Free high-speed internet, router and basic cable TV.",
+   "who_text": "Residents of participating NYCHA developments (funded through June 2028).",
+   "how": "Sign up with Optimum or Spectrum, depending on your building.",
+   "url": "https://www.nyc.gov/assets/bigappleconnect"
+  },
+  {
+   "id": "nyc-cityfheps",
+   "level": "nyc",
+   "cat": "home",
+   "who": [
+    "lowinc"
+   ],
+   "title": "CityFHEPS rental assistance",
+   "value": "Rent help",
+   "what": "A rental voucher that helps people leave or avoid shelter.",
+   "who_text": "Lower-income New Yorkers in or at risk of entering shelter.",
+   "how": "Ask HRA or your shelter case worker.",
+   "url": "https://www.nyc.gov/site/hra/help/cityfheps.page"
+  },
+  {
+   "id": "nyc-onehot",
+   "level": "nyc",
+   "cat": "home",
+   "who": [
+    "lowinc"
+   ],
+   "title": "One-Shot Deal emergency help",
+   "value": "One-time payment",
+   "what": "Emergency money for back rent, utility shut-offs or moving costs.",
+   "who_text": "New Yorkers facing an emergency they can’t cover.",
+   "how": "Apply through ACCESS HRA.",
+   "url": "https://www.nyc.gov/site/hra/help/emergency-assistance.page"
+  },
+  {
+   "id": "nyc-rtc",
+   "level": "nyc",
+   "cat": "home",
+   "who": [
+    "lowinc",
+    "all"
+   ],
+   "title": "Free lawyer if you face eviction",
+   "value": "Free",
+   "what": "Free legal help for tenants in housing court; full representation for lower-income tenants.",
+   "who_text": "NYC tenants facing eviction.",
+   "how": "Call 311 and ask for the Tenant Helpline.",
+   "url": "https://www.nyc.gov/site/hra/help/legal-services-for-tenants.page"
+  },
+  {
+   "id": "nyc-oac",
+   "level": "nyc",
+   "cat": "food",
+   "who": [
+    "senior"
+   ],
+   "title": "Older Adult Centers",
+   "value": "Free meals & classes",
+   "what": "Free or low-cost meals, exercise, classes and trips.",
+   "who_text": "New Yorkers 60+.",
+   "how": "Find a center near you with NYC Aging.",
+   "url": "https://www.nyc.gov/site/dfta/services/older-adult-centers.page"
+  }
+ ]
+}
