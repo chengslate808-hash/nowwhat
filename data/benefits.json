@@ -202,7 +202,7 @@
    "what": "Free brand-name tax software for your federal return. (IRS Direct File was discontinued in 2025.)",
    "who_text": "Lower- and middle-income filers (the 2026 limit was $89,000 adjusted gross income).",
    "how": "Start from the IRS site so you land on the free version.",
-   "url": "https://www.irs.gov/filing/irs-free-file-do-your-federal-taxes-for-free"
+   "url": "https://www.irs.gov/filing/irs-free-file-do-your-taxes-for-free"
   },
   {
    "id": "us-vita",
@@ -535,10 +535,10 @@
    ],
    "title": "Free fishing days",
    "value": "Free",
-   "what": "Fish any New York fresh water without a license on set weekends each year.",
+   "what": "Fish any New York fresh water without a license on six set days a year, including a June weekend, National Hunting & Fishing Day in September and Veterans Day. Kids under 16 always fish free.",
    "who_text": "Everyone.",
    "how": "Check the DEC calendar for the next free days.",
-   "url": "https://dec.ny.gov/things-to-do/freshwater-fishing/free-fishing-days"
+   "url": "https://dec.ny.gov/things-to-do/freshwater-fishing/learn-to-fish"
   },
   {
    "id": "ny-museum",
@@ -1001,7 +1001,7 @@
    "what": "Unlimited 45-minute classic rides with no annual commitment; e-bike rides capped at $3.65 from Jan 19, 2027.",
    "who_text": "NYCHA residents and SNAP recipients 16+.",
    "how": "Sign up on the Citi Bike site with your EBT or NYCHA number.",
-   "url": "https://citibikenyc.com/pricing/reducedfare"
+   "url": "https://www.citibikenyc.com/pricing/reducedfare"
   },
   {
    "id": "nyc-3k",
@@ -1176,9 +1176,9 @@
    "title": "One-Shot Deal emergency help",
    "value": "One-time payment",
    "what": "Emergency money for back rent, utility shut-offs or moving costs.",
-   "who_text": "New Yorkers facing an emergency they can’t cover.",
+   "who_text": "Lower-income New Yorkers facing an emergency they can’t cover; most people repay some or all of it.",
    "how": "Apply through ACCESS HRA.",
-   "url": "https://www.nyc.gov/site/hra/help/emergency-assistance.page"
+   "url": "https://access.nyc.gov/programs/one-shot-deal"
   },
   {
    "id": "nyc-rtc",
@@ -1204,10 +1204,10 @@
    ],
    "title": "Older Adult Centers",
    "value": "Free meals & classes",
-   "what": "Free or low-cost meals, exercise, classes and trips.",
+   "what": "Free membership with meals, exercise, classes and trips at 300+ centers.",
    "who_text": "New Yorkers 60+.",
    "how": "Find a center near you with NYC Aging.",
-   "url": "https://www.nyc.gov/site/dfta/services/older-adult-centers.page"
+   "url": "https://www.nyc.gov/site/dfta/services/older-adult-center.page"
   }
  ]
 }

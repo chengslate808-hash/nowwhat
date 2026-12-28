@@ -1,0 +1,91 @@
+/* NowWhat — 90s web portal skin (think 1997 Yahoo!). Loaded after each page's own <style>, so it only
+   swaps colors, fonts and borders: layouts and features stay the same. Remove the <link> to go back. */
+:root{
+  --bg:#fff;--tx:#000;--mut:#555;--line:#b9b9b9;--rule:#000080;--acc:#cc0000;--up:#007a00;--dn:#cc0000;--bar:#d6d6d6;--amb:#996600;
+  --link:#0000ee;--visited:#551a8b;--face:#c0c0c0;--navy:#000080;--paper:#ffffcc;--tint:#eef0fa;
+  --serif:"Times New Roman",Times,"Noto Serif SC","Songti SC","Noto Serif Devanagari","Noto Naskh Arabic",serif;
+  --sans:Verdana,Geneva,Tahoma,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans Devanagari","Noto Sans Arabic",sans-serif;
+  color-scheme:light}
+html{background:#fff}
+body{background:#fff;color:#000;font-size:13px;-webkit-font-smoothing:auto}
+a{color:var(--link);text-decoration:underline}a:visited{color:var(--visited)}a:hover{color:#f00}
+::selection{background:var(--navy);color:#fff}
+
+/* ---------- shared bits ---------- */
+.mut,.meta,.sub{color:var(--mut)}
+.langs a,.sitenav a,.nav a{color:var(--link)!important;text-decoration:underline}
+.langs a.on,.sitenav a.on,.nav a.on{color:#000!important;font-weight:700;text-decoration:none}
+.logo,.logo a,a.logo{font-family:var(--serif)!important;font-style:italic;font-weight:700;color:#cc0000!important;
+  text-shadow:2px 2px 0 #000;letter-spacing:-.01em;text-decoration:none!important}
+.fl{font-family:var(--serif)!important;font-style:italic;color:#cc0000!important;text-shadow:1px 1px 0 #000}
+footer{border-top:2px groove #ddd!important;color:#444!important;font-size:11px!important}
+html[lang=en] footer::after{content:"Best viewed in any browser at 800\00D7 600 or larger \00B7  No cookies were harmed.";display:block;margin-top:8px;font-style:italic;color:#777}
+/* beveled Windows-95-style buttons */
+.btn,.filters button,.seg button,.toggle button,.pkall,.pkmrow button[type=submit],.picker button,.linkbtn,
+.bftabs button,.bfchips button,.bfgo{
+  background:var(--face)!important;color:#000!important;border:2px outset #f4f4f4!important;border-radius:0!important;
+  font:12px var(--sans)!important;text-decoration:none!important;padding:4px 10px!important;cursor:pointer;box-shadow:none!important}
+.btn:active,.filters button:active,.seg button:active,.pkall:active,.picker button:active,.bfchips button:active{border-style:inset!important}
+.filters button[aria-pressed=true],.seg button.on,.seg button[aria-pressed=true],.toggle button.on,.picker button.on,.picker button[aria-pressed=true],
+.bfchips button[aria-pressed=true]{background:var(--navy)!important;color:#fff!important;border-style:inset!important}
+input,select,textarea{background:#fff!important;color:#000!important;border:2px inset #e4e4e4!important;border-radius:0!important;font:13px var(--sans)!important}
+/* "portal box": a bordered panel with a navy title bar */
+.card,#goodcard,.grp,.sec,.all,.bfsec{border:1px solid #7f7f7f!important;background:#fff;padding:0 10px 10px!important;margin-top:0}
+.card h2,#goodcard h2,.grp h2,.sec>h2,.all>h2,.bfsec>h2{
+  background:var(--navy);color:#fff!important;margin:0 -10px 10px!important;padding:3px 10px!important;
+  font:700 13px var(--sans)!important;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card h2 *,#goodcard h2 *,.grp h2 *,.sec>h2 *,.bfsec>h2 *{color:#dfe3ff!important}
+.card h2 .tabs button{color:#dfe3ff!important;text-decoration:underline}
+.card h2 .tabs button.on{color:#fff!important;font-weight:700}
+.col-rule::before,.good li+li::before,.pkq+.pkq::before{display:none!important}
+.callout,.note{background:var(--paper)!important;border:1px solid #c9c27a!important;color:#000}
+.pill.red,.pill.amber{font-weight:700}
+.pill.red{color:#cc0000!important}.pill.amber{color:#996600!important}
+.chip{border:1px solid #999!important;color:#333!important;background:#f3f3f3}
+.chip.warn{color:#996600!important;border-color:#c9a400!important;background:#fffbe0}
+
+/* ---------- homepage ---------- */
+.util{border-bottom:1px solid #ccc;font-size:11px}
+.sitenav{border-inline-end:1px solid #999}
+.mast{border-bottom:0!important;padding-top:10px}
+.logo{font-size:clamp(44px,6.5vw,68px)!important}
+.dateline{border-top:2px groove #ddd;border-bottom:2px groove #ddd!important;background:var(--tint);padding:4px 8px!important;font-size:11px}
+.dateline .tag{color:#000080!important;font-weight:700}
+.dot{border-radius:0;background:#f00}
+#hero{background:var(--paper);border:1px solid #c9c27a;padding:12px 16px}
+#hero p{font-weight:700!important;color:#000}
+.kicker{color:#cc0000!important}
+#tape{border:1px solid #7f7f7f!important}
+.grid{column-gap:12px!important;row-gap:12px!important}
+.news a,.good a{font-weight:700}
+.news li:first-child a{font-size:21px}
+ol.news li::before{color:#cc0000!important}
+.list li,ol.news li,.deal,.row{border-top:1px dotted #aaa!important}
+.list li:first-child,ol.news li:first-child,.deal:first-child{border-top:0!important}
+.bar,.pkbar{background:#d6d6d6!important;border:1px solid #888}
+.bar i,.pkbar i{background:var(--navy)!important}
+/* Today's Picks */
+#picks{background:#fff}
+.pkside{background:var(--face)!important;color:#000!important;border:2px outset #f4f4f4!important;border-radius:0!important}
+.pkside small{color:#333!important}
+.pkside:not(:disabled):hover{background:#d4d4d4!important}
+.pkside.on{background:var(--navy)!important;color:#fff!important;border-style:inset!important}.pkside.on small{color:#dfe3ff!important;opacity:1}
+.pkside.on.win{background:#007a00!important}.pkside.on.loss{background:#cc0000!important}
+.pkbanner{background:var(--paper);border:1px solid #c9c27a!important;padding:6px 10px!important}
+.pklink{color:var(--link)!important}
+.pkcl{color:#000}
+#picks.pkhi{animation:none;outline:3px dashed #cc0000;outline-offset:2px}
+
+/* ---------- NowDeals / NowPerks / NowBenefits pages ---------- */
+.top{border-bottom:3px double var(--navy)!important}
+h1{font-family:var(--serif)!important;color:var(--navy)!important}
+.lede{font-family:var(--serif)}
+.filters{background:#fff}
+.val{color:#007a00;font-family:var(--serif)}
+.name{font-family:var(--serif);font-weight:700}
+.summary>div{border:2px inset #e4e4e4!important;background:#fff}
+.row input[type=checkbox]{accent-color:var(--navy)}
+details{border:1px solid #999!important;background:#fafafa;padding:6px 10px!important}
+.all h3{background:var(--tint);padding:2px 6px;font-family:var(--sans)!important;font-size:13px!important}
+@media(prefers-reduced-motion:no-preference){.dot{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}}
+.sec,.grp,.all,.bfsec{margin-bottom:12px!important}
