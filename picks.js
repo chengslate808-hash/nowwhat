@@ -137,6 +137,23 @@ export function keepsFacts(en, tr, names) {
   return digits(en.q).every((d) => have.has(d));
 }
 
+// When the AI translation of a game question drops or changes a team name, build it from a fixed template instead of
+// showing English (12-28: zh lost "Lions" and "Miami (FL)"). Only for plain games and spreads, whose wording is fixed.
+const TX_GAME = {
+  zh: { ml: (a, b) => `${a}还是${b}？`, sp: (f, n) => [`${f}会赢${n}分或更多吗？`, `${f}赢${n}+`, `未赢${n}+`] },
+  es: { ml: (a, b) => `¿${a} o ${b}?`, sp: (f, n) => [`¿Ganarán los ${f} por ${n} o más?`, `${f} por ${n}+`, `No por ${n}+`] },
+  hi: { ml: (a, b) => `${a} या ${b}?`, sp: (f, n) => [`क्या ${f} ${n} या उससे अधिक अंतर से जीतेंगे?`, `${f} ${n}+ से`, `${n}+ से नहीं`] },
+  ar: { ml: (a, b) => `${a} أم ${b}؟`, sp: (f, n) => [`هل سيفوز ${f} بفارق ${n} أو أكثر؟`, `${f} بفارق ${n}+`, `ليس بفارق ${n}+`] },
+};
+export function gameTx(q, l, topic) {
+  const T = TX_GAME[l];
+  if (!T || !q.sports) return null;
+  const w = spreadWords(q);
+  if (w) { const [tq, a, b] = T.sp(w.fav, w.n); return { q: tq, a, b, topic: topic || q.topic }; }
+  if (q.kind === "moneyline" && q.a && q.b && /^.+ or .+\?$/.test(q.q || "")) return { q: T.ml(q.a, q.b), a: q.a, b: q.b, topic: topic || q.topic };
+  return null;
+}
+
 // ---------- freeze ----------
 export async function freezeDay(D, { callClaude, okTx, langs, recent = new Set() }) {
   const now = Date.now();
@@ -205,9 +222,11 @@ export async function freezeDay(D, { callClaude, okTx, langs, recent = new Set()
       const names = namesOf(q);
       for (const l of langs) {
         const v = x[l];
-        if (!v || !["q", "a", "b", "topic"].every((k) => okTx(l, v[k]))) continue;
-        if (!keepsFacts(q, v, names)) { console.log("picks: dropped", l, "translation of", q.q, "(name or number changed)"); continue; }
-        q.tr[l] = { q: v.q, a: v.a, b: v.b, topic: v.topic };
+        const ok = v && ["q", "a", "b", "topic"].every((k) => okTx(l, v[k]));
+        if (ok && keepsFacts(q, v, names)) { q.tr[l] = { q: v.q, a: v.a, b: v.b, topic: v.topic }; continue; }
+        const g = gameTx(q, l, v && okTx(l, v.topic) ? v.topic : null);
+        if (g && keepsFacts(q, g, names)) { q.tr[l] = g; console.log("picks: template", l, "translation of", q.q); continue; }
+        if (ok) console.log("picks: dropped", l, "translation of", q.q, "(name or number changed)");
       }
     }
   } catch (e) { console.log("picks: wording", e.message); }

@@ -251,7 +251,7 @@ def render_deals(lang, data, today, tr):
     return f"""<!doctype html>
 <html lang="{lang}" dir="{"rtl" if lang == "ar" else "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(T("d_title"))}</title><meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{canon}">{alternates("/deals")}<meta name="theme-color" content="#121212">
+<link rel="canonical" href="{canon}">{alternates("/deals")}<meta name="theme-color" content="#000080">
 <meta property="og:title" content="{e(T("d_title"))}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon-180.png"><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -275,10 +275,10 @@ h1{{font:700 clamp(34px,6vw,52px)/1.05 var(--serif);letter-spacing:-.02em;margin
 .callout{{border:1px solid var(--line);padding:14px 16px;margin-top:30px;font-size:14px}}.callout b{{font-family:var(--serif);font-size:17px}}
 .empty{{color:var(--mut);padding:20px 0}}footer{{margin-top:36px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--mut);line-height:1.6}}
 @media(max-width:600px){{body{{padding:0 16px 32px}}.deal{{gap:10px}}.name{{font-size:17px}}.val{{font-size:18px}}}}
-</style>
+</style><link rel="stylesheet" href="/retro.css?v=1">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 </head><body>
-<div class="top"><a class="logo" href="{P}/" dir="ltr">NowWhat</a><nav class="nav"><a href="{P}/">{e(T("nav_news"))}</a><a href="{P}/deals" class="on">NowDeals</a><a href="{P}/perks">NowPerks</a></nav></div>
+<div class="top"><a class="logo" href="{P}/" dir="ltr">NowWhat</a><nav class="nav"><a href="{P}/">{e(T("nav_news"))}</a><a href="{P}/deals" class="on">NowDeals</a><a href="{P}/perks">NowPerks</a><a href="{P}/benefits">NowBenefits</a></nav></div>
 <nav class="langs" aria-label="Language">{langs_nav(lang, "/deals")}</nav>
 <main>
 <h1>NowDeals</h1>
@@ -343,12 +343,17 @@ def main():
     for c in perks["CREDITS"]:
         strings += [c.get("name"), c.get("how"), c.get("every")]
     strings += list((perks.get("CARD_NOTES") or {}).values())
+    import benefits_page as BP
+    bdata = BP.load(os.path.join(ROOT, "data", "benefits.json"))
+    strings += BP.strings(bdata)
     tr = build_translations(strings)
+    H = dict(e=e, pre=pre, BASE=BASE, fmt=fmt, alternates=alternates, langs_nav=langs_nav, nav_news=UI["nav_news"], about=UI["about"], privacy=UI["privacy"])
     for lang in LANGS:
         open(out_path("deals", lang), "w").write(render_deals(lang, data, today, tr))
         open(out_path("perks", lang), "w").write(render_perks(lang, perks, data, today, tr))
+        open(out_path("benefits", lang), "w").write(BP.render(lang, bdata, tr, H))
     n = sum(1 for d in data.get("deals", []) if live(d) and d.get("kind") in ("food", "anyone"))
-    print(f"deals page: {n} deals, {sum(1 for b in data.get('bonuses', []) if live(b))} bonuses · perks page: {len(perks['CARDS'])} cards, {len(perks['CREDITS'])} credits · {len(LANGS)} languages")
+    print(f"deals page: {n} deals, {sum(1 for b in data.get('bonuses', []) if live(b))} bonuses · perks page: {len(perks['CARDS'])} cards, {len(perks['CREDITS'])} credits · benefits page: {len(bdata['benefits'])} benefits · {len(LANGS)} languages")
 
 
 if __name__ == "__main__":

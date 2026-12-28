@@ -139,9 +139,9 @@ function shell(lang, { title, desc, path, body, graph }) {
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}${pre(lang)}${path}">${alternates(path)}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${BASE}${pre(lang)}${path}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="nowwhat"><meta property="og:locale" content="${OG_LOCALE[lang]}"><meta property="og:image" content="${BASE}/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#121212"><link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000080"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="icon" href="/icon-180.png"><link rel="alternate" type="application/rss+xml" title="nowwhat" href="${BASE}${pre(lang)}/feed.xml">
-<style>${PAGE_CSS}</style>${ld(graph)}</head><body>
+<style>${PAGE_CSS}</style><link rel="stylesheet" href="/retro.css?v=1">${ld(graph)}</head><body>
 <header><a class="logo" dir="ltr" href="${pre(lang)}/">NowWhat</a><span class="mut"><a href="${pre(lang)}/">${esc(t("live"))} →</a></span>
 <nav class="langs">${LANGS.map((l) => `<a class="${l === lang ? "on" : ""}" lang="${l}" hreflang="${l}" href="${pre(l)}${path}">${LANG_NAME[l]}</a>`).join("")}</nav></header>
 ${body}
@@ -211,7 +211,7 @@ export function renderNotFound(lang) {
 }
 
 // ---------- sitemap + RSS ----------
-export function renderSitemap(days) {
+export function renderSitemap(days, pickDates = []) {
   const urls = [];
   const add = (path, lastmod, freq, prio) => urls.push(`<url><loc>${BASE}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}<changefreq>${freq}</changefreq><priority>${prio}</priority>` +
     LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${BASE}${pre(l)}${path.replace(/^\/(zh|es|hi|ar)(?=\/)/, "")}"/>`).join("") + `</url>`);
@@ -219,9 +219,12 @@ export function renderSitemap(days) {
   for (const l of LANGS) add(pre(l) + "/", now, "always", "1.0");
   for (const l of LANGS) add(pre(l) + "/day/", now, "hourly", "0.7");
   for (const d of [...days].reverse()) for (const l of LANGS) add(`${pre(l)}/day/${d.d}`, d.at || d.d, "daily", "0.6");
+  // shareable Today's Picks pages (one per game day, newest first)
+  for (const d of [...pickDates].sort().reverse()) for (const l of LANGS) add(`${pre(l)}/pick/${d}`, d, "daily", "0.5");
   urls.push(`<url><loc>${BASE}/about</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>`);
   for (const l of LANGS) add(pre(l) + "/deals", now.slice(0, 10), "daily", "0.8");
   for (const l of LANGS) add(pre(l) + "/perks", null, "weekly", "0.6");
+  for (const l of LANGS) add(pre(l) + "/benefits", null, "weekly", "0.8");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.join("")}</urlset>`;
 }
 
