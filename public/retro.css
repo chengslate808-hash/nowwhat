@@ -1,9 +1,10 @@
+@font-face{font-family:"Press Start 2P";src:url(/fonts/press-start-2p.woff2) format("woff2");font-display:swap}
 /* NowWhat — 90s web portal skin (think 1997 Yahoo!). Loaded after each page's own <style>, so it only
    swaps colors, fonts and borders: layouts and features stay the same. Remove the <link> to go back. */
 :root{
   --bg:#fff;--tx:#000;--mut:#555;--line:#b9b9b9;--rule:#000080;--acc:#cc0000;--up:#007a00;--dn:#cc0000;--bar:#d6d6d6;--amb:#996600;
   --link:#0000ee;--visited:#551a8b;--face:#c0c0c0;--navy:#000080;--paper:#ffffcc;--tint:#eef0fa;
-  --serif:"Times New Roman",Times,"Noto Serif SC","Songti SC","Noto Serif Devanagari","Noto Naskh Arabic",serif;
+  --serif:Georgia,"Times New Roman",Times,"Noto Serif SC","Songti SC","Noto Serif Devanagari","Noto Naskh Arabic",serif;
   --sans:Verdana,Geneva,Tahoma,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans Devanagari","Noto Sans Arabic",sans-serif;
   color-scheme:light}
 html{background:#fff}
@@ -15,9 +16,10 @@ a{color:var(--link);text-decoration:underline}a:visited{color:var(--visited)}a:h
 .mut,.meta,.sub{color:var(--mut)}
 .langs a,.sitenav a,.nav a{color:var(--link)!important;text-decoration:underline}
 .langs a.on,.sitenav a.on,.nav a.on{color:#000!important;font-weight:700;text-decoration:none}
-.logo,.logo a,a.logo{font-family:var(--serif)!important;font-style:italic;font-weight:700;color:#cc0000!important;
-  text-shadow:2px 2px 0 #000;letter-spacing:-.01em;text-decoration:none!important}
-.fl{font-family:var(--serif)!important;font-style:italic;color:#cc0000!important;text-shadow:1px 1px 0 #000}
+/* pixel wordmark: navy with a yellow drop shadow (matches the tab icon) */
+.logo,.logo a,a.logo{font-family:"Press Start 2P",monospace!important;font-style:normal!important;font-weight:400!important;color:#000080!important;
+  text-shadow:.07em .07em 0 #ffcc00;letter-spacing:0!important;text-decoration:none!important;font-size:24px!important;line-height:1.2!important;-webkit-font-smoothing:none}
+.fl{font-family:"Press Start 2P",monospace!important;font-style:normal!important;font-weight:400!important;font-size:14px!important;color:#000080!important;text-shadow:2px 2px 0 #ffcc00}
 footer{border-top:2px groove #ddd!important;color:#444!important;font-size:11px!important}
 html[lang=en] footer::after{content:"Best viewed in any browser at 800\00D7 600 or larger \00B7  No cookies were harmed.";display:block;margin-top:8px;font-style:italic;color:#777}
 /* beveled Windows-95-style buttons */
@@ -48,7 +50,7 @@ input,select,textarea{background:#fff!important;color:#000!important;border:2px 
 .util{border-bottom:1px solid #ccc;font-size:11px}
 .sitenav{border-inline-end:1px solid #999}
 .mast{border-bottom:0!important;padding-top:10px}
-.logo{font-size:clamp(44px,6.5vw,68px)!important}
+.mast .logo,.mast .logo a{font-size:clamp(30px,6vw,60px)!important}
 .dateline{border-top:2px groove #ddd;border-bottom:2px groove #ddd!important;background:var(--tint);padding:4px 8px!important;font-size:11px}
 .dateline .tag{color:#000080!important;font-weight:700}
 .dot{border-radius:0;background:#f00}

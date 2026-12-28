@@ -253,7 +253,7 @@ def render_deals(lang, data, today, tr):
 <title>{e(T("d_title"))}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">{alternates("/deals")}<meta name="theme-color" content="#000080">
 <meta property="og:title" content="{e(T("d_title"))}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icon-180.png"><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{{font-family:"Newsreader";src:url(/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}}
 @font-face{{font-family:"Franklin";src:url(/fonts/franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}}
@@ -275,7 +275,7 @@ h1{{font:700 clamp(34px,6vw,52px)/1.05 var(--serif);letter-spacing:-.02em;margin
 .callout{{border:1px solid var(--line);padding:14px 16px;margin-top:30px;font-size:14px}}.callout b{{font-family:var(--serif);font-size:17px}}
 .empty{{color:var(--mut);padding:20px 0}}footer{{margin-top:36px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--mut);line-height:1.6}}
 @media(max-width:600px){{body{{padding:0 16px 32px}}.deal{{gap:10px}}.name{{font-size:17px}}.val{{font-size:18px}}}}
-</style><link rel="stylesheet" href="/retro.css?v=1">
+</style><link rel="stylesheet" href="/retro.css?v=2">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 </head><body>
 <div class="top"><a class="logo" href="{P}/" dir="ltr">NowWhat</a><nav class="nav"><a href="{P}/">{e(T("nav_news"))}</a><a href="{P}/deals" class="on">NowDeals</a><a href="{P}/perks">NowPerks</a><a href="{P}/benefits">NowBenefits</a></nav></div>

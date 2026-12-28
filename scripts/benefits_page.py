@@ -16,7 +16,6 @@ UI = {
     "w_veteran": "Veteran or military", "w_disability": "Person with a disability", "w_lowinc": "Lower income", "w_youth": "Under 25",
     "c_all": "Everything", "c_fun": "Free fun & passes", "c_money": "Money & taxes", "c_health": "Health", "c_food": "Food",
     "c_home": "Home & bills", "c_school": "School & child care", "c_transit": "Getting around", "c_help": "Check what you qualify for",
-    "l_us": "Everywhere in the US", "l_ny": "New York State", "l_nyc": "New York City",
     "b_who": "Who:", "b_how": "How:", "b_official": "Official site →", "b_shown": "{n} shown",
     "b_none": "Nothing matches those filters. Try fewer choices.",
     "b_soon": "We haven’t added {state}’s own benefits yet. Federal benefits below apply to you; for state programs, start at USA.gov’s list of state agencies.",
@@ -43,7 +42,7 @@ def load(path="data/benefits.json"):
 
 
 def strings(data):
-    out = list(UI.values())
+    out = list(UI.values()) + list(data["levels"].values())
     for b in data["benefits"]:
         out += [b["title"], b["value"], b["what"], b["who_text"], b["how"], b.get("note")]
     return out
@@ -57,7 +56,8 @@ def render(lang, data, tr, h):
     P = pre(lang)
     B = data["benefits"]
     checked = datetime.strptime(data["updated"], "%Y-%m-%d").date()
-    order = ["nyc", "ny", "us"]  # most local first
+    # most local first: every city, then every state, then federal (new places come from PLACES + data["levels"])
+    order = [c for p in PLACES.values() for c, _ in p["cities"]] + [p["state"] for p in PLACES.values()] + ["us"]
 
     def item(b):
         who = " ".join(b["who"])
@@ -73,7 +73,7 @@ def render(lang, data, tr, h):
         if not items:
             continue
         items.sort(key=lambda b: (CATS.index(b["cat"]) if b["cat"] != "help" else -1))  # screeners first
-        secs.append(f'<section class="bfsec" data-l="{lv}"><h2><span>{e(T("l_" + lv))}</span><span class="n" data-n="{lv}">{len(items)}</span></h2>'
+        secs.append(f'<section class="bfsec" data-l="{lv}"><h2><span>{e(X(data["levels"][lv]))}</span><span class="n" data-n="{lv}">{len(items)}</span></h2>'
                     f'<ol class="bfl">{"".join(item(b) for b in items)}</ol></section>')
     states = "".join(f'<option value="{c}"{" selected" if c == "NY" else ""}>{e(n)}</option>' for c, n in STATES)
     who_chips = "".join(f'<button type="button" data-w="{w}" aria-pressed="false">{e(T("w_" + w))}</button>' for w in WHO)
@@ -95,7 +95,7 @@ def render(lang, data, tr, h):
 <title>{e(T("b_title"))}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">{h["alternates"]("/benefits")}<meta name="theme-color" content="#000080">
 <meta property="og:title" content="{e(T("b_title"))}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/og.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/icon-180.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{max-width:1000px;margin:auto;padding:0 16px 40px;font:13px/1.5 Verdana,Geneva,Tahoma,sans-serif}}
@@ -118,7 +118,7 @@ h1{{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:18px 0 6px}}.lede{{fo
 footer{{margin-top:24px;padding-top:10px;line-height:1.6}}
 [hidden]{{display:none!important}}
 @media(max-width:600px){{.bfh{{flex-direction:column;gap:2px}}.frow>b{{min-width:100%}}}}
-</style><link rel="stylesheet" href="/retro.css?v=1">
+</style><link rel="stylesheet" href="/retro.css?v=2">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 </head><body>
 <div class="top"><a class="logo" href="{P}/" dir="ltr">NowWhat</a><nav class="nav"><a href="{P}/">{e(tr(lang, h["nav_news"]))}</a><a href="{P}/deals">NowDeals</a><a href="{P}/perks">NowPerks</a><a href="{P}/benefits" class="on">NowBenefits</a></nav></div>
