@@ -1,166 +1,446 @@
 {
- "updated": "2026-12-24",
- "region": "US",
- "deals": [
-  {
-   "title": "Use Apple Pay three times, get $10 back",
-   "card": "Amex Plat",
-   "value": "$10",
-   "ends": "2026-12-31",
-   "how": "Add the offer in the Amex app, then make three Apple Pay purchases with the card.",
-   "targeted": true,
-   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
-   "kind": "card"
-  },
-  {
-   "title": "Best Buy: $25 back on $250",
-   "card": "Amex Plat",
-   "value": "$25",
-   "ends": "2026-12-31",
-   "how": "Add the offer in the Amex app before buying.",
-   "targeted": true,
-   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
-   "kind": "card"
-  },
-  {
-   "title": "$50 back on a $500+ Fine Hotels + Resorts stay",
-   "card": "Amex Plat",
-   "value": "$50",
-   "ends": "2026-12-31",
-   "how": "Add the offer in the Amex app. Stacks with the $300 hotel credit.",
-   "targeted": true,
-   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
-   "kind": "card"
-  },
-  {
-   "title": "McDonald's app: $5 back on $15 (3 times)",
-   "card": "Amex Plat",
-   "value": "$15",
-   "ends": "2026-12-31",
-   "how": "Add the offer in the Amex app, then pay in the McDonald's app with that card.",
-   "targeted": true,
-   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
-   "kind": "card"
-  },
-  {
-   "title": "Walmart.com: $20 off $60 (twice) or 25% back up to $25",
-   "card": "Amex Plat",
-   "value": "$40",
-   "ends": "2026-12-31",
-   "how": "Add the offer in the Amex app, then check out on Walmart.com with the Platinum.",
-   "targeted": true,
-   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
-   "kind": "card"
-  },
-  {
-   "title": "Chase Offers: DirecTV, $50 back on $100 (twice)",
-   "card": "Chase",
-   "value": "$100",
-   "ends": "2026-12-31",
-   "how": "Add it in the Chase app under Chase Offers before paying.",
-   "targeted": true,
-   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
-   "kind": "card"
-  },
-  {
-   "title": "10x points checking out with Paze",
-   "card": "Sapphire / Freedom",
-   "value": "10x",
-   "ends": "2026-12-31",
-   "how": "Pay with Paze at participating online stores using your Sapphire Preferred or Freedom Unlimited.",
-   "targeted": false,
-   "source": "https://milesbeyondborders.com/paze-chase-guide/",
-   "kind": "card"
-  },
-  {
-   "title": "Chase Travel: $100 back on $600",
-   "card": "Sapphire",
-   "value": "$100",
-   "ends": "2026-12-31",
-   "how": "Check the Sapphire Preferred offers page; book $600+ through Chase Travel.",
-   "targeted": true,
-   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
-   "kind": "card"
-  },
-  {
-   "title": "Chase Offers: YouTube TV, $20 back on $39.99",
-   "card": "Chase",
-   "value": "$20",
-   "ends": "2026-12-31",
-   "how": "Add it in the Chase app under Chase Offers.",
-   "targeted": true,
-   "source": "https://www.doctorofcredit.com/deal-calendar-full-list-deals-credit-card-bank-bonuses-expiry-dates/",
-   "kind": "card"
-  },
-  {
-   "title": "Free medium fries with a $1+ purchase, once a week",
-   "card": "McDonald's",
-   "value": "Free item",
-   "ends": "2026-12-31",
-   "how": "Order in the McDonald's app and spend at least $1.",
-   "targeted": false,
-   "source": "https://thefreebieguy.com/cheap-tuesday-food-deals/",
-   "kind": "food"
-  },
-  {
-   "title": "$3 Personal Pan Pizza, Tuesdays",
-   "card": "Pizza Hut",
-   "value": "$3",
-   "ends": null,
-   "how": "Order online or in the Pizza Hut app on a Tuesday.",
-   "targeted": false,
-   "source": "https://thefreebieguy.com/cheap-tuesday-food-deals/",
-   "kind": "food"
-  },
-  {
-   "title": "Free 6-piece wings with $10+ order, Mondays",
-   "card": "Popeyes",
-   "value": "Free item",
-   "ends": "2027-01-04",
-   "how": "Order online or in the Popeyes app on a Monday.",
-   "targeted": false,
-   "source": "https://sporked.com/article/every-fast-food-deal-this-week-9/",
-   "kind": "food"
-  },
-  {
-   "title": "Free ShackBurger, Chicken Shack or 6-pc bites with $10+ order, Sundays",
-   "card": "Shake Shack",
-   "value": "Free item",
-   "ends": "2026-12-27",
-   "how": "Code SHACKSUNDAY in the app, online or at the kiosk.",
-   "targeted": false,
-   "source": "https://sporked.com/article/every-fast-food-deal-this-week-9/",
-   "kind": "food"
-  },
-  {
-   "title": "Second Footlong half off, 4 PM to close (all day weekends)",
-   "card": "Subway",
-   "value": "BOGO 50%",
-   "ends": null,
-   "how": "Code BOGO50 online or in the app.",
-   "targeted": false,
-   "source": "https://sporked.com/article/every-fast-food-deal-this-week-9/",
-   "kind": "food"
-  }
- ],
- "bonuses": [
-  {
-   "program": "Capital One Miles",
-   "partner": "Copa ConnectMiles",
-   "bonus": 30,
-   "ratio": "1:0.975",
-   "ends": "2026-12-31",
-   "note": "Low value for NYC flyers even with the bonus; Frequent Miler lists it as ending Dec 1, so confirm in the Capital One portal first.",
-   "source": "https://awardwallet.com/news/credit-card-transfer-bonuses/"
-  },
-  {
-   "program": "Chase Ultimate Rewards",
-   "partner": "Virgin Atlantic Flying Club",
-   "bonus": 40,
-   "ratio": "1:1.4",
-   "ends": "2026-12-30",
-   "note": "Best bonus this month: Virgin miles book Delta One from JFK to Europe and ANA business class from JFK to Tokyo at low rates.",
-   "source": "https://frequentmiler.com/current-point-transfer-bonuses/"
-  }
- ]
+  "updated": "2026-12-28",
+  "region": "US",
+  "deals": [
+    {
+      "title": "Free 6 wings with a $10+ digital order, Mondays",
+      "card": "Popeyes",
+      "value": "Free item",
+      "ends": "2027-01-04",
+      "how": "Popeyes Rewards members order $10+ in the app or online on a Monday; the offer runs through Jan 4.",
+      "targeted": false,
+      "source": "https://www.dealsonmeals.app/national/freebies",
+      "kind": "food"
+    },
+    {
+      "title": "Free medium fries with a $1+ purchase, once a week",
+      "card": "McDonald's",
+      "value": "Free item",
+      "ends": "2026-12-31",
+      "how": "Add the deal in the McDonald's app and spend $1 or more; once per week.",
+      "targeted": false,
+      "source": "https://daily.slickdeals.net/food/best-fast-food-deals-this-week/",
+      "kind": "food"
+    },
+    {
+      "title": "$2 breakfast sandwich, once a week",
+      "card": "McDonald's",
+      "value": "$2",
+      "ends": "2026-12-31",
+      "how": "Pick the Egg McMuffin, Sausage McMuffin with Egg, Bacon Egg & Cheese Biscuit or McGriddles deal in the app; once per week.",
+      "targeted": false,
+      "source": "https://daily.slickdeals.net/food/best-fast-food-deals-this-week/",
+      "kind": "food"
+    },
+    {
+      "title": "Free 6-piece nuggets with a $5+ app order, Wednesdays",
+      "card": "Wendy's",
+      "value": "Free item",
+      "ends": null,
+      "how": "Wendy's Rewards members add the offer under Offers in the app and spend $5+ on a Wednesday.",
+      "targeted": false,
+      "source": "https://www.dealsonmeals.app/national/freebies",
+      "kind": "food"
+    },
+    {
+      "title": "Free fries with a $5+ app order, Fridays",
+      "card": "Wendy's",
+      "value": "Free item",
+      "ends": null,
+      "how": "Wendy's Rewards members add the offer under Offers in the app and spend $5+ on a Friday.",
+      "targeted": false,
+      "source": "https://www.dealsonmeals.app/national/freebies",
+      "kind": "food"
+    },
+    {
+      "title": "$3 Frosty Key Tag: a free Frosty every visit",
+      "card": "Wendy's",
+      "value": "Free item",
+      "ends": "2027-01-31",
+      "how": "Buy the $3 key tag in restaurant, then show it for one free Frosty per visit through Jan 31.",
+      "targeted": false,
+      "source": "https://sporked.com/article/every-fast-food-deal-this-week-10/",
+      "kind": "food"
+    },
+    {
+      "title": "Free 24 oz smoothie with a bowl or food purchase",
+      "card": "Tropical Smoothie Cafe",
+      "value": "Free item",
+      "ends": "2027-01-03",
+      "how": "Use code CHEER26 online or in the app with a Tropic Bowl or food item, Dec 28 to Jan 3.",
+      "targeted": false,
+      "source": "https://thekrazycouponlady.com/tips/money/new-years-restaurant-freebies",
+      "kind": "food"
+    },
+    {
+      "title": "Buy one Fettuccine Alfredo, get one free",
+      "card": "Fazoli's",
+      "value": "BOGO",
+      "ends": "2027-01-03",
+      "how": "Use code NewYear26 online or in the app, Dec 29 to Jan 3.",
+      "targeted": false,
+      "source": "https://thekrazycouponlady.com/tips/money/new-years-restaurant-freebies",
+      "kind": "food"
+    },
+    {
+      "title": "Free side of black-eyed peas on New Year's Day",
+      "card": "Cracker Barrel",
+      "value": "Free item",
+      "ends": "2027-01-01",
+      "how": "Ask for the free black-eyed peas side with your meal on Jan 1.",
+      "targeted": false,
+      "source": "https://thekrazycouponlady.com/tips/money/new-years-restaurant-freebies",
+      "kind": "food"
+    },
+    {
+      "title": "$5 all-you-can-eat buttermilk pancakes on New Year's Eve",
+      "card": "Cracker Barrel",
+      "value": "$5",
+      "ends": "2026-12-31",
+      "how": "Order the all-you-can-eat pancakes in restaurant on Dec 31.",
+      "targeted": false,
+      "source": "https://thekrazycouponlady.com/tips/money/new-years-restaurant-freebies",
+      "kind": "food"
+    },
+    {
+      "title": "6 free boneless wings with a $15+ to-go order",
+      "card": "Applebee's",
+      "value": "Free item",
+      "ends": "2027-01-10",
+      "how": "Club Applebee's members who joined the NFL Season Wing Ticket use the weekly code (sent Sundays) on a $15+ online to-go order, Sunday to Thursday.",
+      "targeted": false,
+      "source": "https://www.dealsonmeals.app/national/freebies",
+      "kind": "food"
+    },
+    {
+      "title": "Free drink once a week, no purchase",
+      "card": "Pilot Flying J",
+      "value": "Free item",
+      "ends": "2027-02-28",
+      "how": "Redeem the weekly free drink offer in the Pilot Flying J app before you pay.",
+      "targeted": false,
+      "source": "https://www.dealsonmeals.app/national/freebies",
+      "kind": "food"
+    },
+    {
+      "title": "Free bottomless pancakes with a select Breakfast Combo",
+      "card": "IHOP",
+      "value": "Free item",
+      "ends": "2027-03-28",
+      "how": "Order a qualifying Breakfast Combo from Jan 4 and the pancakes are bottomless.",
+      "targeted": false,
+      "source": "https://www.dealsonmeals.app/national/freebies",
+      "kind": "food"
+    },
+    {
+      "title": "Free chips and salsa for rewards members",
+      "card": "Chili's",
+      "value": "Free item",
+      "ends": null,
+      "how": "My Chili's Rewards members get chips and salsa with a $5+ food or drink order; the reward posts to your account.",
+      "targeted": false,
+      "source": "https://www.dealsonmeals.app/national/freebies",
+      "kind": "food"
+    },
+    {
+      "title": "Buy one entree, get one free, once a week",
+      "card": "Sonic",
+      "value": "BOGO",
+      "ends": "2027-01-03",
+      "how": "Sonic app rewards members add the weekly BOGO entree offer in the app; some accounts may not see it.",
+      "targeted": true,
+      "source": "https://daily.slickdeals.net/food/best-fast-food-deals-this-week/",
+      "kind": "food"
+    },
+    {
+      "title": "Half-price drinks and slushes",
+      "card": "Sonic",
+      "value": "50% off",
+      "ends": "2027-01-04",
+      "how": "Order drinks or slushes in the Sonic app for half off, daily through Jan 4.",
+      "targeted": false,
+      "source": "https://daily.slickdeals.net/food/best-fast-food-deals-this-week/",
+      "kind": "food"
+    },
+    {
+      "title": "Buy one, get one 50% off, weekdays 2-5 PM",
+      "card": "Smashburger",
+      "value": "BOGO 50%",
+      "ends": "2026-12-31",
+      "how": "Use code SABOGO50 online or SmashRewards in restaurant, weekdays 2 to 5 PM.",
+      "targeted": false,
+      "source": "https://www.nerdwallet.com/finance/news/december-restaurant-deals",
+      "kind": "food"
+    },
+    {
+      "title": "30 wings for $30, Thursdays and Sundays",
+      "card": "Wingstop",
+      "value": "$30",
+      "ends": "2027-01-03",
+      "how": "Order in store, online or in the app on Dec 31 or Jan 3 ($36 in Alaska and Hawaii).",
+      "targeted": false,
+      "source": "https://thekrazycouponlady.com/tips/money/new-years-restaurant-freebies",
+      "kind": "food"
+    },
+    {
+      "title": "2 Double Cheese Sliders for $4",
+      "card": "White Castle",
+      "value": "$4",
+      "ends": "2027-01-03",
+      "how": "Order at participating White Castle restaurants or in the app through Jan 3.",
+      "targeted": false,
+      "source": "https://thekrazycouponlady.com/tips/money/new-years-restaurant-freebies",
+      "kind": "food"
+    },
+    {
+      "title": "31% off all scoops on New Year's Eve",
+      "card": "Baskin-Robbins",
+      "value": "31% off",
+      "ends": "2026-12-31",
+      "how": "Order any scoops at participating shops on Dec 31.",
+      "targeted": false,
+      "source": "https://thekrazycouponlady.com/tips/money/new-years-restaurant-freebies",
+      "kind": "food"
+    },
+    {
+      "title": "$15 off a $30+ 7NOW delivery order on New Year's Day",
+      "card": "7-Eleven",
+      "value": "$15",
+      "ends": "2027-01-01",
+      "how": "Enter code NEWYEAR on a $30+ order in the 7NOW app on Jan 1.",
+      "targeted": false,
+      "source": "https://thekrazycouponlady.com/tips/money/new-years-restaurant-freebies",
+      "kind": "food"
+    },
+    {
+      "title": "$3 Personal Pan Pizza, Tuesdays",
+      "card": "Pizza Hut",
+      "value": "$3",
+      "ends": null,
+      "how": "Order a Personal Pan Pizza on Tuesdays online or in the app at participating locations.",
+      "targeted": false,
+      "source": "https://thefreebieguy.com/cheap-tuesday-food-deals/",
+      "kind": "food"
+    },
+    {
+      "title": "Second Footlong half off, 4 PM to close (all day weekends)",
+      "card": "Subway",
+      "value": "BOGO 50%",
+      "ends": null,
+      "how": "Use code BOGO50 online or in the app, weekdays from 4 PM and all day on weekends.",
+      "targeted": false,
+      "source": "https://sporked.com/article/every-fast-food-deal-this-week-11/",
+      "kind": "food"
+    },
+    {
+      "title": "$10 bonus card for every $50 in gift cards",
+      "card": "Panera",
+      "value": "$10",
+      "ends": "2026-12-31",
+      "how": "Buy gift cards on panerabread.com by Dec 31; the bonus card works Jan 1 to Jan 31.",
+      "targeted": false,
+      "source": "https://www.brandeating.com/p/current-menu-promotions.html",
+      "kind": "food"
+    },
+    {
+      "title": "Free Footlong with every $50 gift card",
+      "card": "Subway",
+      "value": "Free item",
+      "ends": "2026-12-31",
+      "how": "Buy a $50 gift card on subway.com by Dec 31 to get a free Footlong reward.",
+      "targeted": false,
+      "source": "https://www.brandeating.com/p/current-menu-promotions.html",
+      "kind": "food"
+    },
+    {
+      "title": "25% back on Pay in 4 purchases, up to $25",
+      "card": "PayPal",
+      "value": "$25",
+      "ends": "2026-12-31",
+      "how": "Check PayPal Rewards for the offer, activate it, then check out with PayPal Pay in 4.",
+      "targeted": true,
+      "source": "https://www.doctorofcredit.com/targeted-paypal-rewards-get-25-back-on-purchases-with-pay-in-4-up-to-25-back-11-23-12-6/",
+      "kind": "anyone"
+    },
+    {
+      "title": "20% back on rideshare and transit, up to $20",
+      "card": "PayPal",
+      "value": "$20",
+      "ends": "2027-02-28",
+      "how": "Activate the offer in PayPal Rewards, then pay for rides or transit with PayPal.",
+      "targeted": true,
+      "source": "https://www.doctorofcredit.com/targeted-paypal-20-back-on-rideshare-transit-purchases-up-to-20/",
+      "kind": "anyone"
+    },
+    {
+      "title": "Bonus after two tap-to-pay purchases",
+      "card": "Samsung Wallet",
+      "value": "$10-$20",
+      "ends": "2027-01-07",
+      "how": "Look for the offer in Samsung Wallet and tap to pay twice; DoC lists $20 through Dec 31 and $10 through Jan 7.",
+      "targeted": true,
+      "source": "https://www.doctorofcredit.com/samsung-wallet-get-20-after-two-tap-to-pay-purchases/",
+      "kind": "anyone"
+    },
+    {
+      "title": "Spend $20 with the Venmo debit card, get $20 back",
+      "card": "Venmo",
+      "value": "$20",
+      "ends": "2026-12-28",
+      "how": "If the offer shows in your Venmo app, activate it and spend $20+ with the Venmo debit card today.",
+      "targeted": true,
+      "source": "https://www.doctorofcredit.com/targeted-venmo-spend-40-with-debit-card-get-40-back/",
+      "kind": "anyone"
+    },
+    {
+      "title": "No purchase fee on $200 Visa gift cards at Staples",
+      "card": "Visa gift cards",
+      "value": "Fee waived",
+      "ends": "2027-01-02",
+      "how": "Buy a $200 Visa gift card at Staples through Jan 2 and the activation fee is waived.",
+      "targeted": false,
+      "source": "https://www.doctorofcredit.com/staples-no-purchase-fee-on-200-visa-gift-cards-10-31-11-6-limit-5/",
+      "kind": "anyone"
+    },
+    {
+      "title": "Use Apple Pay three times, get $10 back",
+      "card": "Amex",
+      "value": "$10",
+      "ends": "2026-12-31",
+      "how": "Add the Amex Offer, then make three Apple Pay purchases with the enrolled card.",
+      "targeted": true,
+      "source": "https://www.doctorofcredit.com/targeted-amex-offer-apple-pay-spend-250-receive-50-statement-credit/",
+      "kind": "card"
+    },
+    {
+      "title": "Best Buy: $25 back on $250",
+      "card": "Amex",
+      "value": "$25",
+      "ends": "2026-12-31",
+      "how": "Add the Amex Offer and spend $250+ at Best Buy with the enrolled card.",
+      "targeted": false,
+      "source": "https://www.doctorofcredit.com/amex-offers-best-buy-spend-250-get-25-statement-credit-3/",
+      "kind": "card"
+    },
+    {
+      "title": "$50 back on a $500+ Fine Hotels + Resorts stay",
+      "card": "Amex Plat",
+      "value": "$50",
+      "ends": "2026-12-31",
+      "how": "Add the Amex Offer and book $500+ of Fine Hotels + Resorts through Amex Travel; stacks with the hotel credit.",
+      "targeted": true,
+      "source": "https://www.doctorofcredit.com/targeted-amex-offers-platinum-card-spend-500-on-fine-hotels-resorts-get-50-back-stacks-with-300-hotel-credit/",
+      "kind": "card"
+    },
+    {
+      "title": "McDonald's app: $5 back on $15 (3 times)",
+      "card": "Amex",
+      "value": "$15",
+      "ends": "2026-12-31",
+      "how": "Add the Amex Offer and spend $15+ in the McDonald's app, up to three times.",
+      "targeted": true,
+      "source": "https://www.doctorofcredit.com/targeted-amex-offers-mcdonalds-app-spend-15-get-5-back-2x/",
+      "kind": "card"
+    },
+    {
+      "title": "Walmart.com: $20 off $60 (twice) or 25% back up to $25",
+      "card": "Amex Plat",
+      "value": "$40",
+      "ends": "2026-12-31",
+      "how": "Add the Amex Offer on your Platinum Card and shop Walmart.com with it.",
+      "targeted": false,
+      "source": "https://www.doctorofcredit.com/amex-offers-platinum-walmart-com-20-off-60-2x-or-25-back-up-to-25/",
+      "kind": "card"
+    },
+    {
+      "title": "Chase Offers: DirecTV, $50 back on $100 (twice)",
+      "card": "Chase",
+      "value": "$100",
+      "ends": "2026-12-31",
+      "how": "Add the Chase Offer and pay DirecTV $100+ with the enrolled card, up to two times.",
+      "targeted": false,
+      "source": "https://www.doctorofcredit.com/chase-offers-directv-spend-100-get-50-back-limit-1/",
+      "kind": "card"
+    },
+    {
+      "title": "YouTube TV: $20 back on $39.99",
+      "card": "Amex / Chase",
+      "value": "$20",
+      "ends": "2026-12-31",
+      "how": "Add the Amex Offer or Chase Offer and pay YouTube TV with that card.",
+      "targeted": false,
+      "source": "https://www.doctorofcredit.com/chase-offers-youtube-tv-spend-54-99-get-20-back/",
+      "kind": "card"
+    },
+    {
+      "title": "Chase Offers: Lowe's, 10% back up to $50",
+      "card": "Chase",
+      "value": "10%",
+      "ends": "2026-12-31",
+      "how": "Add the Chase Offer and pay at Lowe's or lowes.com with the enrolled card.",
+      "targeted": false,
+      "source": "https://www.doctorofcredit.com/chase-offers-ihg-only-get-15-back-at-lowes-50-cashback-max/",
+      "kind": "card"
+    },
+    {
+      "title": "10x points checking out with Paze",
+      "card": "Sapphire / Freedom",
+      "value": "10x",
+      "ends": "2026-12-31",
+      "how": "Pay with a Sapphire or Freedom card through Paze checkout at participating merchants through the end of 2026.",
+      "targeted": false,
+      "source": "https://www.doctorofcredit.com/chase-sapphire-freedom-cards-get-10x-with-paze-checkout-through-2026-united-newegg-shoprite-dunkin-etc/",
+      "kind": "card"
+    },
+    {
+      "title": "Chase Travel: $100 back on $600",
+      "card": "Sapphire",
+      "value": "$100",
+      "ends": "2026-12-31",
+      "how": "If targeted, activate the offer and book $600+ through Chase Travel with your Sapphire card.",
+      "targeted": true,
+      "source": "https://www.doctorofcredit.com/targeted-chase-travel-spend-500-receive-100-back/",
+      "kind": "card"
+    },
+    {
+      "title": "Hotels.com: 10% back, up to $125",
+      "card": "Amex",
+      "value": "10%",
+      "ends": "2027-01-15",
+      "how": "Add the Amex Offer and book on Hotels.com with the enrolled card.",
+      "targeted": false,
+      "source": "https://www.doctorofcredit.com/amex-offers-10-back-at-hotels-com-up-to-100-back/",
+      "kind": "card"
+    },
+    {
+      "title": "Viator: $45 back on $300",
+      "card": "Amex",
+      "value": "$45",
+      "ends": "2027-01-16",
+      "how": "Add the Amex Offer if you see it and spend $300+ on Viator with the enrolled card.",
+      "targeted": true,
+      "source": "https://www.doctorofcredit.com/targeted-amex-offer-viator-spend-200-receive-20-statement-credit/",
+      "kind": "card"
+    }
+  ],
+  "bonuses": [
+    {
+      "program": "Chase Ultimate Rewards",
+      "partner": "Virgin Atlantic Flying Club",
+      "bonus": 40,
+      "ratio": "1:1.4",
+      "ends": "2026-12-30",
+      "note": "Worth it if you have a Virgin booking in mind: Virgin miles book Delta One and ANA business class at low rates.",
+      "source": "https://www.doctorofcredit.com/chase-ultimate-rewards-40-transfer-bonus-to-virgin-atlantic-11-4-4/"
+    },
+    {
+      "program": "Amex Membership Rewards",
+      "partner": "Hilton Honors",
+      "bonus": 30,
+      "ratio": "1:2.6",
+      "ends": "2026-12-31",
+      "note": "Only for a specific Hilton stay you need points for soon; Hilton points are worth little, so don't transfer speculatively.",
+      "source": "https://www.doctorofcredit.com/american-express-transfer-bonus-30-to-hilton-honors-12-6-7/"
+    }
+  ]
 }
