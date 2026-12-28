@@ -549,10 +549,10 @@
    ],
    "title": "New York State Museum",
    "value": "Free",
-   "what": "Free admission to the State Museum in Albany (suggested donation).",
+   "what": "Free admission to the State Museum in Albany, open Tuesday–Sunday (suggested donation $5).",
    "who_text": "Everyone.",
    "how": "Walk in.",
-   "url": "https://www.nysm.nysed.gov/"
+   "url": "https://nysm.nysed.gov/visit"
   },
   {
    "id": "ny-escc",
@@ -741,8 +741,8 @@
    "value": "Help paying for care",
    "what": "Pays most of the cost of licensed child care.",
    "who_text": "Working or in-school parents under the income limit.",
-   "how": "Apply with your local social services office (NYC: ACS).",
-   "url": "https://ocfs.ny.gov/programs/childcare/stateplan/assistance.php"
+   "how": "Check eligibility and apply through OCFS or your county social services office. In NYC, vouchers have been limited by funding; ACCESS NYC shows the current status.",
+   "url": "https://ocfs.ny.gov/programs/childcare/"
   },
   {
    "id": "nyc-access",
@@ -1001,7 +1001,7 @@
    "what": "Unlimited 45-minute classic rides with no annual commitment; e-bike rides capped at $3.65 from Jan 19, 2027.",
    "who_text": "NYCHA residents and SNAP recipients 16+.",
    "how": "Sign up on the Citi Bike site with your EBT or NYCHA number.",
-   "url": "https://www.citibikenyc.com/pricing/reducedfare"
+   "url": "https://www.nyc.gov/site/mayorspeu/resources/reduced-fair-citi-bike-program.page"
   },
   {
    "id": "nyc-3k",
