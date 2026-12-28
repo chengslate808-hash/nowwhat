@@ -16,7 +16,6 @@ UI = {
     "w_veteran": "Veteran or military", "w_disability": "Person with a disability", "w_lowinc": "Lower income", "w_youth": "Under 25",
     "c_all": "Everything", "c_fun": "Free fun & passes", "c_money": "Money & taxes", "c_health": "Health", "c_food": "Food",
     "c_home": "Home & bills", "c_school": "School & child care", "c_transit": "Getting around", "c_help": "Check what you qualify for",
-    "l_us": "Everywhere in the US", "l_ny": "New York State", "l_nyc": "New York City",
     "b_who": "Who:", "b_how": "How:", "b_official": "Official site →", "b_shown": "{n} shown",
     "b_none": "Nothing matches those filters. Try fewer choices.",
     "b_soon": "We haven’t added {state}’s own benefits yet. Federal benefits below apply to you; for state programs, start at USA.gov’s list of state agencies.",
@@ -43,7 +42,7 @@ def load(path="data/benefits.json"):
 
 
 def strings(data):
-    out = list(UI.values())
+    out = list(UI.values()) + list(data["levels"].values())
     for b in data["benefits"]:
         out += [b["title"], b["value"], b["what"], b["who_text"], b["how"], b.get("note")]
     return out
@@ -57,7 +56,8 @@ def render(lang, data, tr, h):
     P = pre(lang)
     B = data["benefits"]
     checked = datetime.strptime(data["updated"], "%Y-%m-%d").date()
-    order = ["nyc", "ny", "us"]  # most local first
+    # most local first: every city, then every state, then federal (new places come from PLACES + data["levels"])
+    order = [c for p in PLACES.values() for c, _ in p["cities"]] + [p["state"] for p in PLACES.values()] + ["us"]
 
     def item(b):
         who = " ".join(b["who"])
@@ -73,7 +73,7 @@ def render(lang, data, tr, h):
         if not items:
             continue
         items.sort(key=lambda b: (CATS.index(b["cat"]) if b["cat"] != "help" else -1))  # screeners first
-        secs.append(f'<section class="bfsec" data-l="{lv}"><h2><span>{e(T("l_" + lv))}</span><span class="n" data-n="{lv}">{len(items)}</span></h2>'
+        secs.append(f'<section class="bfsec" data-l="{lv}"><h2><span>{e(X(data["levels"][lv]))}</span><span class="n" data-n="{lv}">{len(items)}</span></h2>'
                     f'<ol class="bfl">{"".join(item(b) for b in items)}</ol></section>')
     states = "".join(f'<option value="{c}"{" selected" if c == "NY" else ""}>{e(n)}</option>' for c, n in STATES)
     who_chips = "".join(f'<button type="button" data-w="{w}" aria-pressed="false">{e(T("w_" + w))}</button>' for w in WHO)
