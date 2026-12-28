@@ -211,7 +211,7 @@ export function renderNotFound(lang) {
 }
 
 // ---------- sitemap + RSS ----------
-export function renderSitemap(days) {
+export function renderSitemap(days, pickDates = []) {
   const urls = [];
   const add = (path, lastmod, freq, prio) => urls.push(`<url><loc>${BASE}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}<changefreq>${freq}</changefreq><priority>${prio}</priority>` +
     LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${BASE}${pre(l)}${path.replace(/^\/(zh|es|hi|ar)(?=\/)/, "")}"/>`).join("") + `</url>`);
@@ -219,6 +219,8 @@ export function renderSitemap(days) {
   for (const l of LANGS) add(pre(l) + "/", now, "always", "1.0");
   for (const l of LANGS) add(pre(l) + "/day/", now, "hourly", "0.7");
   for (const d of [...days].reverse()) for (const l of LANGS) add(`${pre(l)}/day/${d.d}`, d.at || d.d, "daily", "0.6");
+  // shareable Today's Picks pages (one per game day, newest first)
+  for (const d of [...pickDates].sort().reverse()) for (const l of LANGS) add(`${pre(l)}/pick/${d}`, d, "daily", "0.5");
   urls.push(`<url><loc>${BASE}/about</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>`);
   for (const l of LANGS) add(pre(l) + "/deals", now.slice(0, 10), "daily", "0.8");
   for (const l of LANGS) add(pre(l) + "/perks", null, "weekly", "0.6");

@@ -537,7 +537,9 @@ export default {
     if (p === "/sitemap.xml") {
       return cached(ctx, k(), 600, async () => {
         const days = await (await liveObj(env).fetch("https://live/days")).json();
-        return new Response(renderSitemap(days), { headers: { "content-type": "application/xml; charset=utf-8" } });
+        const picks = []; // game days: first frozen set 2026-12-21, through today's
+        for (let d = "2026-12-21"; d <= pickDay(); d = new Date(Date.parse(d + "T12:00:00Z") + 864e5).toISOString().slice(0, 10)) picks.push(d);
+        return new Response(renderSitemap(days, picks), { headers: { "content-type": "application/xml; charset=utf-8" } });
       });
     }
 
