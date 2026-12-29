@@ -91,3 +91,6 @@ details{border:1px solid #999!important;background:#fafafa;padding:6px 10px!impo
 .all h3{background:var(--tint);padding:2px 6px;font-family:var(--sans)!important;font-size:13px!important}
 @media(prefers-reduced-motion:no-preference){.dot{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}}
 .sec,.grp,.all,.bfsec{margin-bottom:12px!important}
+.bankh{font:700 16px var(--sans)!important;color:var(--navy)!important;border-bottom:2px solid var(--navy);padding-bottom:2px}
+.bank summary{color:var(--navy)}
+.bank{margin:0 0 6px!important;padding:2px 10px!important}

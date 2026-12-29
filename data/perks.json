@@ -3,53 +3,296 @@
   "amexplat": {
    "name": "Amex Platinum",
    "short": "Amex Plat",
-   "fee": "$895"
+   "fee": "$895",
+   "bank": "American Express",
+   "prog": "Amex Membership Rewards"
   },
   "amexgold": {
    "name": "Amex Gold",
    "short": "Amex Gold",
-   "fee": "$325"
+   "fee": "$325",
+   "bank": "American Express",
+   "prog": "Amex Membership Rewards"
+  },
+  "amexgreen": {
+   "name": "Amex Green",
+   "short": "Amex Green",
+   "fee": "$150",
+   "bank": "American Express",
+   "prog": "Amex Membership Rewards"
+  },
+  "bcp": {
+   "name": "Blue Cash Preferred",
+   "short": "Blue Cash Pref",
+   "fee": "$95",
+   "bank": "American Express"
+  },
+  "bce": {
+   "name": "Blue Cash Everyday",
+   "short": "Blue Cash Every",
+   "fee": "$0",
+   "bank": "American Express"
+  },
+  "deltagold": {
+   "name": "Delta SkyMiles Gold",
+   "short": "Delta Gold",
+   "fee": "$150",
+   "bank": "American Express"
+  },
+  "deltaplat": {
+   "name": "Delta SkyMiles Platinum",
+   "short": "Delta Plat",
+   "fee": "$350",
+   "bank": "American Express"
+  },
+  "deltares": {
+   "name": "Delta SkyMiles Reserve",
+   "short": "Delta Reserve",
+   "fee": "$650",
+   "bank": "American Express"
+  },
+  "surpass": {
+   "name": "Hilton Honors Surpass",
+   "short": "Hilton Surpass",
+   "fee": "$150",
+   "bank": "American Express"
+  },
+  "aspire": {
+   "name": "Hilton Honors Aspire",
+   "short": "Hilton Aspire",
+   "fee": "$550",
+   "bank": "American Express"
+  },
+  "brilliant": {
+   "name": "Marriott Bonvoy Brilliant",
+   "short": "Marriott Brilliant",
+   "fee": "$650",
+   "bank": "American Express"
+  },
+  "bizplat": {
+   "name": "Amex Business Platinum",
+   "short": "Biz Platinum",
+   "fee": "$895",
+   "bank": "American Express",
+   "prog": "Amex Membership Rewards"
+  },
+  "bizgold": {
+   "name": "Amex Business Gold",
+   "short": "Biz Gold",
+   "fee": "$375",
+   "bank": "American Express",
+   "prog": "Amex Membership Rewards"
   },
   "csr": {
    "name": "Chase Sapphire Reserve",
    "short": "Reserve",
-   "fee": "$795"
+   "fee": "$795",
+   "bank": "Chase",
+   "prog": "Chase Ultimate Rewards"
   },
   "csp": {
    "name": "Chase Sapphire Preferred",
    "short": "Sapphire Pref",
-   "fee": "$95"
+   "fee": "$95",
+   "bank": "Chase",
+   "prog": "Chase Ultimate Rewards"
   },
   "united": {
    "name": "Chase United Explorer",
    "short": "United",
-   "fee": "$150"
+   "fee": "$150",
+   "bank": "Chase"
   },
   "cff": {
    "name": "Chase Freedom Flex",
    "short": "Freedom Flex",
-   "fee": "$0"
+   "fee": "$0",
+   "bank": "Chase",
+   "prog": "Chase Ultimate Rewards"
   },
   "cfu": {
    "name": "Chase Freedom Unlimited",
    "short": "Freedom Unl",
-   "fee": "$0"
+   "fee": "$0",
+   "bank": "Chase",
+   "prog": "Chase Ultimate Rewards"
   },
   "inkp": {
    "name": "Chase Ink Business Preferred",
    "short": "Ink Pref",
-   "fee": "$95"
+   "fee": "$95",
+   "bank": "Chase",
+   "prog": "Chase Ultimate Rewards"
+  },
+  "unitedquest": {
+   "name": "United Quest",
+   "short": "United Quest",
+   "fee": "$350",
+   "bank": "Chase"
+  },
+  "unitedclub": {
+   "name": "United Club",
+   "short": "United Club",
+   "fee": "$695",
+   "bank": "Chase"
+  },
+  "boundless": {
+   "name": "Marriott Bonvoy Boundless",
+   "short": "Marriott Boundless",
+   "fee": "$95",
+   "bank": "Chase"
+  },
+  "ihg": {
+   "name": "IHG One Rewards Premier",
+   "short": "IHG Premier",
+   "fee": "$150",
+   "bank": "Chase"
+  },
+  "hyatt": {
+   "name": "World of Hyatt",
+   "short": "Hyatt",
+   "fee": "$95",
+   "bank": "Chase"
+  },
+  "swpriority": {
+   "name": "Southwest Priority",
+   "short": "Southwest",
+   "fee": "$229",
+   "bank": "Chase"
+  },
+  "aeroplan": {
+   "name": "Air Canada Aeroplan",
+   "short": "Aeroplan",
+   "fee": "$195",
+   "bank": "Chase"
+  },
+  "csrbiz": {
+   "name": "Sapphire Reserve for Business",
+   "short": "Reserve Biz",
+   "fee": "$795",
+   "bank": "Chase",
+   "prog": "Chase Ultimate Rewards"
   },
   "ventx": {
    "name": "Capital One Venture X",
    "short": "Venture X",
-   "fee": "$395"
+   "fee": "$395",
+   "bank": "Capital One",
+   "prog": "Capital One Miles"
+  },
+  "venture": {
+   "name": "Capital One Venture",
+   "short": "Venture",
+   "fee": "$95",
+   "bank": "Capital One",
+   "prog": "Capital One Miles"
+  },
+  "venturebiz": {
+   "name": "Capital One Venture Business",
+   "short": "Venture Biz",
+   "fee": "$95",
+   "bank": "Capital One",
+   "prog": "Capital One Miles"
+  },
+  "strataelite": {
+   "name": "Citi Strata Elite",
+   "short": "Strata Elite",
+   "fee": "$595",
+   "bank": "Citi"
+  },
+  "stratapremier": {
+   "name": "Citi Strata Premier",
+   "short": "Strata Premier",
+   "fee": "$95",
+   "bank": "Citi"
+  },
+  "aaplat": {
+   "name": "AAdvantage Platinum Select",
+   "short": "AA Platinum",
+   "fee": "$99",
+   "bank": "Citi"
+  },
+  "aaglobe": {
+   "name": "AAdvantage Globe",
+   "short": "AA Globe",
+   "fee": "$350",
+   "bank": "Citi"
+  },
+  "aaexec": {
+   "name": "AAdvantage Executive",
+   "short": "AA Executive",
+   "fee": "$695",
+   "bank": "Citi"
+  },
+  "bofaelite": {
+   "name": "Premium Rewards Elite",
+   "short": "BofA Elite",
+   "fee": "$550",
+   "bank": "Bank of America"
+  },
+  "bofapr": {
+   "name": "Premium Rewards",
+   "short": "BofA Premium",
+   "fee": "$95",
+   "bank": "Bank of America"
+  },
+  "atmossummit": {
+   "name": "Atmos Rewards Summit (Alaska)",
+   "short": "Atmos Summit",
+   "fee": "$395",
+   "bank": "Bank of America"
+  },
+  "atmosascent": {
+   "name": "Atmos Rewards Ascent (Alaska)",
+   "short": "Atmos Ascent",
+   "fee": "$95",
+   "bank": "Bank of America"
+  },
+  "biltpall": {
+   "name": "Bilt Palladium",
+   "short": "Bilt Palladium",
+   "fee": "$495",
+   "bank": "Bilt"
+  },
+  "biltobs": {
+   "name": "Bilt Obsidian",
+   "short": "Bilt Obsidian",
+   "fee": "$95",
+   "bank": "Bilt"
+  },
+  "jbpremier": {
+   "name": "JetBlue Premier",
+   "short": "JetBlue Premier",
+   "fee": "$499",
+   "bank": "Barclays"
+  },
+  "jbplus": {
+   "name": "JetBlue Plus",
+   "short": "JetBlue Plus",
+   "fee": "$99",
+   "bank": "Barclays"
+  },
+  "journey": {
+   "name": "Autograph Journey",
+   "short": "Autograph Journey",
+   "fee": "$95",
+   "bank": "Wells Fargo"
+  },
+  "altgo": {
+   "name": "Altitude Go",
+   "short": "Altitude Go",
+   "fee": "$0",
+   "bank": "U.S. Bank"
   }
  },
  "CARD_NOTES": {
   "cfu": "No statement credits. 3% on dining and drugstores, 1.5% on everything else. Move the points to a Sapphire or Ink Preferred to transfer them.",
   "cff": "5% back on rotating categories each quarter, but only if you activate them in the Chase app by the 14th of the quarter's last month.",
-  "inkp": "3x on the first $150,000 a year in travel, shipping, internet/cable/phone, and social or search ads."
+  "inkp": "3x on the first $150,000 a year in travel, shipping, internet/cable/phone, and social or search ads.",
+  "amexgreen": "Amex stopped taking new Green Card applications in 2026.",
+  "aaplat": "The annual fee rises to $150 and new credits arrive starting January 24, 2027.",
+  "biltpall": "Open before 2027? Your hotel credits switch to yearly Bilt Cash on your first card anniversary in 2027 unless you opt out. Cards opened from January 1, 2027 get Bilt Cash instead of hotel credits.",
+  "biltobs": "Open before 2027? Your hotel credits switch to yearly Bilt Cash on your first card anniversary in 2027 unless you opt out. Cards opened from January 1, 2027 get Bilt Cash instead of hotel credits."
  },
  "CREDITS": [
   {
@@ -121,7 +364,7 @@
    "id": "plat-clear",
    "card": "amexplat",
    "name": "CLEAR Plus",
-   "amt": 209,
+   "amt": 219,
    "cycle": "year",
    "how": "Pay the CLEAR Plus membership with the card."
   },
@@ -422,7 +665,839 @@
    "cycle": "once",
    "every": "Every 4 years",
    "how": "Pay the application fee with the card."
+  },
+  {
+   "id": "amexgreen-clear",
+   "card": "amexgreen",
+   "name": "CLEAR Plus",
+   "amt": 219,
+   "cycle": "year",
+   "how": "Pay for a CLEAR+ membership with the card."
+  },
+  {
+   "id": "bcp-disney",
+   "card": "bcp",
+   "name": "Disney+ / Hulu / ESPN",
+   "amt": 10,
+   "cycle": "month",
+   "how": "Enroll, then pay for a subscription on the DisneyPlus, Hulu or ESPN site."
+  },
+  {
+   "id": "bce-disney",
+   "card": "bce",
+   "name": "Disney+ / Hulu / ESPN",
+   "amt": 7,
+   "cycle": "month",
+   "how": "Enroll, then pay for a subscription on the DisneyPlus, Hulu or ESPN site."
+  },
+  {
+   "id": "bce-homechef",
+   "card": "bce",
+   "name": "Home Chef",
+   "amt": 15,
+   "cycle": "month",
+   "how": "Enroll, then pay for a Home Chef meal kit."
+  },
+  {
+   "id": "deltagold-stays",
+   "card": "deltagold",
+   "name": "Delta Stays",
+   "amt": 100,
+   "cycle": "year",
+   "how": "Prepaid hotel or vacation rental booked through Delta Stays."
+  },
+  {
+   "id": "deltagold-ride",
+   "card": "deltagold",
+   "name": "Rideshare",
+   "amt": 10,
+   "cycle": "month",
+   "how": "Uber, Lyft, Curb or Alto rides in the US. Enroll first. Starts after your first card renewal."
+  },
+  {
+   "id": "deltaplat-resy",
+   "card": "deltaplat",
+   "name": "Resy dining",
+   "amt": 10,
+   "cycle": "month",
+   "how": "Enroll, then pay at US restaurants listed on Resy."
+  },
+  {
+   "id": "deltaplat-ride",
+   "card": "deltaplat",
+   "name": "Rideshare",
+   "amt": 10,
+   "cycle": "month",
+   "how": "Uber, Lyft, Curb or Alto rides in the US. Enroll first."
+  },
+  {
+   "id": "deltaplat-stays",
+   "card": "deltaplat",
+   "name": "Delta Stays",
+   "amt": 150,
+   "cycle": "year",
+   "how": "Prepaid hotel or vacation rental booked through Delta Stays."
+  },
+  {
+   "id": "deltaplat-comp",
+   "card": "deltaplat",
+   "name": "Companion Certificate",
+   "amt": null,
+   "cycle": "anniv",
+   "how": "Arrives each year after renewal. Good for a Delta Main round trip; you pay the taxes and fees."
+  },
+  {
+   "id": "deltaplat-ge",
+   "card": "deltaplat",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "how": "Pay the application fee with the card.",
+   "every": "Every 4 years"
+  },
+  {
+   "id": "deltares-resy",
+   "card": "deltares",
+   "name": "Resy dining",
+   "amt": 20,
+   "cycle": "month",
+   "how": "Enroll, then pay at US restaurants listed on Resy."
+  },
+  {
+   "id": "deltares-ride",
+   "card": "deltares",
+   "name": "Rideshare",
+   "amt": 10,
+   "cycle": "month",
+   "how": "Uber, Lyft, Curb or Alto rides in the US. Enroll first."
+  },
+  {
+   "id": "deltares-stays",
+   "card": "deltares",
+   "name": "Delta Stays",
+   "amt": 200,
+   "cycle": "year",
+   "how": "Prepaid hotel or vacation rental booked through Delta Stays."
+  },
+  {
+   "id": "deltares-comp",
+   "card": "deltares",
+   "name": "Companion Certificate",
+   "amt": null,
+   "cycle": "anniv",
+   "how": "Arrives each year after renewal. Good for a Delta First, Comfort or Main round trip; you pay the taxes and fees."
+  },
+  {
+   "id": "surpass-hilton",
+   "card": "surpass",
+   "name": "Hilton purchases",
+   "amt": 50,
+   "cycle": "quarter",
+   "how": "Any purchase made directly with a Hilton hotel."
+  },
+  {
+   "id": "aspire-resort",
+   "card": "aspire",
+   "name": "Hilton resort credit",
+   "amt": 200,
+   "cycle": "half",
+   "how": "Purchases at participating Hilton Resorts. Advance-purchase and nonrefundable rates are excluded."
+  },
+  {
+   "id": "aspire-flight",
+   "card": "aspire",
+   "name": "Flight credit",
+   "amt": 50,
+   "cycle": "quarter",
+   "how": "Airfare booked directly with an airline or through Amex Travel."
+  },
+  {
+   "id": "aspire-clear",
+   "card": "aspire",
+   "name": "CLEAR Plus",
+   "amt": 219,
+   "cycle": "year",
+   "how": "Pay for a CLEAR+ membership with the card."
+  },
+  {
+   "id": "aspire-night",
+   "card": "aspire",
+   "name": "Free Night Reward",
+   "amt": null,
+   "cycle": "anniv",
+   "how": "One free Hilton night each membership year."
+  },
+  {
+   "id": "brilliant-dining",
+   "card": "brilliant",
+   "name": "Dining credit",
+   "amt": 25,
+   "cycle": "month",
+   "how": "Any restaurant worldwide."
+  },
+  {
+   "id": "brilliant-night",
+   "card": "brilliant",
+   "name": "Free Night Award (85,000 points)",
+   "amt": null,
+   "cycle": "anniv",
+   "how": "Arrives each year after your renewal month."
+  },
+  {
+   "id": "brilliant-ge",
+   "card": "brilliant",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "how": "Pay the application fee with the card.",
+   "every": "Every 4 years"
+  },
+  {
+   "id": "bizplat-hotel",
+   "card": "bizplat",
+   "name": "Hotel (FHR / Hotel Collection)",
+   "amt": 300,
+   "cycle": "half",
+   "how": "Prepaid Fine Hotels + Resorts or The Hotel Collection booking through Amex Travel."
+  },
+  {
+   "id": "bizplat-indeed",
+   "card": "bizplat",
+   "name": "Indeed",
+   "amt": 90,
+   "cycle": "quarter",
+   "how": "Enroll, then pay for US hiring purchases on Indeed."
+  },
+  {
+   "id": "bizplat-hilton",
+   "card": "bizplat",
+   "name": "Hilton purchases",
+   "amt": 50,
+   "cycle": "quarter",
+   "how": "Join Hilton for Business and enroll, then pay at a Hilton hotel."
+  },
+  {
+   "id": "bizplat-wireless",
+   "card": "bizplat",
+   "name": "Wireless phone bill",
+   "amt": 10,
+   "cycle": "month",
+   "how": "Enroll, then pay a US wireless provider. Limited to select providers from Feb 17, 2027."
+  },
+  {
+   "id": "bizplat-airline",
+   "card": "bizplat",
+   "name": "Airline fee credit",
+   "amt": 200,
+   "cycle": "year",
+   "how": "Pick one airline first. Covers bag and seat fees, not tickets."
+  },
+  {
+   "id": "bizplat-adobe",
+   "card": "bizplat",
+   "name": "Adobe",
+   "amt": 250,
+   "cycle": "year",
+   "how": "Enroll. Pays out after you spend $600 or more with Adobe in the year."
+  },
+  {
+   "id": "bizplat-chatgpt",
+   "card": "bizplat",
+   "name": "ChatGPT Business",
+   "amt": 300,
+   "cycle": "year",
+   "how": "Enroll, then buy 2 or more ChatGPT Business seats in one transaction."
+  },
+  {
+   "id": "bizplat-dell",
+   "card": "bizplat",
+   "name": "Dell",
+   "amt": 150,
+   "cycle": "year",
+   "how": "Enroll, then buy directly from Dell. Another $1,000 back after $5,000 of Dell spending in the year."
+  },
+  {
+   "id": "bizplat-clear",
+   "card": "bizplat",
+   "name": "CLEAR Plus",
+   "amt": 219,
+   "cycle": "year",
+   "how": "Pay for a CLEAR+ membership with the card."
+  },
+  {
+   "id": "bizgold-flex",
+   "card": "bizgold",
+   "name": "Grubhub, office supplies, UPS",
+   "amt": 20,
+   "cycle": "month",
+   "how": "Enroll, then pay at Grubhub, US office supply stores or UPS.com."
+  },
+  {
+   "id": "bizgold-walmart",
+   "card": "bizgold",
+   "name": "Walmart+ membership",
+   "amt": 12.95,
+   "cycle": "month",
+   "how": "Pay for a monthly Walmart+ membership with the card."
+  },
+  {
+   "id": "bizgold-chatgpt",
+   "card": "bizgold",
+   "name": "ChatGPT Business",
+   "amt": 300,
+   "cycle": "year",
+   "how": "Enroll, then buy 2 or more ChatGPT Business seats in one transaction."
+  },
+  {
+   "id": "bizgold-squarespace",
+   "card": "bizgold",
+   "name": "Squarespace",
+   "amt": 150,
+   "cycle": "year",
+   "how": "Enroll, then pay Squarespace directly."
+  },
+  {
+   "id": "unitedquest-travel",
+   "card": "unitedquest",
+   "name": "United travel credit",
+   "amt": 200,
+   "cycle": "anniv",
+   "how": "Lands in your United TravelBank account at opening and each anniversary."
+  },
+  {
+   "id": "unitedquest-ride",
+   "card": "unitedquest",
+   "name": "Rideshare",
+   "amt": 8,
+   "cycle": "month",
+   "how": "Opt in once a year, then pay for Uber or Lyft with the card.",
+   "decAmt": 12
+  },
+  {
+   "id": "unitedquest-instacart",
+   "card": "unitedquest",
+   "name": "Instacart",
+   "amt": 15,
+   "cycle": "month",
+   "how": "Instacart+ membership required. Pay with the card."
+  },
+  {
+   "id": "unitedquest-hotels",
+   "card": "unitedquest",
+   "name": "Renowned Hotels and Resorts",
+   "amt": 150,
+   "cycle": "anniv",
+   "how": "Prepaid stay booked directly through Renowned Hotels and Resorts."
+  },
+  {
+   "id": "unitedquest-jsx",
+   "card": "unitedquest",
+   "name": "JSX flights",
+   "amt": 150,
+   "cycle": "anniv",
+   "how": "Book JSX directly with the card."
+  },
+  {
+   "id": "unitedquest-avis",
+   "card": "unitedquest",
+   "name": "Avis / Budget",
+   "amt": 80,
+   "cycle": "anniv",
+   "how": "$40 in TravelBank cash on each of your first two Avis or Budget rentals booked through United."
+  },
+  {
+   "id": "unitedquest-ge",
+   "card": "unitedquest",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "how": "Pay the application fee with the card.",
+   "every": "Every 4 years"
+  },
+  {
+   "id": "unitedclub-ride",
+   "card": "unitedclub",
+   "name": "Rideshare",
+   "amt": 12,
+   "cycle": "month",
+   "how": "Opt in once a year, then pay for Uber or Lyft with the card.",
+   "decAmt": 18
+  },
+  {
+   "id": "unitedclub-instacart",
+   "card": "unitedclub",
+   "name": "Instacart",
+   "amt": 20,
+   "cycle": "month",
+   "how": "Instacart+ membership required. Pay with the card."
+  },
+  {
+   "id": "unitedclub-hotels",
+   "card": "unitedclub",
+   "name": "Renowned Hotels and Resorts",
+   "amt": 200,
+   "cycle": "anniv",
+   "how": "Prepaid stay booked directly through Renowned Hotels and Resorts."
+  },
+  {
+   "id": "unitedclub-jsx",
+   "card": "unitedclub",
+   "name": "JSX flights",
+   "amt": 200,
+   "cycle": "anniv",
+   "how": "Book JSX directly with the card."
+  },
+  {
+   "id": "unitedclub-avis",
+   "card": "unitedclub",
+   "name": "Avis / Budget",
+   "amt": 100,
+   "cycle": "anniv",
+   "how": "$50 in TravelBank cash on each of your first two Avis or Budget rentals booked through United."
+  },
+  {
+   "id": "unitedclub-ge",
+   "card": "unitedclub",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "how": "Pay the application fee with the card.",
+   "every": "Every 4 years"
+  },
+  {
+   "id": "boundless-night",
+   "card": "boundless",
+   "name": "Free Night Award (35,000 points)",
+   "amt": null,
+   "cycle": "anniv",
+   "how": "Arrives each year after your account anniversary."
+  },
+  {
+   "id": "ihg-fnb",
+   "card": "ihg",
+   "name": "IHG food and drink voucher",
+   "amt": 25,
+   "cycle": "quarter",
+   "how": "Single-use voucher for food and drinks billed to your room at an IHG hotel."
+  },
+  {
+   "id": "ihg-instacart",
+   "card": "ihg",
+   "name": "Instacart",
+   "amt": 10,
+   "cycle": "month",
+   "how": "Instacart+ membership required. Pay with the card."
+  },
+  {
+   "id": "ihg-united",
+   "card": "ihg",
+   "name": "United TravelBank cash",
+   "amt": 25,
+   "cycle": "half",
+   "how": "Register the card with your MileagePlus account. Deposits expire July 15 and January 15."
+  },
+  {
+   "id": "ihg-air",
+   "card": "ihg",
+   "name": "Airline credit",
+   "amt": 100,
+   "cycle": "year",
+   "how": "Spend $250 or more on one flight purchase directly with an airline. Runs through 2027."
+  },
+  {
+   "id": "ihg-night",
+   "card": "ihg",
+   "name": "Anniversary Free Night",
+   "amt": null,
+   "cycle": "anniv",
+   "how": "Arrives each year after your account anniversary."
+  },
+  {
+   "id": "ihg-ge",
+   "card": "ihg",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "how": "Pay the application fee with the card.",
+   "every": "Every 4 years"
+  },
+  {
+   "id": "hyatt-night",
+   "card": "hyatt",
+   "name": "Free night (Category 1–4)",
+   "amt": null,
+   "cycle": "anniv",
+   "how": "Arrives each year after your account anniversary."
+  },
+  {
+   "id": "swpriority-points",
+   "card": "swpriority",
+   "name": "7,500 anniversary points",
+   "amt": null,
+   "cycle": "anniv",
+   "how": "Posts automatically each year on your card anniversary."
+  },
+  {
+   "id": "aeroplan-air",
+   "card": "aeroplan",
+   "name": "Air Canada purchases",
+   "amt": 50,
+   "cycle": "half",
+   "how": "Buy directly from Air Canada. Gift cards are excluded."
+  },
+  {
+   "id": "aeroplan-ge",
+   "card": "aeroplan",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "how": "Pay the application fee with the card.",
+   "every": "Every 4 years"
+  },
+  {
+   "id": "csrbiz-travel",
+   "card": "csrbiz",
+   "name": "Travel credit",
+   "amt": 300,
+   "cycle": "anniv",
+   "how": "Automatic on any travel purchase."
+  },
+  {
+   "id": "csrbiz-edit",
+   "card": "csrbiz",
+   "name": "The Edit hotel credit",
+   "amt": 500,
+   "cycle": "year",
+   "how": "Up to $250 back per prepaid 2+ night stay booked with The Edit on Chase Travel."
+  },
+  {
+   "id": "csrbiz-zip",
+   "card": "csrbiz",
+   "name": "ZipRecruiter",
+   "amt": 200,
+   "cycle": "half",
+   "how": "Pay ZipRecruiter with the card."
+  },
+  {
+   "id": "csrbiz-google",
+   "card": "csrbiz",
+   "name": "Google Workspace",
+   "amt": 200,
+   "cycle": "year",
+   "how": "Pay Google Workspace directly with the card."
+  },
+  {
+   "id": "csrbiz-gift",
+   "card": "csrbiz",
+   "name": "Gift cards",
+   "amt": 50,
+   "cycle": "half",
+   "how": "Buy gift cards at giftcards.com/reservebusiness."
+  },
+  {
+   "id": "csrbiz-doordash",
+   "card": "csrbiz",
+   "name": "DoorDash promos",
+   "amt": 25,
+   "cycle": "month",
+   "how": "$5 off a restaurant order plus $10 off each of two non-restaurant orders. Needs DashPass on this card."
+  },
+  {
+   "id": "csrbiz-lyft",
+   "card": "csrbiz",
+   "name": "Lyft",
+   "amt": 10,
+   "cycle": "month",
+   "how": "Add the card in the Lyft app and ride."
+  },
+  {
+   "id": "venture-ge",
+   "card": "venture",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "how": "Pay the application fee with the card.",
+   "every": "Every 4 years"
+  },
+  {
+   "id": "venturebiz-travel",
+   "card": "venturebiz",
+   "name": "Business Travel credit",
+   "amt": 50,
+   "cycle": "anniv",
+   "how": "Book through Capital One Business Travel."
+  },
+  {
+   "id": "venturebiz-software",
+   "card": "venturebiz",
+   "name": "Advertising or software",
+   "amt": 50,
+   "cycle": "anniv",
+   "how": "Pay a qualifying advertising or software company."
+  },
+  {
+   "id": "venturebiz-ge",
+   "card": "venturebiz",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "how": "Pay the application fee with the card.",
+   "every": "Every 4 years"
+  },
+  {
+   "id": "strataelite-hotel",
+   "card": "strataelite",
+   "name": "Hotel credit",
+   "amt": 300,
+   "cycle": "year",
+   "how": "Book a stay of 2+ nights through Citi Travel."
+  },
+  {
+   "id": "strataelite-splurge",
+   "card": "strataelite",
+   "name": "Splurge Credit",
+   "amt": 200,
+   "cycle": "year",
+   "how": "Choose up to 2 brands first: 1stDibs, American Airlines, Best Buy, Future or Live Nation."
+  },
+  {
+   "id": "strataelite-blacklane",
+   "card": "strataelite",
+   "name": "Blacklane rides",
+   "amt": 100,
+   "cycle": "half",
+   "how": "Book a chauffeured ride directly with Blacklane."
+  },
+  {
+   "id": "strataelite-ge",
+   "card": "strataelite",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "how": "Pay the application fee with the card.",
+   "every": "Every 4 years"
+  },
+  {
+   "id": "stratapremier-hotel",
+   "card": "stratapremier",
+   "name": "Hotel credit",
+   "amt": 100,
+   "cycle": "year",
+   "how": "One stay of $500 or more (before taxes and fees) booked through Citi Travel."
+  },
+  {
+   "id": "aaplat-turo",
+   "card": "aaplat",
+   "name": "Turo rentals",
+   "amt": 180,
+   "cycle": "year",
+   "how": "Link the card first. Up to $30 back per eligible trip."
+  },
+  {
+   "id": "aaglobe-splurge",
+   "card": "aaglobe",
+   "name": "Splurge Credit",
+   "amt": 100,
+   "cycle": "year",
+   "how": "Choose up to 2 brands first: 1stDibs, AAdvantage Hotels, Future or Live Nation."
+  },
+  {
+   "id": "aaglobe-inflight",
+   "card": "aaglobe",
+   "name": "Inflight purchases",
+   "amt": 100,
+   "cycle": "year",
+   "how": "Food, drinks and other inflight purchases on American Airlines."
+  },
+  {
+   "id": "aaglobe-turo",
+   "card": "aaglobe",
+   "name": "Turo rentals",
+   "amt": 240,
+   "cycle": "year",
+   "how": "Link the card first. Up to $30 back per eligible trip."
+  },
+  {
+   "id": "aaglobe-club",
+   "card": "aaglobe",
+   "name": "4 Admirals Club passes",
+   "amt": null,
+   "cycle": "year",
+   "how": "Four passes each calendar year."
+  },
+  {
+   "id": "aaglobe-ge",
+   "card": "aaglobe",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "how": "Pay the application fee with the card.",
+   "every": "Every 4 years"
+  },
+  {
+   "id": "aaexec-vac",
+   "card": "aaexec",
+   "name": "American Airlines Vacations",
+   "amt": 250,
+   "cycle": "half",
+   "how": "AA Vacations packages or experiences."
+  },
+  {
+   "id": "aaexec-inkind",
+   "card": "aaexec",
+   "name": "inKind dining",
+   "amt": 100,
+   "cycle": "half",
+   "how": "Add the card to the inKind app and pay your restaurant bill there."
+  },
+  {
+   "id": "aaexec-inflight",
+   "card": "aaexec",
+   "name": "Inflight and Admirals Club",
+   "amt": 100,
+   "cycle": "year",
+   "how": "Inflight purchases and select Admirals Club purchases."
+  },
+  {
+   "id": "aaexec-avis",
+   "card": "aaexec",
+   "name": "Avis / Budget",
+   "amt": 120,
+   "cycle": "year",
+   "how": "Prepaid rental booked directly with Avis or Budget."
+  },
+  {
+   "id": "aaexec-lyft",
+   "card": "aaexec",
+   "name": "Lyft",
+   "amt": 15,
+   "cycle": "month",
+   "how": "Unlocks after you take 3 Lyft rides in the month."
+  },
+  {
+   "id": "aaexec-grubhub",
+   "card": "aaexec",
+   "name": "Grubhub",
+   "amt": 10,
+   "cycle": "month",
+   "how": "Only for accounts opened before August 23, 2026. Ends August 31, 2027."
+  },
+  {
+   "id": "bofaelite-air",
+   "card": "bofaelite",
+   "name": "Airline fee credit",
+   "amt": 300,
+   "cycle": "year",
+   "how": "Seat upgrades, bags, inflight purchases and lounge fees. Not tickets."
+  },
+  {
+   "id": "bofaelite-life",
+   "card": "bofaelite",
+   "name": "Lifestyle credit",
+   "amt": 150,
+   "cycle": "year",
+   "how": "Streaming, food delivery, fitness and rideshare."
+  },
+  {
+   "id": "bofaelite-ge",
+   "card": "bofaelite",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "how": "Pay the application fee with the card.",
+   "every": "Every 4 years"
+  },
+  {
+   "id": "bofapr-air",
+   "card": "bofapr",
+   "name": "Airline fee credit",
+   "amt": 100,
+   "cycle": "year",
+   "how": "Seat upgrades, bags, inflight purchases and lounge fees. Not tickets."
+  },
+  {
+   "id": "bofapr-ge",
+   "card": "bofapr",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 100,
+   "cycle": "once",
+   "how": "Pay the application fee with the card.",
+   "every": "Every 4 years"
+  },
+  {
+   "id": "atmossummit-comp",
+   "card": "atmossummit",
+   "name": "Global Companion Award (25,000 points)",
+   "amt": null,
+   "cycle": "anniv",
+   "how": "Arrives each card anniversary. Use it on an award booking for two."
+  },
+  {
+   "id": "atmosascent-comp",
+   "card": "atmosascent",
+   "name": "$99 Companion Fare",
+   "amt": null,
+   "cycle": "anniv",
+   "how": "Only if you spent $6,000 on the card in the previous anniversary year. Taxes and fees from $23."
+  },
+  {
+   "id": "biltpall-hotel",
+   "card": "biltpall",
+   "name": "Bilt Travel hotel credit",
+   "amt": 200,
+   "cycle": "half",
+   "how": "Book 2+ nights through the Bilt Travel portal."
+  },
+  {
+   "id": "biltobs-hotel",
+   "card": "biltobs",
+   "name": "Bilt Travel hotel credit",
+   "amt": 50,
+   "cycle": "half",
+   "how": "Book 2+ nights through the Bilt Travel portal."
+  },
+  {
+   "id": "jbpremier-travel",
+   "card": "jbpremier",
+   "name": "TrueBlue Travel credit",
+   "amt": 300,
+   "cycle": "year",
+   "how": "Hotels, cars, cruises and more booked on TrueBlue Travel."
+  },
+  {
+   "id": "jbpremier-ge",
+   "card": "jbpremier",
+   "name": "Global Entry / TSA PreCheck",
+   "amt": 120,
+   "cycle": "once",
+   "how": "Pay the application fee with the card.",
+   "every": "Every 4 years"
+  },
+  {
+   "id": "jbplus-vac",
+   "card": "jbplus",
+   "name": "JetBlue Vacations",
+   "amt": 100,
+   "cycle": "year",
+   "how": "Buy a JetBlue Vacations package of $100 or more."
+  },
+  {
+   "id": "journey-air",
+   "card": "journey",
+   "name": "Airline credit",
+   "amt": 50,
+   "cycle": "anniv",
+   "how": "One airline purchase of $50 or more."
+  },
+  {
+   "id": "altgo-stream",
+   "card": "altgo",
+   "name": "Streaming credit",
+   "amt": 15,
+   "cycle": "once",
+   "how": "Pay for a streaming subscription for 11 months in a row.",
+   "every": "Every 12 months"
   }
  ],
- "updated": "2026-12-24"
+ "updated": "2026-12-28"
 }

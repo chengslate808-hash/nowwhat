@@ -10,7 +10,7 @@
 - [RSS feed of daily summaries](https://nowwhat.today/feed.xml)
 - [About & FAQ](https://nowwhat.today/about)
 - [NowDeals](https://nowwhat.today/deals): live US deals you can use today (free food at national chains, payment promos anyone can use, credit card offers, points transfer bonuses), each with end date and source link; refreshed twice a week, expired deals removed hourly
-- [NowPerks](https://nowwhat.today/perks): free checklist of credit card statement credits (Amex Platinum/Gold, Chase Sapphire Reserve/Preferred, Capital One Venture X and more) with reset dates and how to use each
+- [NowPerks](https://nowwhat.today/perks): free checklist of credit card statement credits for 45 cards, grouped by bank (American Express, Chase, Capital One, Citi, Bank of America, Bilt, Barclays, Wells Fargo, U.S. Bank), with reset dates and how to use each
 - [NowBenefits](https://nowwhat.today/benefits): public benefits you may qualify for, filtered by state, city and who you are (seniors, students, veterans, families, people with disabilities, lower income): free museum memberships (IDNYC, Culture Pass), park passes, tax credits (EITC, Child Tax Credit, Empire State Child Credit), health coverage, food, transit discounts (Fair Fares), child care (3-K, 2-K). Federal, New York State and New York City so far, each linked to the official source. Also in 中文 /zh/benefits, Español /es/benefits, हिन्दी /hi/benefits, العربية /ar/benefits.
 
 ## Machine-readable data

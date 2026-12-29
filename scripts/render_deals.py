@@ -42,10 +42,10 @@ UI = {  # English page text; every other language is translated from this (place
     "d_footer": "NowWhat isn't affiliated with any brand or card issuer listed here and isn't paid for these listings. Deals change fast: check the app, the offer terms or the linked source before you buy. Not financial advice.",
     # NowPerks
     "p_title": "NowPerks — your card offers and every statement credit, before they expire",
-    "p_desc": "Pick your cards (Amex Platinum, Amex Gold, Chase Sapphire Reserve and Preferred, Venture X and more) to see the card offers and points bonuses running now and a checklist of every statement credit, sorted by deadline. Free, no sign-up, saved only in your browser.",
+    "p_desc": "Pick your cards from Amex, Chase, Capital One, Citi, Bank of America, Bilt and more to see the card offers and points bonuses running now and a checklist of every statement credit, sorted by deadline. Free, no sign-up, saved only in your browser.",
     "p_lede": "Your credit cards pay you back only if you remember to use them. Pick your cards and see the offers and points bonuses running now, plus every statement credit as one checklist, sorted by deadline.",
     "p_meta": "Free · no sign-up · your picks and checkmarks stay in this browser only · credit terms checked {date}",
-    "your_cards": "Your cards", "tap_cards": "Tap every card you carry.", "per_year": "/yr",
+    "your_cards": "Your cards", "tap_cards": "Open your bank and tap every card you carry.", "find_card": "Find a card (e.g. Delta, Hilton)", "no_card": "No match. You can add your own credit further down.", "n_cards": "Cards: {n}", "n_picked": "Picked: {n}", "per_year": "/yr",
     "offers_h": "Offers for your cards", "offers_live": "{n} live", "offers_card": "Card offers", "offers_points": "Points transfer bonuses",
     "offers_sub_mine": "Running now for the cards you picked. Card offers only pay out if you add them in your card's app first; \"Targeted\" ones may not be in your account.",
     "offers_sub_none": "Pick your cards above to see only the offers that apply to you.",
@@ -69,7 +69,7 @@ UI = {  # English page text; every other language is translated from this (place
     "copy_backup": "Copy backup code", "paste": "Paste a backup code here", "restore": "Restore",
     "copied_code": "Backup code copied.", "code_in_box": "Code is in the box. Copy it from there.", "restored": "Restored.",
     "bad_code": "That code didn't work. Copy the whole code and try again.",
-    "all_h": "Every credit we track, by card",
+    "all_h": "Every credit we track, by bank and card",
     "p_callout_b": "Free food and promos today?", "p_callout": "NowDeals lists the best deals anyone can use right now, no special card needed.",
     "p_footer": "Credit terms as published by the card issuers; issuers change credits often, so confirm enrollment in each card's app. Amounts are maximums. NowPerks doesn't connect to any bank account and isn't affiliated with any issuer. Not financial advice.",
     "lab_calendar": "Calendar {y}", "lab_card_year": "Card year {a} – {b}", "lab_card_year_credit": "Card-year credit",
@@ -275,7 +275,7 @@ h1{{font:700 clamp(34px,6vw,52px)/1.05 var(--serif);letter-spacing:-.02em;margin
 .callout{{border:1px solid var(--line);padding:14px 16px;margin-top:30px;font-size:14px}}.callout b{{font-family:var(--serif);font-size:17px}}
 .empty{{color:var(--mut);padding:20px 0}}footer{{margin-top:36px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--mut);line-height:1.6}}
 @media(max-width:600px){{body{{padding:0 16px 32px}}.deal{{gap:10px}}.name{{font-size:17px}}.val{{font-size:18px}}}}
-</style><link rel="stylesheet" href="/retro.css?v=2">
+</style><link rel="stylesheet" href="/retro.css?v=3">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 </head><body>
 <div class="top"><a class="logo" href="{P}/" dir="ltr">NowWhat</a><nav class="nav"><a href="{P}/">{e(T("nav_news"))}</a><a href="{P}/deals" class="on">NowDeals</a><a href="{P}/perks">NowPerks</a><a href="{P}/benefits">NowBenefits</a></nav></div>
@@ -313,7 +313,11 @@ def render_perks(lang, perks, data, today, tr):
     offers = [dict(x, title=X(x.get("title")), how=X(x.get("how")), value=X(x.get("value"))) for x in data.get("deals", []) if x.get("kind") == "card" and live(x)]
     bonuses = [dict(x, note=X(x.get("note"))) for x in data.get("bonuses", []) if live(x)]
     blocks = []
+    bank = None
     for cid, c in perks["CARDS"].items():
+        if c["bank"] != bank:
+            bank = c["bank"]
+            blocks.append(f'<h2 class="bankh">{e(bank)}</h2>')
         lis = "".join(f'<li><b>{e(x["name"])}</b>{" — $" + str(x["amt"]) if x.get("amt") else ""}, {e(x.get("every") or T(CYC.get(x["cycle"], "c_once")))}. {e(x.get("how"))}</li>' for x in credits if x["card"] == cid)
         note = f'<li>{e(notes[cid])}</li>' if notes.get(cid) else ""
         blocks.append(f'<h3>{e(c["name"])} ({e(c["fee"])}{e(T("per_year"))})</h3><ul>{lis}{note}</ul>')

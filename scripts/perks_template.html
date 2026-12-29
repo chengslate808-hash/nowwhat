@@ -16,6 +16,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 h1{font:700 clamp(34px,6vw,52px)/1.05 var(--serif);letter-spacing:-.02em;margin:26px 0 8px}.lede{font:400 19px/1.4 var(--serif);max-width:62ch}.meta{font-size:13px;color:var(--mut);margin:10px 0 0}
 .sec{border-top:2px solid var(--rule);padding-top:10px;margin-top:26px}.sec>h2{font:700 16px var(--sans);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}.sec>h2 .n{font-weight:400;font-size:13px;color:var(--mut)}
 .sub{font-size:13px;color:var(--mut);margin:2px 0 10px}
+.cardq{width:100%;max-width:360px;padding:8px 10px;margin-bottom:10px;min-height:40px}.bank{margin-bottom:6px}.bank summary{cursor:pointer;font-weight:700;padding:5px 0;min-height:32px}.bank summary .fee{font-weight:400;margin-inline-start:8px}.bank .picker{padding:6px 0 8px}.bankh{margin:18px 0 6px}
 .picker{display:flex;flex-wrap:wrap;gap:8px}.pick{border:1px solid var(--line);background:none;padding:8px 12px;cursor:pointer;font-weight:600;font-size:14px}
 .pick .fee{color:var(--mut);font-weight:400;margin-inline-start:6px;font-size:12px}.pick[aria-pressed="true"]{background:var(--tx);color:var(--bg);border-color:var(--tx)}.pick[aria-pressed="true"] .fee{color:var(--bg);opacity:.7}
 .summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
@@ -49,8 +50,8 @@ details{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}detail
 footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--mut);line-height:1.6}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:600px){body{padding:0 16px 32px}.summary{grid-template-columns:1fr;row-gap:12px}.summary>div+div::before{display:none}.fields{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="/retro.css?v=2">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"__CANON__","url":"__CANON__","inLanguage":"__LANG__","name":"NowPerks","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free checklist of every credit card statement credit (Amex Platinum, Amex Gold, Chase Sapphire Reserve, Sapphire Preferred, Capital One Venture X and more), sorted by deadline. Saved only in your browser.","isPartOf":{"@id":"https://nowwhat.today/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NowWhat","item":"https://nowwhat.today__PRE__/"},{"@type":"ListItem","position":2,"name":"NowPerks","item":"__CANON__"}]}]}</script>
+</style><link rel="stylesheet" href="/retro.css?v=3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"__CANON__","url":"__CANON__","inLanguage":"__LANG__","name":"NowPerks","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free checklist of every credit card statement credit for 45 cards from American Express, Chase, Capital One, Citi, Bank of America, Bilt, Barclays, Wells Fargo and U.S. Bank, sorted by deadline. Saved only in your browser.","isPartOf":{"@id":"https://nowwhat.today/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NowWhat","item":"https://nowwhat.today__PRE__/"},{"@type":"ListItem","position":2,"name":"NowPerks","item":"__CANON__"}]}]}</script>
 </head><body>
 <div class="top"><a class="logo" href="__PRE__/" dir="ltr">NowWhat</a><nav class="nav"><a href="__PRE__/">{{nav_news}}</a><a href="__PRE__/deals">NowDeals</a><a href="__PRE__/perks" class="on">NowPerks</a><a href="__PRE__/benefits">NowBenefits</a></nav></div><nav class="langs" aria-label="Language">__LANGS__</nav>
 <main>
@@ -58,7 +59,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <p class="lede">{{p_lede}}</p>
 <p class="meta">{{p_meta}}</p>
 
-<section class="sec" aria-label="{{your_cards}}"><h2>{{your_cards}}</h2><p class="sub">{{tap_cards}}</p><div class="picker" id="picker"></div></section>
+<section class="sec" aria-label="{{your_cards}}"><h2>{{your_cards}}</h2><p class="sub">{{tap_cards}}</p><input type="search" id="cardQ" class="cardq" placeholder="{{find_card}}" aria-label="{{find_card}}"><div id="picker"></div><p class="empty" id="cardNone" hidden>{{no_card}}</p></section>
 
 <section class="sec" id="offersSec" hidden><h2>{{offers_h}} <span class="n" id="offersN"></span></h2><p class="sub" id="offersSub"></p><div id="offersOut"></div></section>
 
@@ -151,8 +152,13 @@ function rowHTML(r,showCard){
     '<div style="min-width:0"><div class="t"><span class="name">'+esc(r.c.name)+'</span>'+(showCard?'<span class="chip">'+esc(cardLabel(r.c))+'</span>':'')+'</div>'+
     (r.c.how?'<div class="how">'+esc(r.c.how)+'</div>':'')+'<div class="cyc">'+end+esc(r.cy.label)+(r.c.custom?' · <button class="linkbtn" data-del="'+esc(r.c.id)+'">'+L.remove+'</button>':'')+'</div></div>'+
     '<div class="right"><span class="amt">'+money(r.amt)+'</span>'+pill(r)+'</div></div>';}
+const BANKS=[...new Set(Object.values(CARDS).map(c=>c.bank))];let cardQ="",openBanks=null;
 function renderPicker(){
-  $("picker").innerHTML=Object.entries(CARDS).map(([id,c])=>'<button class="pick" data-card="'+id+'" aria-pressed="'+S.cards.includes(id)+'">'+esc(c.name)+'<span class="fee">'+esc(c.fee)+L.per_year+'</span></button>').join("");
+  const q=cardQ.trim().toLowerCase(),ids=Object.keys(CARDS).filter(id=>!q||(CARDS[id].name+" "+CARDS[id].bank).toLowerCase().includes(q));
+  $("cardNone").hidden=!!ids.length;
+  if(!openBanks)openBanks=new Set(S.cards.length?S.cards.filter(id=>CARDS[id]).map(id=>CARDS[id].bank):[BANKS[0]]);
+  $("picker").innerHTML=BANKS.map(b=>{const g=ids.filter(id=>CARDS[id].bank===b);if(!g.length)return"";const on=g.filter(id=>S.cards.includes(id)).length;
+    return'<details class="bank" data-bank="'+esc(b)+'"'+(q||openBanks.has(b)?" open":"")+'><summary>'+esc(b)+'<span class="fee">'+F("n_cards",{n:g.length})+(on?" · "+F("n_picked",{n:on}):"")+'</span></summary><div class="picker">'+g.map(id=>[id,CARDS[id]]).map(([id,c])=>'<button class="pick" data-card="'+id+'" aria-pressed="'+S.cards.includes(id)+'">'+esc(c.name)+'<span class="fee">'+esc(c.fee)+L.per_year+'</span></button>').join("")+'</div></details>';}).join("");
   const annCards=S.cards.filter(id=>CREDITS.some(c=>c.card===id&&c.cycle==="anniv"));
   $("annPanel").hidden=!annCards.length;
   $("annFields").innerHTML=annCards.map(id=>'<label for="ann-'+id+'">'+esc(CARDS[id].name)+'<input type="date" id="ann-'+id+'" data-ann="'+id+'" value="'+esc(S.anniv[id]||"")+'"></label>').join("");}
@@ -177,15 +183,18 @@ function render(){
       const g=vis.filter(fn);if(!g.length)continue;
       html+='<section class="group"><h3>'+t+'<span class="fee">'+g.length+'</span></h3>'+g.map(r=>rowHTML(r,true)).join("")+'</section>';}
   }else{
-    const ids=[...S.cards.filter(id=>CARDS[id]),...new Set(S.custom.map(c=>"custom:"+c.card))];
+    let lastBank=null;const ids=[...Object.keys(CARDS).filter(id=>S.cards.includes(id)),...new Set(S.custom.map(c=>"custom:"+c.card))];
     for(const id of ids){
       const g=vis.filter(r=>r.c.card===id).sort((a,b)=>(a.used-b.used)||((a.left??9e5)-(b.left??9e5)));
-      const isCustom=id.startsWith("custom:"),nm=isCustom?id.slice(7):CARDS[id].name;
+      const isCustom=id.startsWith("custom:"),nm=isCustom?id.slice(7):CARDS[id].name,bk=isCustom?L.custom:CARDS[id].bank;
+      if(bk!==lastBank){lastBank=bk;html+='<h2 class="bankh">'+esc(bk)+'</h2>';}
       html+='<section class="group"><h3>'+esc(nm)+'<span class="fee">'+(isCustom?L.custom:esc(CARDS[id].fee)+L.per_year)+'</span></h3>'+
         (CARD_NOTES[id]?'<div class="note">'+esc(CARD_NOTES[id])+'</div>':'')+(g.length?g.map(r=>rowHTML(r,false)).join(""):(CARD_NOTES[id]?'':'<p class="empty">'+L.nothing_track+'</p>'))+'</section>';}}
   $("out").innerHTML=html;
   $("vDeadline").setAttribute("aria-pressed",S.view==="deadline");$("vCard").setAttribute("aria-pressed",S.view==="card");$("hideUsed").checked=S.hideUsed;}
-$("picker").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(!b)return;const id=b.dataset.card;S.cards=S.cards.includes(id)?S.cards.filter(x=>x!==id):[...S.cards,id];save();renderPicker();render();});
+$("picker").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(!b)return;const id=b.dataset.card;S.cards=S.cards.includes(id)?S.cards.filter(x=>x!==id):[...S.cards,id];openBanks.add(CARDS[id].bank);save();renderPicker();render();});
+$("picker").addEventListener("toggle",e=>{const b=e.target.dataset?.bank;if(!b||cardQ.trim())return;e.target.open?openBanks.add(b):openBanks.delete(b);},true);
+$("cardQ").addEventListener("input",e=>{cardQ=e.target.value;renderPicker();});
 $("annFields").addEventListener("change",e=>{const el=e.target;if(!el.dataset.ann)return;S.anniv[el.dataset.ann]=el.value;save();render();});
 $("out").addEventListener("change",e=>{const el=e.target;if(!el.matches("input[type=checkbox]")||!el.dataset.key)return;if(el.checked)S.checks[el.dataset.key]=new Date().toISOString().slice(0,10);else delete S.checks[el.dataset.key];save();render();});
 $("out").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;S.custom=S.custom.filter(c=>c.id!==b.dataset.del);save();render();});
@@ -205,15 +214,21 @@ $("restoreBtn").onclick=()=>{const msg=$("backupMsg");
   catch(err){msg.textContent=L.bad_code;}};
 // ---- offers + points bonuses for the picked cards (from the NowDeals feed) ----
 const OFF=P.OFFERS||[],BON=P.BONUSES||[];
-const OFFER_CARDS={"amex plat":["amexplat"],"amex gold":["amexgold"],"amex":["amexplat","amexgold"],"sapphire":["csr","csp"],"reserve":["csr"],"chase":["csr","csp","united","cff","cfu","inkp"],"freedom":["cff","cfu"],"ink":["inkp"],"united":["united"],"venture x":["ventx"],"capital one":["ventx"]};
-const PROG_CARDS={"Amex Membership Rewards":["amexplat","amexgold"],"Chase Ultimate Rewards":["csr","csp","inkp","cff","cfu"],"Capital One Miles":["ventx"]};
-const offerCards=o=>{const l=String(o.card||"").toLowerCase();const out=new Set();for(const[k,v]of Object.entries(OFFER_CARDS))if(l.includes(k))v.forEach(x=>out.add(x));return[...out];};
+// offer labels ("Amex Plat", "Chase", "Sapphire / Freedom") -> cards; bank-wide labels cover every card from that bank
+const byBank=b=>Object.keys(CARDS).filter(id=>CARDS[id].bank===b);
+const OFFER_CARDS={"amex plat":["amexplat"],"amex gold":["amexgold"],"sapphire":["csr","csp"],"reserve":["csr"],"freedom":["cff","cfu"],"ink":["inkp"],"united":["united","unitedquest","unitedclub"],"venture x":["ventx"]};
+const BANK_WORDS={"amex":"American Express","chase":"Chase","capital one":"Capital One","citi":"Citi","bank of america":"Bank of America","bofa":"Bank of America","bilt":"Bilt","barclays":"Barclays","wells fargo":"Wells Fargo","u.s. bank":"U.S. Bank"};
+const offerCards=o=>{const out=new Set();for(const part of String(o.card||"").toLowerCase().split("/").map(x=>x.trim())){
+  const hit=Object.keys(OFFER_CARDS).filter(k=>part.includes(k));
+  if(hit.length)hit.forEach(k=>OFFER_CARDS[k].forEach(x=>out.add(x)));
+  else for(const[k,b]of Object.entries(BANK_WORDS))if(part.includes(k))byBank(b).forEach(x=>out.add(x));}
+  return[...out];};
 const endTxt=s=>{if(!validISO(s))return'<span class="pill">'+L.ongoing+'</span>';const left=days(today,parseISO(s));return'<span class="pill '+(left<=2?"red":left<=7?"amber":"")+'">'+(left===0?L.ends_today:left===1?L.ends_tomorrow:F("ends_on",{date:fmt(parseISO(s))}))+'</span>';};
 const srcA=u=>/^https:\/\//.test(u||"")?' <a class="src" href="'+esc(u)+'" target="_blank" rel="noopener nofollow">'+L.details+'</a>':'';
 function renderOffers(){
   const mine=S.cards.length?S.cards:null;
   const o=OFF.filter(x=>!mine||offerCards(x).some(c=>mine.includes(c)));
-  const b=BON.filter(x=>!mine||(PROG_CARDS[x.program]||[]).some(c=>mine.includes(c)));
+  const b=BON.filter(x=>!mine||mine.some(c=>CARDS[c]?.prog===x.program));
   $("offersSec").hidden=!(o.length||b.length)&&!mine;
   $("offersN").textContent=(o.length+b.length)?F("offers_live",{n:o.length+b.length}):"";
   $("offersSub").textContent=mine?L.offers_sub_mine:L.offers_sub_none;
