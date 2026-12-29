@@ -1,0 +1,728 @@
+{
+ "updated": "2026-12-29",
+ "tools": [
+  {
+   "id": "notion",
+   "name": "Notion",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "product",
+    "ops",
+    "founder",
+    "student",
+    "creator"
+   ],
+   "what": "Docs, notes, wikis and simple databases in one place.",
+   "limit": "Free plan is built for one person; team workspaces get limited space.",
+   "url": "https://www.notion.com/pricing"
+  },
+  {
+   "id": "linear",
+   "name": "Linear",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "product",
+    "eng"
+   ],
+   "what": "Fast issue tracking and roadmaps for software teams.",
+   "limit": "Unlimited members, 2 teams, 250 issues.",
+   "url": "https://linear.app/pricing"
+  },
+  {
+   "id": "jira",
+   "name": "Jira",
+   "kind": "free",
+   "value": "Free for 10 users",
+   "jobs": [
+    "product",
+    "eng",
+    "ops"
+   ],
+   "what": "Sprint boards, backlogs and bug tracking.",
+   "limit": "Up to 10 users and 2 GB of storage.",
+   "url": "https://www.atlassian.com/software/jira/pricing"
+  },
+  {
+   "id": "trello",
+   "name": "Trello",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "product",
+    "ops",
+    "founder"
+   ],
+   "what": "Simple drag-and-drop boards for any project.",
+   "limit": "Up to 10 boards and 10 collaborators per workspace.",
+   "url": "https://trello.com/pricing"
+  },
+  {
+   "id": "miro",
+   "name": "Miro",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "product",
+    "design",
+    "ops"
+   ],
+   "what": "Online whiteboard for workshops, flows and brainstorming.",
+   "limit": "3 editable boards.",
+   "url": "https://miro.com/pricing/"
+  },
+  {
+   "id": "mixpanel",
+   "name": "Mixpanel",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "product",
+    "data",
+    "marketing"
+   ],
+   "what": "See what people do inside your app or website.",
+   "limit": "1M events and 10K session replays a month, unlimited seats.",
+   "url": "https://mixpanel.com/pricing/"
+  },
+  {
+   "id": "amplitude",
+   "name": "Amplitude",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "product",
+    "data",
+    "marketing"
+   ],
+   "what": "Product analytics with session replay and AI built in.",
+   "limit": "2M events a month, unlimited seats.",
+   "url": "https://amplitude.com/pricing"
+  },
+  {
+   "id": "posthog",
+   "name": "PostHog",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "product",
+    "eng",
+    "data"
+   ],
+   "what": "Analytics, session replay, feature flags and surveys together.",
+   "limit": "1M events and 5K recordings a month. No card needed.",
+   "url": "https://posthog.com/pricing"
+  },
+  {
+   "id": "figma",
+   "name": "Figma",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "product",
+    "design",
+    "eng"
+   ],
+   "what": "Design screens, prototypes and share them with a link.",
+   "limit": "Unlimited drafts; limits on shared team files and AI credits.",
+   "url": "https://www.figma.com/pricing/"
+  },
+  {
+   "id": "canva",
+   "name": "Canva",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "design",
+    "marketing",
+    "creator",
+    "founder"
+   ],
+   "what": "Social posts, flyers, decks and videos from templates.",
+   "limit": "1.6M+ templates; premium templates and photos cost extra.",
+   "url": "https://www.canva.com/pricing/"
+  },
+  {
+   "id": "resolve",
+   "name": "DaVinci Resolve",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "creator",
+    "design"
+   ],
+   "what": "Pro-level video editing, color, effects and audio.",
+   "limit": "Most tools are free; the Studio version is a $295 one-time purchase.",
+   "url": "https://www.blackmagicdesign.com/products/davinciresolve"
+  },
+  {
+   "id": "loom",
+   "name": "Loom",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "product",
+    "sales",
+    "creator",
+    "ops"
+   ],
+   "what": "Record your screen and share a link instead of a meeting.",
+   "limit": "25 videos, 5 minutes each.",
+   "url": "https://www.loom.com/pricing"
+  },
+  {
+   "id": "buffer",
+   "name": "Buffer",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "marketing",
+    "creator"
+   ],
+   "what": "Schedule posts to your social accounts.",
+   "limit": "3 channels, 10 scheduled posts per channel.",
+   "url": "https://buffer.com/pricing"
+  },
+  {
+   "id": "mailchimp",
+   "name": "Mailchimp",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "marketing",
+    "founder"
+   ],
+   "what": "Email newsletters and simple campaigns.",
+   "limit": "250 contacts and 500 sends a month.",
+   "url": "https://mailchimp.com/help/about-mailchimp-pricing-plans/"
+  },
+  {
+   "id": "hubspot",
+   "name": "HubSpot CRM",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "sales",
+    "marketing",
+    "founder"
+   ],
+   "what": "Track contacts, deals and follow-ups in one place.",
+   "limit": "No end date and no card needed; advanced tools are paid.",
+   "url": "https://www.hubspot.com/products/crm"
+  },
+  {
+   "id": "apollo",
+   "name": "Apollo",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "sales",
+    "founder"
+   ],
+   "what": "Find leads and send outreach.",
+   "limit": "900 credits per person a year, handed out monthly.",
+   "url": "https://www.apollo.io/pricing"
+  },
+  {
+   "id": "calendly",
+   "name": "Calendly",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "sales",
+    "ops",
+    "founder",
+    "hr"
+   ],
+   "what": "Let people book time with you from a link.",
+   "limit": "One event type and one calendar.",
+   "url": "https://calendly.com/pricing"
+  },
+  {
+   "id": "calcom",
+   "name": "Cal.com",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "sales",
+    "founder",
+    "eng"
+   ],
+   "what": "Booking links without the usual limits.",
+   "limit": "One user, unlimited links and calendars.",
+   "url": "https://cal.com/pricing"
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "eng",
+    "data",
+    "student"
+   ],
+   "what": "Store code, review changes and track issues.",
+   "limit": "Unlimited public and private repositories.",
+   "url": "https://github.com/pricing"
+  },
+  {
+   "id": "copilot",
+   "name": "GitHub Copilot",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "eng",
+    "data"
+   ],
+   "what": "AI code suggestions inside your editor.",
+   "limit": "2,000 completions a month.",
+   "url": "https://github.com/features/copilot/plans"
+  },
+  {
+   "id": "vscode",
+   "name": "VS Code",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "eng",
+    "data",
+    "student"
+   ],
+   "what": "The open source code editor from Microsoft.",
+   "limit": "No paid version needed.",
+   "url": "https://code.visualstudio.com/"
+  },
+  {
+   "id": "vercel",
+   "name": "Vercel Hobby",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "eng"
+   ],
+   "what": "Put a website or web app online from your code.",
+   "limit": "Meant for personal projects; monthly usage limits.",
+   "url": "https://vercel.com/pricing"
+  },
+  {
+   "id": "supabase",
+   "name": "Supabase",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "eng",
+    "data"
+   ],
+   "what": "A database, logins and file storage for your app.",
+   "limit": "2 active projects; they pause after a week without use.",
+   "url": "https://supabase.com/pricing"
+  },
+  {
+   "id": "cloudflare",
+   "name": "Cloudflare",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "eng",
+    "founder"
+   ],
+   "what": "Speed, security and hosting for websites.",
+   "limit": "Workers includes 100K requests a day.",
+   "url": "https://www.cloudflare.com/plans/"
+  },
+  {
+   "id": "postman",
+   "name": "Postman",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "eng"
+   ],
+   "what": "Build and test APIs.",
+   "limit": "For individuals; 100 AI credits.",
+   "url": "https://www.postman.com/pricing/"
+  },
+  {
+   "id": "colab",
+   "name": "Google Colab",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "data",
+    "eng",
+    "student"
+   ],
+   "what": "Run Python notebooks in your browser.",
+   "limit": "Faster machines are paid.",
+   "url": "https://colab.research.google.com/signup"
+  },
+  {
+   "id": "kaggle",
+   "name": "Kaggle Notebooks",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "data",
+    "student"
+   ],
+   "what": "Notebooks with public datasets and a free GPU.",
+   "limit": "GPU time is limited each week.",
+   "url": "https://www.kaggle.com/docs/notebooks"
+  },
+  {
+   "id": "tableau",
+   "name": "Tableau Public",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "data",
+    "marketing"
+   ],
+   "what": "Build interactive charts and dashboards.",
+   "limit": "Everything you publish is public, so no private data.",
+   "url": "https://www.tableau.com/products/public"
+  },
+  {
+   "id": "looker",
+   "name": "Data Studio (Looker Studio)",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "data",
+    "marketing",
+    "ops"
+   ],
+   "what": "Dashboards from Google Sheets, Analytics and more.",
+   "limit": "Free to use with a Google account.",
+   "url": "https://lookerstudio.google.com/overview"
+  },
+  {
+   "id": "metabase",
+   "name": "Metabase Open Source",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "data",
+    "product",
+    "eng"
+   ],
+   "what": "Charts and questions on top of your database.",
+   "limit": "Free if you host it yourself; unlimited users.",
+   "url": "https://metabase.com/pricing"
+  },
+  {
+   "id": "airtable",
+   "name": "Airtable",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "ops",
+    "product",
+    "marketing"
+   ],
+   "what": "A spreadsheet that works like a database.",
+   "limit": "Unlimited bases, 1,000 records in each.",
+   "url": "https://www.airtable.com/pricing"
+  },
+  {
+   "id": "zapier",
+   "name": "Zapier",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "ops",
+    "marketing",
+    "sales"
+   ],
+   "what": "Connect your apps so busywork runs itself.",
+   "limit": "100 tasks a month, two-step automations.",
+   "url": "https://zapier.com/pricing"
+  },
+  {
+   "id": "asana",
+   "name": "Asana",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "ops",
+    "marketing"
+   ],
+   "what": "To-do lists and project tracking.",
+   "limit": "Up to 2 users.",
+   "url": "https://asana.com/pricing"
+  },
+  {
+   "id": "clickup",
+   "name": "ClickUp",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "ops",
+    "product",
+    "founder"
+   ],
+   "what": "Tasks, docs and boards together.",
+   "limit": "Unlimited tasks and members, 60 MB of storage.",
+   "url": "https://clickup.com/pricing"
+  },
+  {
+   "id": "slack",
+   "name": "Slack",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "ops",
+    "founder",
+    "eng"
+   ],
+   "what": "Team chat.",
+   "limit": "You see the last 90 days of messages.",
+   "url": "https://slack.com/help/articles/27204752526611-Feature-limitations-on-the-free-version-of-Slack"
+  },
+  {
+   "id": "zoom",
+   "name": "Zoom Basic",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "sales",
+    "ops",
+    "hr",
+    "teacher"
+   ],
+   "what": "Video meetings.",
+   "limit": "40 minutes per meeting, up to 100 people.",
+   "url": "https://www.zoom.com/en/products/virtual-meetings/features/free-video-conferencing/"
+  },
+  {
+   "id": "tally",
+   "name": "Tally",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "product",
+    "marketing",
+    "hr",
+    "ops"
+   ],
+   "what": "Forms and surveys.",
+   "limit": "Unlimited forms and answers under fair use.",
+   "url": "https://tally.so/pricing"
+  },
+  {
+   "id": "grammarly",
+   "name": "Grammarly",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "marketing",
+    "sales",
+    "student",
+    "teacher",
+    "hr"
+   ],
+   "what": "Catches spelling and grammar mistakes as you write.",
+   "limit": "Full-sentence rewrites are paid.",
+   "url": "https://www.grammarly.com/plans"
+  },
+  {
+   "id": "wave",
+   "name": "Wave Starter",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "founder",
+    "creator"
+   ],
+   "what": "Invoices, estimates and bookkeeping.",
+   "limit": "Card payments cost 2.9% + $0.60 or more each.",
+   "url": "https://www.waveapps.com/pricing"
+  },
+  {
+   "id": "square",
+   "name": "Square Free",
+   "kind": "free",
+   "value": "$0/month",
+   "jobs": [
+    "founder"
+   ],
+   "what": "Take card payments in person or online.",
+   "limit": "You pay per sale: 2.6% + 15¢ in person.",
+   "url": "https://squareup.com/us/en/pricing"
+  },
+  {
+   "id": "homebase",
+   "name": "Homebase Basic",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "founder",
+    "hr"
+   ],
+   "what": "Staff schedules and time tracking for shops and restaurants.",
+   "limit": "One location, up to 10 employees.",
+   "url": "https://www.joinhomebase.com/pricing"
+  },
+  {
+   "id": "khan",
+   "name": "Khan Academy teacher tools",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "teacher"
+   ],
+   "what": "AI help with lesson plans, feedback and class progress.",
+   "limit": "Run by a nonprofit.",
+   "url": "https://www.khanacademy.org/teachers"
+  },
+  {
+   "id": "quizlet",
+   "name": "Quizlet for teachers",
+   "kind": "free",
+   "value": "Free",
+   "jobs": [
+    "teacher",
+    "student"
+   ],
+   "what": "Flashcards, class games and practice activities.",
+   "limit": "Detailed class progress needs a paid plan.",
+   "url": "https://quizlet.com/teachers"
+  },
+  {
+   "id": "figma-edu",
+   "name": "Figma for Education",
+   "kind": "edu",
+   "value": "100% free",
+   "jobs": [
+    "design",
+    "student",
+    "teacher"
+   ],
+   "what": "The paid version of Figma and FigJam at no cost.",
+   "limit": "Students and teachers who verify their status.",
+   "url": "https://www.figma.com/education/"
+  },
+  {
+   "id": "canva-edu",
+   "name": "Canva Education",
+   "kind": "edu",
+   "value": "100% free",
+   "jobs": [
+    "teacher",
+    "student"
+   ],
+   "what": "Classroom version of Canva with lesson tools.",
+   "limit": "Verified K-12 teachers, schools and their students.",
+   "url": "https://www.canva.com/education/"
+  },
+  {
+   "id": "gh-student",
+   "name": "GitHub Student Developer Pack",
+   "kind": "edu",
+   "value": "Free",
+   "jobs": [
+    "student",
+    "eng"
+   ],
+   "what": "GitHub Pro, $100 of Azure credit, free domains and more.",
+   "limit": "Verified students.",
+   "url": "https://education.github.com/pack"
+  },
+  {
+   "id": "jetbrains",
+   "name": "JetBrains Student Pack",
+   "kind": "edu",
+   "value": "Free",
+   "jobs": [
+    "student",
+    "eng"
+   ],
+   "what": "10 full coding apps, including IntelliJ IDEA and PyCharm.",
+   "limit": "Verified students.",
+   "url": "https://www.jetbrains.com/community/education/"
+  },
+  {
+   "id": "miro-edu",
+   "name": "Miro Education",
+   "kind": "edu",
+   "value": "Free",
+   "jobs": [
+    "teacher",
+    "student"
+   ],
+   "what": "Miro whiteboards for class.",
+   "limit": "Students and staff at accredited schools.",
+   "url": "https://miro.com/pricing/"
+  },
+  {
+   "id": "gws-np",
+   "name": "Google Workspace for Nonprofits",
+   "kind": "nonprofit",
+   "value": "Free",
+   "jobs": [
+    "nonprofit",
+    "ops"
+   ],
+   "what": "Email at your own domain, Drive, Docs, Meet and Gemini.",
+   "limit": "Eligible nonprofits, up to 2,000 users; 70-75% off bigger plans.",
+   "url": "https://www.google.com/nonprofits/offerings/workspace/"
+  },
+  {
+   "id": "canva-np",
+   "name": "Canva for Nonprofits",
+   "kind": "nonprofit",
+   "value": "100% free",
+   "jobs": [
+    "nonprofit",
+    "marketing",
+    "design"
+   ],
+   "what": "All Canva Pro features plus team tools.",
+   "limit": "Registered nonprofits.",
+   "url": "https://www.canva.com/canva-for-nonprofits/"
+  },
+  {
+   "id": "slack-np",
+   "name": "Slack for Nonprofits",
+   "kind": "nonprofit",
+   "value": "Free or 85% off",
+   "jobs": [
+    "nonprofit",
+    "ops"
+   ],
+   "what": "Slack Pro for your organization.",
+   "limit": "Free for eligible groups with 250 or fewer members, 85% off above that.",
+   "url": "https://slack.com/help/articles/204368833-Apply-for-the-Slack-for-Nonprofits-discount"
+  },
+  {
+   "id": "mixpanel-st",
+   "name": "Mixpanel for Startups",
+   "kind": "startup",
+   "value": "First year free",
+   "jobs": [
+    "founder",
+    "product",
+    "data"
+   ],
+   "what": "The full Mixpanel product for a year.",
+   "limit": "Founded under 5 years ago with up to $8M raised.",
+   "url": "https://mixpanel.com/pricing/"
+  },
+  {
+   "id": "amplitude-st",
+   "name": "Amplitude for Startups",
+   "kind": "startup",
+   "value": "First year free",
+   "jobs": [
+    "founder",
+    "product",
+    "data"
+   ],
+   "what": "A year on the Growth plan.",
+   "limit": "Under $10M in funding and fewer than 20 employees.",
+   "url": "https://amplitude.com/pricing"
+  }
+ ]
+}

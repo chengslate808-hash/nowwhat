@@ -29,13 +29,25 @@ UI = {  # English page text; every other language is translated from this (place
     "open_perks": "Open NowPerks →", "open_deals": "Open NowDeals →", "targeted": "Targeted",
     # NowDeals
     "d_title": "NowDeals — free food and promos anyone can use today",
+    "d_where": "Where", "d_everywhere": "Everywhere in the US", "d_state": "State", "d_city": "City", "d_anycity": "Any city", "d_type": "Type",
+    "g_today": "Ends today", "g_week": "Ends in the next 7 days", "g_local": "Local deals in major cities", "g_local_sub": "Weekly specials at restaurants in these cities. Pick your city above to see only yours.",
+    "d_nolocal": "We don’t have local deals for {state} yet. The national deals below work in most states.", "d_nomatch": "Nothing matches those choices. Try fewer filters.",
+    # calendar reminders (NowDeals + NowPerks)
+    "cal_h": "Get calendar reminders", "cal_deals": "One reminder every Monday with the deals ending that week, plus your city’s specials if you picked one. It updates on its own.",
+    "cal_perks": "A reminder one week before each deadline, listing every credit about to expire on the cards you picked.",
+    "cal_apple": "iPhone / Mac / Outlook", "cal_google": "Google Calendar", "cal_file": "Download file",
+    "cal_perks_note": "The two calendar links include your card list and card anniversaries (no name or account), so your calendar app can fetch updates. The downloaded file is made in your browser and sent nowhere. If you change cards, add the calendar again. Checked-off credits still show.",
+    "cal_deals_note": "Google can take a few hours to show new items.",
+    "ics_perks_name": "NowPerks deadlines", "ics_perks_title": "Card credits expiring {date}: {n}", "ics_perks_foot": "Amounts are maximums. Check off what you used:",
+    "ics_deals_name": "NowDeals this week", "ics_deals_title": "Food deals ending this week: {n}", "ics_deals_title0": "This week’s food deals",
+    "ics_ending": "ENDING THIS WEEK", "ics_local": "IN YOUR CITY", "ics_more": "ALSO RUNNING", "ics_ends": "ends {date}",
     "d_desc": "{n} live US deals as of {date}: {food} free-food and restaurant deals at national chains, plus payment promos anyone can use. No special card needed. Updated twice a week.",
     "d_lede": "The best deals you can use today: free food at national chains and promos anyone can use. No special credit card needed.",
     "d_meta": "{n} live deals · United States · updated {date}, expired deals removed hourly",
     "d_soon": "{n} ending in the next 2 days",
-    "f_all": "All", "f_food": "Free food", "f_anyone": "Anyone can use", "filter_label": "Filter deals",
-    "g_food": "Free food & restaurant deals", "g_food_sub": "National chains. Most need the chain's app or a promo code.",
-    "g_any": "Anyone can use", "g_any_sub": "Payment promos (PayPal, Paze, Apple Pay and more) that don't need a specific card.",
+    "f_all": "All", "f_food": "Food deals", "f_anyone": "Anyone can use", "filter_label": "Filter deals",
+    "g_food": "More food deals", "g_food_sub": "National chains, nothing ending this week. Most need the chain's app or a promo code.",
+    "g_any": "More promos anyone can use", "g_any_sub": "Payment promos (PayPal, Paze, Apple Pay and more) that don't need a specific card.",
     "d_empty": "No live deals right now. The list refreshes twice a week.",
     "d_callout_b": "Have a rewards credit card?",
     "d_callout": "NowPerks shows {offers} card offers and {bonuses} points bonuses running now, matched to the cards you carry, plus every statement credit and its deadline.",
@@ -207,6 +219,39 @@ def link(u, T):
     return f' <a class="src" href="{e(u)}" target="_blank" rel="noopener nofollow">{e(T("details"))}</a>' if str(u or "").startswith("https://") else ""
 
 
+# ---------- shared page parts (nav, calendar box) ----------
+SECTIONS = [("deals", "NowDeals"), ("perks", "NowPerks"), ("benefits", "NowBenefits"), ("work", "NowWork")]
+BEACON = """<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e1a3477b0d094818bdf91bd6df95ac94"}'></script>"""
+
+
+def nav(lang, on, tr):
+    P = pre(lang)
+    links = "".join(f'<a href="{P}/{k}"{" class=\"on\"" if k == on else ""}>{n}</a>' for k, n in SECTIONS)
+    return (f'<div class="top"><a class="logo" href="{P}/" dir="ltr">NowWhat</a><nav class="nav"><a href="{P}/">{e(tr(lang, UI["nav_news"]))}</a>{links}</nav></div>\n'
+            f'<nav class="langs" aria-label="Language">{langs_nav(lang, "/" + on)}</nav>')
+
+
+def cal_box(T, k, hidden=False):
+    return (f'<div class="callout calbox" id="calBox"{" hidden" if hidden else ""}><b>{e(T("cal_h"))}</b> {e(T("cal_" + k))}'
+            f'<div class="calbtns"><a class="btn" id="calApple" href="#">{e(T("cal_apple"))}</a><a class="btn" id="calGoogle" href="#" target="_blank" rel="noopener">{e(T("cal_google"))}</a>'
+            f'<button type="button" class="btn" id="calFile">{e(T("cal_file"))}</button></div><p class="sub">{e(T("cal_" + k + "_note"))}</p></div>')
+
+
+# major cities with local deals: code -> (name, state)
+CITIES = {"nyc": ("New York City", "NY"), "la": ("Los Angeles", "CA"), "chi": ("Chicago", "IL"), "hou": ("Houston", "TX"), "dal": ("Dallas", "TX"), "phx": ("Phoenix", "AZ"),
+          "phl": ("Philadelphia", "PA"), "mia": ("Miami", "FL"), "atl": ("Atlanta", "GA"), "bos": ("Boston", "MA"), "sea": ("Seattle", "WA"), "sf": ("San Francisco", "CA"),
+          "sd": ("San Diego", "CA"), "aus": ("Austin", "TX"), "sat": ("San Antonio", "TX"), "den": ("Denver", "CO"), "dc": ("Washington, DC", "DC"), "lv": ("Las Vegas", "NV")}
+NEEDS_BUY = re.compile(r"\$\d+\+|\bwith (a|an|every|any|your|the)\b|\bbuy\b|\bpurchase\b|key tag", re.I)
+
+
+def honest_value(d):
+    """A deal only says "Free" when nothing has to be bought."""
+    v = str(d.get("value") or "")
+    if v.lower() in ("free", "free item") and NEEDS_BUY.search((d.get("title") or "") + " " + (d.get("how") or "").replace("no purchase", "")) and "no purchase" not in (d.get("title") or "").lower():
+        return "Free with purchase"
+    return "Free" if v.lower() == "free item" else v
+
+
 # ---------- NowDeals ----------
 def render_deals(lang, data, today, tr):
     T = lambda k: tr(lang, UI[k])
@@ -219,15 +264,22 @@ def render_deals(lang, data, today, tr):
 
     def row(d):
         chips = (f'<span class="chip" dir="auto">{e(d.get("card"))}</span>' if d.get("card") else "") + (f'<span class="chip warn">{e(T("targeted"))}</span>' if d.get("targeted") else "")
-        return (f'<li class="deal" data-k="{e(d.get("kind"))}"><div class="dmain"><div class="dt"><span class="name">{e(X(d.get("title")))}</span>{chips}</div>'
+        for c in d.get("cities") or []:
+            chips += f'<span class="chip city">{e(X(CITIES[c][0]))}</span>'
+        where = f' data-city="{" ".join(d["cities"])}" data-st="{" ".join(sorted({CITIES[c][1] for c in d["cities"]}))}"' if d.get("cities") else ""
+        return (f'<li class="deal" data-k="{e(d.get("kind"))}"{where}><div class="dmain"><div class="dt"><span class="name">{e(X(d.get("title")))}</span>{chips}</div>'
                 f'<div class="how">{e(X(d.get("how")))}{link(d.get("source"), T)}</div></div>'
-                f'<div class="dright"><span class="val">{e(X(d.get("value")))}</span>{ends_pill(d.get("ends"), today, lang, T)}</div></li>')
+                f'<div class="dright"><span class="val">{e(X(honest_value(d)))}</span>{ends_pill(d.get("ends"), today, lang, T)}</div></li>')
 
     secs = []
-    for k, tk, sk in [("food", "g_food", "g_food_sub"), ("anyone", "g_any", "g_any_sub")]:
-        g = [d for d in deals if d.get("kind") == k]
+    left = lambda d: (datetime.strptime(d["ends"], "%Y-%m-%d").date() - today).days if d.get("ends") else 999
+    groups = [("today", "g_today", None, [d for d in deals if left(d) == 0]), ("week", "g_week", None, [d for d in deals if 0 < left(d) <= 7]),
+              ("local", "g_local", "g_local_sub", sorted([d for d in deals if left(d) > 7 and d.get("cities")], key=lambda d: list(CITIES).index(d["cities"][0]))),
+              ("food", "g_food", "g_food_sub", [d for d in deals if left(d) > 7 and d["kind"] == "food" and not d.get("cities")]),
+              ("anyone", "g_any", "g_any_sub", [d for d in deals if left(d) > 7 and d["kind"] == "anyone"])]
+    for k, tk, sk, g in groups:
         if g:
-            secs.append(f'<section class="grp" data-k="{k}"><h2>{e(T(tk))} <span class="n">{len(g)}</span></h2><p class="sub">{e(T(sk))}</p><ol class="deals">{"".join(row(d) for d in g)}</ol></section>')
+            secs.append(f'<section class="grp" data-k="{k}"><h2>{e(T(tk))} <span class="n">{len(g)}</span></h2>{f'<p class="sub">{e(T(sk))}</p>' if sk else ""}<ol class="deals">{"".join(row(d) for d in g)}</ol></section>')
     if not secs:
         secs.append(f'<p class="empty">{e(T("d_empty"))}</p>')
     n_food = sum(d.get("kind") == "food" for d in deals)
@@ -246,6 +298,12 @@ def render_deals(lang, data, today, tr):
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "NowWhat", "item": f"{BASE}{pre(lang)}/"},
                                                         {"@type": "ListItem", "position": 2, "name": "NowDeals", "item": canon}]}]}
     chips = "".join(f'<button data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(T(lk))}</button>' for k, lk in [("all", "f_all"), ("food", "f_food"), ("anyone", "f_anyone")])
+    here = [c for c in CITIES if any(c in (d.get("cities") or []) for d in deals)]
+    city_chips = f'<button data-city="" aria-pressed="true">{e(T("d_everywhere"))}</button>' + "".join(f'<button data-city="{c}" aria-pressed="false">{e(X(CITIES[c][0]))}</button>' for c in here)
+    import benefits_page as BP
+    n_st = lambda s: sum(1 for d in deals if s in {CITIES[c][1] for c in d.get("cities") or []})
+    states = f'<option value="">{e(T("d_everywhere"))}</option>' + "".join(f'<option value="{s}">{e(n)}{f" ({n_st(s)})" if n_st(s) else ""}</option>' for s, n in BP.STATES)
+    dcfg = {"cities": {c: [X(CITIES[c][0]), CITIES[c][1]] for c in here}, "states": dict(BP.STATES), "nolocal": T("d_nolocal"), "any": T("d_anycity"), "lang": lang}
     callout = T("d_callout").replace("{offers}", str(n_card)).replace("{bonuses}", str(len(bonuses)))
     P = pre(lang)
     return f"""<!doctype html>
@@ -272,30 +330,57 @@ h1{{font:700 clamp(34px,6vw,52px)/1.05 var(--serif);letter-spacing:-.02em;margin
 .how{{font-size:13.5px;color:var(--mut);margin-top:4px}}.src{{color:var(--tx);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}}
 .dright{{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:end}}.val{{font:700 20px var(--serif);white-space:nowrap}}
 .pill{{font-size:12px;color:var(--mut);white-space:nowrap}}.pill.red{{color:var(--acc);font-weight:600}}.pill.amber{{color:var(--amb)}}
+.find{{border:1px solid #7f7f7f;margin-bottom:12px}}.find>h2{{background:#000080;color:#fff;font:700 13px Verdana,sans-serif;padding:3px 10px}}.fbody{{padding:10px;display:grid;gap:10px;background:#eef0fa}}.frow{{display:flex;flex-wrap:wrap;gap:8px;align-items:center}}.frow>b{{min-width:60px;font-size:12px}}.bfchips{{display:flex;flex-wrap:wrap;gap:6px}}.frow select{{min-height:30px}}[hidden]{{display:none!important}}
 .callout{{border:1px solid var(--line);padding:14px 16px;margin-top:30px;font-size:14px}}.callout b{{font-family:var(--serif);font-size:17px}}
 .empty{{color:var(--mut);padding:20px 0}}footer{{margin-top:36px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--mut);line-height:1.6}}
 @media(max-width:600px){{body{{padding:0 16px 32px}}.deal{{gap:10px}}.name{{font-size:17px}}.val{{font-size:18px}}}}
-</style><link rel="stylesheet" href="/retro.css?v=3">
+</style><link rel="stylesheet" href="/retro.css?v=4">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 </head><body>
-<div class="top"><a class="logo" href="{P}/" dir="ltr">NowWhat</a><nav class="nav"><a href="{P}/">{e(T("nav_news"))}</a><a href="{P}/deals" class="on">NowDeals</a><a href="{P}/perks">NowPerks</a><a href="{P}/benefits">NowBenefits</a></nav></div>
-<nav class="langs" aria-label="Language">{langs_nav(lang, "/deals")}</nav>
+{nav(lang, "deals", tr)}
 <main>
 <h1>NowDeals</h1>
 <p class="lede">{e(T("d_lede"))}</p>
 <p class="meta">{e(meta)}</p>
-<div class="filters" role="group" aria-label="{e(T("filter_label"))}">{chips}</div>
+<div class="find dfind"><h2>{e(T("filter_label"))}</h2><div class="fbody">
+ <div class="frow"><b>{e(T("d_where"))}</b><div class="bfchips" id="dcity">{city_chips}</div></div>
+ <div class="frow"><b></b><label>{e(T("d_state"))} <select id="dst">{states}</select></label><label id="dctl" hidden>{e(T("d_city"))} <select id="dct"></select></label></div>
+ <div class="frow"><b>{e(T("d_type"))}</b><div class="bfchips" id="dtype">{chips}</div></div>
+</div></div>
+<p class="callout" id="dnol" hidden></p>
 {"".join(secs)}
+<p class="empty" id="dnone" hidden>{e(T("d_nomatch"))}</p>
+{cal_box(T, "deals")}
 <div class="callout"><b>{e(T("d_callout_b"))}</b> {e(callout)} <a class="src" href="{P}/perks">{e(T("open_perks"))}</a></div>
 </main>
 <footer>{e(T("d_footer"))} · <a href="{P}/" dir="ltr">NowWhat</a> · <a href="/about">{e(T("about"))}</a> · <a href="/privacy">{e(T("privacy"))}</a></footer>
+<script type="application/json" id="dcfg">{json.dumps(dcfg, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script>
-const bs=[...document.querySelectorAll('.filters button')];
-bs.forEach(b=>b.onclick=()=>{{const f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('.grp').forEach(g=>g.hidden=f!=='all'&&g.dataset.k!==f);try{{localStorage.setItem('nw-deals-f',f)}}catch(e){{}}}});
-try{{const f=localStorage.getItem('nw-deals-f');const b=bs.find(x=>x.dataset.f===f);if(b&&f!=='all')b.click()}}catch(e){{}}
+(()=>{{const C=JSON.parse(document.getElementById('dcfg').textContent),$=i=>document.getElementById(i),KEY='nw-deals.v2';
+let S={{f:'all',st:'',city:''}};try{{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{{}}'))}}catch(e){{}}
+const q=new URLSearchParams(location.search);if(q.has('city')||q.has('state')){{S.city=q.get('city')||'';S.st=(q.get('state')||'').toUpperCase()}}
+if(!C.cities[S.city])S.city='';if(S.city)S.st=C.cities[S.city][1];if(!C.states[S.st])S.st='';
+function run(){{
+  const cs=Object.entries(C.cities).filter(([,v])=>v[1]===S.st);
+  $('dst').value=S.st;$('dctl').hidden=!cs.length;$('dct').innerHTML='';$('dct').add(new Option(C.any,''));cs.forEach(([k,v])=>$('dct').add(new Option(v[0],k)));$('dct').value=S.city;
+  let n=0,loc=0;document.querySelectorAll('.grp').forEach(g=>{{let c=0;g.querySelectorAll('.deal').forEach(d=>{{
+    const ct=(d.dataset.city||'').split(' '),st=(d.dataset.st||'').split(' '),local=!!d.dataset.city;
+    const inPlace=!local||(S.city?ct.includes(S.city):!S.st||st.includes(S.st));if(local&&inPlace)loc++;
+    const ok=inPlace&&(S.f==='all'||d.dataset.k===S.f);d.hidden=!ok;c+=ok}});g.hidden=!c;g.querySelector('.n').textContent=c;n+=c}});
+  const G=k=>document.querySelector('.grp[data-k='+k+']'),lo=G('local'),wk=G('week'),af=G('food')||G('anyone');if(lo){{if(S.st&&wk)wk.before(lo);else if(!S.st&&af)af.before(lo)}}
+  $('dnone').hidden=!!n;$('dnol').hidden=!(S.st&&!loc);$('dnol').textContent=C.nolocal.replace('{{state}}',C.states[S.st]||'');
+  document.querySelectorAll('#dtype button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.f));
+  document.querySelectorAll('#dcity button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.city?b.dataset.city===S.city:!S.st));
+  const u='nowwhat.today/calendar/deals.ics?'+new URLSearchParams({{lang:C.lang,...(S.st&&{{state:S.st}}),...(S.city&&{{city:S.city}})}});
+  $('calApple').href='webcal://'+u;$('calGoogle').href='https://calendar.google.com/calendar/render?cid='+encodeURIComponent('webcal://'+u);
+  try{{localStorage.setItem(KEY,JSON.stringify(S))}}catch(e){{}}}}
+$('dtype').onclick=e=>{{const b=e.target.closest('button');if(b){{S.f=b.dataset.f;run()}}}};
+$('dcity').onclick=e=>{{const b=e.target.closest('button');if(b){{S.city=b.dataset.city;S.st=S.city?C.cities[S.city][1]:'';run()}}}};
+$('dst').onchange=e=>{{S.st=e.target.value;S.city='';run()}};$('dct').onchange=e=>{{S.city=e.target.value;run()}};
+$('calFile').onclick=async()=>{{const [m,d]=await Promise.all([import('/cal.js'),fetch('/i18n/cal-'+C.lang+'.json').then(r=>r.json())]);m.save('nowdeals.ics',m.dealsICS({{data:d.deals,state:S.st,city:S.city,page:location.origin+location.pathname}}))}};
+run()}})();
 </script>
-<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "e1a3477b0d094818bdf91bd6df95ac94"}}'></script>
+{BEACON}
 </body></html>
 """
 
@@ -328,10 +413,23 @@ def render_perks(lang, perks, data, today, tr):
     t = re.sub(r"\{\{(\w+)\}\}", lambda m: e(L[m.group(1)].replace("{date}", fmt(upd, lang, True)) if m.group(1) == "p_meta" else L[m.group(1)]), t)
     canon = f"{BASE}{pre(lang)}/perks"
     t = (t.replace("__LANG__", lang).replace("__DIR__", "rtl" if lang == "ar" else "ltr").replace("__CANON__", canon)
-          .replace("__ALTERNATES__", alternates("/perks")).replace("__PRE__", pre(lang)).replace("__LANGS__", langs_nav(lang, "/perks"))
+          .replace("__ALTERNATES__", alternates("/perks")).replace("__PRE__", pre(lang)).replace("__LANGS__", langs_nav(lang, "/perks")).replace("__NAV__", nav(lang, "perks", tr)).replace("__CALBOX__", cal_box(T, "perks", True))
           .replace("__STATIC__", "".join(blocks)))
     t = t.replace("__DATA__", json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")).replace("__L__", json.dumps(L, ensure_ascii=False).replace("</", "<\\/"))
     return t
+
+
+def cal_data(lang, perks, data, today, tr):
+    """What public/cal.js needs to build calendar reminders in this language."""
+    X, T = (lambda s: tr(lang, s)), (lambda k: tr(lang, UI[k]))
+    live = [d for d in data.get("deals", []) if d.get("kind") == "food" and (not d.get("ends") or d["ends"] >= today.isoformat())]
+    return {"perks": {"lang": lang, "cards": {k: c["short"] for k, c in perks["CARDS"].items()},
+                      "credits": [{**{k: c[k] for k in ("id", "card", "amt", "cycle", "decAmt", "deadline") if c.get(k)}, "name": X(c["name"])} for c in perks["CREDITS"]],
+                      "L": {"perks_name": T("ics_perks_name"), "perks_title": T("ics_perks_title"), "perks_foot": T("ics_perks_foot")}},
+            "deals": {"lang": lang, "cities": {k: v[1] for k, v in CITIES.items()},
+                      "deals": [{**{k: d[k] for k in ("card", "ends", "cities") if d.get(k)}, "title": X(d["title"])} for d in live],
+                      "L": {"deals_name": T("ics_deals_name"), "deals_title": T("ics_deals_title"), "deals_title0": T("ics_deals_title0"), "ending": T("ics_ending"),
+                            "local": T("ics_local"), "more": T("ics_more"), "ends": T("ics_ends")}}}
 
 
 def main():
@@ -350,14 +448,22 @@ def main():
     import benefits_page as BP
     bdata = BP.load(os.path.join(ROOT, "data", "benefits.json"))
     strings += BP.strings(bdata)
+    import work_page as WP
+    wdata = WP.load(os.path.join(ROOT, "data", "tools.json"))
+    strings += WP.strings(wdata) + [n for n, _ in CITIES.values()] + [honest_value(d) for d in data.get("deals", [])]
+    bad = {c for d in data.get("deals", []) for c in d.get("cities") or []} - set(CITIES)
+    if bad:
+        raise SystemExit(f"unknown city codes in deals.json: {bad} (add them to CITIES in render_deals.py)")
     tr = build_translations(strings)
-    H = dict(e=e, pre=pre, BASE=BASE, fmt=fmt, alternates=alternates, langs_nav=langs_nav, nav_news=UI["nav_news"], about=UI["about"], privacy=UI["privacy"])
+    H = dict(e=e, pre=pre, BASE=BASE, fmt=fmt, alternates=alternates, langs_nav=langs_nav, nav_news=UI["nav_news"], about=UI["about"], privacy=UI["privacy"], nav=nav, beacon=BEACON, DIR_CSS=BP.CSS)
     for lang in LANGS:
         open(out_path("deals", lang), "w").write(render_deals(lang, data, today, tr))
         open(out_path("perks", lang), "w").write(render_perks(lang, perks, data, today, tr))
         open(out_path("benefits", lang), "w").write(BP.render(lang, bdata, tr, H))
+        open(out_path("work", lang), "w").write(WP.render(lang, wdata, tr, H))
+        json.dump(cal_data(lang, perks, data, today, tr), open(os.path.join(PUB, "i18n", f"cal-{lang}.json"), "w"), ensure_ascii=False)
     n = sum(1 for d in data.get("deals", []) if live(d) and d.get("kind") in ("food", "anyone"))
-    print(f"deals page: {n} deals, {sum(1 for b in data.get('bonuses', []) if live(b))} bonuses · perks page: {len(perks['CARDS'])} cards, {len(perks['CREDITS'])} credits · benefits page: {len(bdata['benefits'])} benefits · {len(LANGS)} languages")
+    print(f"deals page: {n} deals, {sum(1 for b in data.get('bonuses', []) if live(b))} bonuses · perks page: {len(perks['CARDS'])} cards, {len(perks['CREDITS'])} credits · benefits page: {len(bdata['benefits'])} benefits · work page: {len(wdata['tools'])} tools · {len(LANGS)} languages")
 
 
 if __name__ == "__main__":
