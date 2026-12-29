@@ -141,7 +141,7 @@ function shell(lang, { title, desc, path, body, graph }) {
 <meta property="og:type" content="article"><meta property="og:site_name" content="nowwhat"><meta property="og:locale" content="${OG_LOCALE[lang]}"><meta property="og:image" content="${BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000080"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="alternate" type="application/rss+xml" title="nowwhat" href="${BASE}${pre(lang)}/feed.xml">
-<style>${PAGE_CSS}</style><link rel="stylesheet" href="/retro.css?v=3">${ld(graph)}</head><body>
+<style>${PAGE_CSS}</style><link rel="stylesheet" href="/retro.css?v=4">${ld(graph)}</head><body>
 <header><a class="logo" dir="ltr" href="${pre(lang)}/">NowWhat</a><span class="mut"><a href="${pre(lang)}/">${esc(t("live"))} →</a></span>
 <nav class="langs">${LANGS.map((l) => `<a class="${l === lang ? "on" : ""}" lang="${l}" hreflang="${l}" href="${pre(l)}${path}">${LANG_NAME[l]}</a>`).join("")}</nav></header>
 ${body}
@@ -225,6 +225,7 @@ export function renderSitemap(days, pickDates = []) {
   for (const l of LANGS) add(pre(l) + "/deals", now.slice(0, 10), "daily", "0.8");
   for (const l of LANGS) add(pre(l) + "/perks", null, "weekly", "0.6");
   for (const l of LANGS) add(pre(l) + "/benefits", null, "weekly", "0.8");
+  for (const l of LANGS) add(pre(l) + "/work", null, "weekly", "0.8");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls.join("")}</urlset>`;
 }
 

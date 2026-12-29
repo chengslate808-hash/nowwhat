@@ -5,6 +5,7 @@
 // Pages are server-rendered for search engines and AI answer engines (see site.js); assets stay static.
 import { DurableObject } from "cloudflare:workers";
 import { LANGS, BASE, pre, renderHome, renderDay, renderDayIndex, renderNotFound, renderSitemap, renderFeed, getTemplate } from "./site.js";
+import { perksICS, dealsICS, perksFromQuery } from "./public/cal.js";
 import { Picks, pickDay, arguable } from "./picks.js";
 
 const REFRESH_MS = 30_000;
@@ -606,7 +607,14 @@ export default {
         return rec ? html(renderDay(lang, rec, days, picks)) : html(renderNotFound(lang), 404, 60);
       });
     }
-    if (m && (rest === "/deals" || rest === "/perks" || rest === "/benefits")) return env.ASSETS.fetch(new Request(url.origin + rest + "-" + lang, req)); // /zh/deals -> deals-zh.html
+    if (!m && (p === "/calendar/perks.ics" || p === "/calendar/deals.ics")) { // live calendar reminders; nothing is stored
+      const q = url.searchParams, lang2 = LANGS.includes(q.get("lang")) ? q.get("lang") : "en", page = BASE + pre(lang2);
+      const all = await env.ASSETS.fetch(new Request(`${BASE}/i18n/cal-${lang2}.json`)).then((r) => r.json());
+      const st = /^[A-Z]{2}$/.test(q.get("state") || "") ? q.get("state") : "", city = Object.hasOwn(all.deals.cities, q.get("city") || "") ? q.get("city") : "";
+      const text = p.includes("perks") ? perksICS({ data: all.perks, ...perksFromQuery(q, all.perks), page: page + "/perks" }) : dealsICS({ data: all.deals, state: st, city, page: page + "/deals" });
+      return new Response(text, { headers: { "content-type": "text/calendar; charset=utf-8", "cache-control": "public, max-age=3600", "x-robots-tag": "noindex" } });
+    }
+    if (m && (rest === "/deals" || rest === "/perks" || rest === "/benefits" || rest === "/work")) return env.ASSETS.fetch(new Request(url.origin + rest + "-" + lang, req)); // /zh/deals -> deals-zh.html
     if (m) return env.ASSETS.fetch(new Request(url.origin + rest, req)); // e.g. /es/privacy.html -> /privacy.html
     return env.ASSETS.fetch(req);
   },

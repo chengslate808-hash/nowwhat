@@ -50,10 +50,10 @@ details{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}detail
 footer{margin-top:36px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--mut);line-height:1.6}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:600px){body{padding:0 16px 32px}.summary{grid-template-columns:1fr;row-gap:12px}.summary>div+div::before{display:none}.fields{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="/retro.css?v=3">
+</style><link rel="stylesheet" href="/retro.css?v=4">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"__CANON__","url":"__CANON__","inLanguage":"__LANG__","name":"NowPerks","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free checklist of every credit card statement credit for 45 cards from American Express, Chase, Capital One, Citi, Bank of America, Bilt, Barclays, Wells Fargo and U.S. Bank, sorted by deadline. Saved only in your browser.","isPartOf":{"@id":"https://nowwhat.today/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NowWhat","item":"https://nowwhat.today__PRE__/"},{"@type":"ListItem","position":2,"name":"NowPerks","item":"__CANON__"}]}]}</script>
 </head><body>
-<div class="top"><a class="logo" href="__PRE__/" dir="ltr">NowWhat</a><nav class="nav"><a href="__PRE__/">{{nav_news}}</a><a href="__PRE__/deals">NowDeals</a><a href="__PRE__/perks" class="on">NowPerks</a><a href="__PRE__/benefits">NowBenefits</a></nav></div><nav class="langs" aria-label="Language">__LANGS__</nav>
+__NAV__
 <main>
 <h1>NowPerks</h1>
 <p class="lede">{{p_lede}}</p>
@@ -73,6 +73,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <label class="toggle" for="hideUsed"><input type="checkbox" id="hideUsed"> {{hide_used}}</label>
 </div>
 <div id="out"></div>
+__CALBOX__
 
 <section class="sec" id="annPanel" hidden><h2>{{open_dates_h}}</h2><p class="sub">{{open_dates_sub}}</p><div class="fields" id="annFields"></div></section>
 
@@ -237,7 +238,13 @@ function renderOffers(){
   if(b.length)h+='<div class="offh">'+L.offers_points+'</div>'+b.map(x=>'<div class="off"><div style="min-width:0"><div class="t"><span class="name">'+esc(x.partner)+'</span><span class="chip">'+esc(x.program)+'</span></div><div class="how">'+esc(x.note||"")+(x.ratio?" · "+esc(x.ratio):"")+srcA(x.source)+'</div></div><div class="right"><span class="val">+'+esc(x.bonus)+'%</span>'+endTxt(x.ends)+'</div></div>').join("");
   if(mine&&!h)h='<p class="empty">'+L.offers_empty+'</p>';
   $("offersOut").innerHTML=h;}
-const _render=render;render=function(){_render();renderOffers();};
+const calLang=document.documentElement.lang,mmdd=()=>Object.fromEntries(S.cards.filter(c=>validISO(S.anniv[c])).map(c=>[c,S.anniv[c].slice(5).replace("-","")]));
+function renderCal(){$("calBox").hidden=!S.cards.length;const a=Object.entries(mmdd()).map(([k,v])=>k+":"+v).join(",");
+  const u="nowwhat.today/calendar/perks.ics?lang="+calLang+"&c="+S.cards.filter(c=>CARDS[c]).join(",")+(a?"&a="+a:"");
+  $("calApple").href="webcal://"+u;$("calGoogle").href="https://calendar.google.com/calendar/render?cid="+encodeURIComponent("webcal://"+u);}
+$("calFile").onclick=async()=>{const [m,d]=await Promise.all([import("/cal.js"),fetch("/i18n/cal-"+calLang+".json").then(r=>r.json())]);
+  m.save("nowperks.ics",m.perksICS({data:d.perks,cards:S.cards,anniv:mmdd(),page:location.origin+location.pathname}));};
+const _render=render;render=function(){_render();renderOffers();renderCal();};
 renderPicker();render();
 </script>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e1a3477b0d094818bdf91bd6df95ac94"}'></script>
