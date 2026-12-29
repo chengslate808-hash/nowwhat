@@ -118,7 +118,7 @@ h1{{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:18px 0 6px}}.lede{{fo
 footer{{margin-top:24px;padding-top:10px;line-height:1.6}}
 [hidden]{{display:none!important}}
 @media(max-width:600px){{.bfh{{flex-direction:column;gap:2px}}.frow>b{{min-width:100%}}}}
-</style><link rel="stylesheet" href="/retro.css?v=2">
+</style><link rel="stylesheet" href="/retro.css?v=3">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 </head><body>
 <div class="top"><a class="logo" href="{P}/" dir="ltr">NowWhat</a><nav class="nav"><a href="{P}/">{e(tr(lang, h["nav_news"]))}</a><a href="{P}/deals">NowDeals</a><a href="{P}/perks">NowPerks</a><a href="{P}/benefits" class="on">NowBenefits</a></nav></div>
