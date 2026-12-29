@@ -111,7 +111,8 @@ export function spreadWords(c) {
   const sp = c.kind === "spreads" && String(c.raw || c.question || "").match(/^Spread:\s*(.+?)\s*\((-\d+(?:\.5)?)\)/i);
   if (!sp || !String(c.o?.[0] || "").toLowerCase().includes(sp[1].toLowerCase().split(" ").pop())) return null;
   const n = Math.ceil(Math.abs(+sp[2]));
-  return { fav: sp[1], n, a: `${c.o[0]} by ${n}+`, b: `Not by ${n}+` };
+  const club = (x) => String(x).replace(/\s+(?:A?FC|CF|SC)$/, ""); // "Manchester City FC by 2+" -> "Manchester City by 2+"
+  return { fav: club(sp[1]), n, a: `${club(c.o[0])} by ${n}+`, b: `Not by ${n}+` };
 }
 function plain(c) {
   const [a, b] = c.o;
@@ -133,6 +134,10 @@ const digits = (t) => (String(t || "").replace(/(\d)[,.\s\u066b\u066c](?=\d)/g, 
 export function keepsFacts(en, tr, names) {
   const t = String(tr.q || "") + " " + (tr.a || "") + " " + (tr.b || ""), tl = t.toLowerCase();
   if (!names.every((n) => tl.includes(n.toLowerCase()))) return false;
+  // a name in the English question must also be in the translated question, not only in the labels
+  // (12-29: zh "Ravens or Bengals?" became "乌鸦队还是猫科队?", "Ravens or felines?", while the labels kept the names)
+  const eq = String(en.q || "").toLowerCase(), tq = String(tr.q || "").toLowerCase();
+  if (!names.every((n) => !eq.includes(n.toLowerCase()) || tq.includes(n.toLowerCase()))) return false;
   const have = new Set(digits(t));
   return digits(en.q).every((d) => have.has(d));
 }
@@ -152,6 +157,22 @@ export function gameTx(q, l, topic) {
   if (w) { const [tq, a, b] = T.sp(w.fav, w.n); return { q: tq, a, b, topic: topic || q.topic }; }
   if (q.kind === "moneyline" && q.a && q.b && /^.+ or .+\?$/.test(q.q || "")) return { q: T.ml(q.a, q.b), a: q.a, b: q.b, topic: topic || q.topic };
   return null;
+}
+
+// Re-check the stored translations of a frozen set on every read, so a rule added later also fixes today's set:
+// a translation that fails keepsFacts is rebuilt from the game template, else dropped (the page shows English).
+export function repairTx(rec) {
+  for (const q of rec?.qs || []) {
+    if (!q.tr || !q.sports) continue;
+    const names = namesOf(q);
+    if (!names.length) continue;
+    for (const l of Object.keys(q.tr)) {
+      if (keepsFacts(q, q.tr[l], names)) continue;
+      const g = gameTx(q, l, q.tr[l]?.topic);
+      if (g && keepsFacts(q, g, names)) q.tr[l] = g; else delete q.tr[l];
+    }
+  }
+  return rec;
 }
 
 // ---------- freeze ----------
@@ -274,7 +295,7 @@ export class Picks {
     if (!w || now - w.t > 600_000) { this.rl.set(ip, { t: now, n: 1 }); if (this.rl.size > 5000) this.rl.clear(); return false; }
     return ++w.n > max;
   }
-  async day(D) { return (await this.o.ctx.storage.get("pk:" + D)) || null; }
+  async day(D) { return repairTx((await this.o.ctx.storage.get("pk:" + D)) || null); }
   async today() {
     const D = pickDay();
     let rec = await this.day(D);
