@@ -34,7 +34,7 @@ STATES = [("AL", "Alabama"), ("AK", "Alaska"), ("AZ", "Arizona"), ("AR", "Arkans
           ("SC", "South Carolina"), ("SD", "South Dakota"), ("TN", "Tennessee"), ("TX", "Texas"), ("UT", "Utah"), ("VT", "Vermont"), ("VA", "Virginia"),
           ("WA", "Washington"), ("WV", "West Virginia"), ("WI", "Wisconsin"), ("WY", "Wyoming")]
 # which data levels belong to which state / city (grows as the weekly task adds places)
-PLACES = {"NY": {"state": "ny", "cities": [("nyc", "New York City")]}}
+PLACES = {"NY": {"state": "ny", "cities": [("nyc", "New York City")]}, "CA": {"state": "ca", "cities": [("la", "Los Angeles")]}}
 WHO = ["family", "parent", "senior", "student", "veteran", "disability", "lowinc", "youth"]
 CATS = ["fun", "money", "health", "food", "home", "school", "transit", "help"]
 

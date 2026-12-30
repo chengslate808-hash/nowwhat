@@ -1,9 +1,11 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-30",
  "levels": {
   "us": "Everywhere in the US",
   "ny": "New York State",
-  "nyc": "New York City"
+  "nyc": "New York City",
+  "ca": "California",
+  "la": "Los Angeles"
  },
  "benefits": [
   {
@@ -106,8 +108,8 @@
    "title": "National park free entry days",
    "value": "Free days",
    "what": "Entrance fees are waived at every national park on set days each year.",
-   "who_text": "US residents (since 2026). 2026 days: Feb 16, May 25, Jun 14, Jul 3–5, Aug 25, Sep 17, Oct 27, Nov 11.",
-   "how": "Just show up on the day; 2027 dates had not been announced yet.",
+   "who_text": "US citizens and permanent residents. 2027 days: Feb 15, Jun 14, Aug 25, Oct 27, Nov 11.",
+   "how": "Just show up on the day; other fees like timed-entry reservations may still apply.",
    "url": "https://www.nps.gov/planyourvisit/fee-free-parks.htm",
    "worth": 1
   },
@@ -184,7 +186,7 @@
    "what": "Cuts your tax bill for each child under 17; up to $1,700 per child can come back as a refund.",
    "who_text": "Parents with a qualifying child; full credit up to $200,000 income ($400,000 married).",
    "how": "Claim it on your tax return.",
-   "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit",
+   "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit-and-credit-for-other-dependents",
    "worth": 5
   },
   {
@@ -199,7 +201,7 @@
    "value": "$1,000",
    "what": "A government-funded $1,000 deposit into a tax-favored investment account for your child.",
    "who_text": "US citizen children with a Social Security number born 2025 through 2028.",
-   "how": "Claim with IRS Form 4547 or at trumpaccounts.gov.",
+   "how": "Most eligible kids were enrolled automatically on Oct 1, 2026, but a parent must claim the account at trumpaccounts.gov (or file IRS Form 4547) to get the $1,000.",
    "url": "https://trumpaccounts.gov/",
    "worth": 4
   },
@@ -213,8 +215,8 @@
    "title": "IRS Free File",
    "value": "Free filing",
    "what": "Free brand-name tax software for your federal return. (IRS Direct File was discontinued in 2025.)",
-   "who_text": "Lower- and middle-income filers (the 2026 limit was $89,000 adjusted gross income).",
-   "how": "Start from the IRS site so you land on the free version.",
+   "who_text": "Guided software if your adjusted gross income is $95,000 or less (2027 season); Free File Fillable Forms at any income.",
+   "how": "Reopens in January 2027; start from the IRS site so you land on the free version.",
    "url": "https://www.irs.gov/filing/irs-free-file-do-your-taxes-for-free",
    "worth": 2
   },
@@ -247,7 +249,7 @@
    "what": "Money every month on an EBT card for groceries.",
    "who_text": "Households under the income limits. Since 2026, adults 18–64 without a child under 14 must work, volunteer or train 80 hours a month or get only 3 months in 3 years.",
    "how": "Apply through your state (NY: ACCESS HRA in NYC, myBenefits elsewhere).",
-   "url": "https://www.fns.usda.gov/snap/recipient/eligibility",
+   "url": "https://www.fna.usda.gov/snap/recipient/eligibility",
    "worth": 5
   },
   {
@@ -264,7 +266,7 @@
    "what": "Healthy food, baby formula, breastfeeding support and nutrition help.",
    "who_text": "Pregnant and postpartum women, infants and kids under 5 in lower-income households.",
    "how": "Apply at a local WIC office.",
-   "url": "https://www.fns.usda.gov/wic",
+   "url": "https://www.fna.usda.gov/wic",
    "worth": 4
   },
   {
@@ -281,7 +283,7 @@
    "what": "Free or cheaper breakfast and lunch at school.",
    "who_text": "Students from households under the income limits (many districts, including NYC, serve all students free).",
    "how": "Ask your school or fill out the school meal form.",
-   "url": "https://www.fns.usda.gov/nslp",
+   "url": "https://www.fna.usda.gov/nslp",
    "worth": 4
   },
   {
@@ -297,7 +299,7 @@
    "what": "Free meals at summer sites like parks, pools and libraries.",
    "who_text": "Kids 18 and under. No application.",
    "how": "Find a site near you when summer starts.",
-   "url": "https://www.fns.usda.gov/summer/sitefinder",
+   "url": "https://www.fna.usda.gov/sfsp/sitefinder",
    "worth": 3
   },
   {
@@ -377,7 +379,7 @@
    "what": "Money toward heating or cooling bills and emergency help if you are about to be shut off.",
    "who_text": "Lower-income households. Called HEAP in New York.",
    "how": "Apply through your state energy assistance office.",
-   "url": "https://www.acf.hhs.gov/ocs/programs/liheap",
+   "url": "https://acf.gov/ocs/programs/liheap",
    "worth": 4
   },
   {
@@ -756,7 +758,7 @@
    ],
    "title": "Excelsior Scholarship",
    "value": "Free SUNY/CUNY tuition",
-   "what": "Covers tuition at SUNY and CUNY after other aid. The spring 2027 application is open.",
+   "what": "Covers tuition at SUNY and CUNY after other aid. The spring 2027 application is open until Jan 28, 2027.",
    "who_text": "Full-time New York students from families earning $125,000 or less.",
    "how": "Apply with HESC after the FAFSA and TAP.",
    "url": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/excelsior-scholarship-program",
@@ -882,7 +884,7 @@
    "what": "A Smithsonian museum in the old Custom House at Bowling Green.",
    "who_text": "Everyone.",
    "how": "Walk in.",
-   "url": "https://americanindian.si.edu/visit/newyork",
+   "url": "https://americanindian.si.edu/visit/ny",
    "worth": 1
   },
   {
@@ -962,7 +964,7 @@
    "what": "Free summer theater at the Delacorte in Central Park.",
    "who_text": "Everyone.",
    "how": "Enter the digital lottery or wait in line on show day.",
-   "url": "https://publictheater.org/programs/shakespeare-in-the-park/",
+   "url": "https://publictheater.org/free-shakespeare-in-the-park",
    "worth": 2
   },
   {
@@ -992,7 +994,7 @@
    "what": "Beyond books: museum passes, Wi-Fi hotspot loans, free English classes, streaming movies and job help.",
    "who_text": "Anyone who lives, works or studies in NY State.",
    "how": "Get a card online or at any branch.",
-   "url": "https://www.nypl.org/library-card",
+   "url": "https://www.nypl.org/help/library-card",
    "worth": 3
   },
   {
@@ -1038,7 +1040,7 @@
    "what": "Half-price subway and bus rides.",
    "who_text": "People 65+ and people with qualifying disabilities.",
    "how": "Apply with the MTA for a Reduced-Fare OMNY card.",
-   "url": "https://www.mta.info/fares/reduced-fare",
+   "url": "https://www.mta.info/fares-tolls/subway-bus/reduced-fare",
    "worth": 4
   },
   {
@@ -1083,7 +1085,7 @@
    "value": "Free (saves ~$26,000/yr)",
    "what": "Free full-day early education for 3- and 4-year-olds.",
    "who_text": "All NYC families, regardless of income or immigration status.",
-   "how": "Apply through MySchools when applications open (usually winter).",
+   "how": "Apply through MySchools; the pre-K application runs Jan 13 – Feb 26, 2027.",
    "url": "https://www.schools.nyc.gov/enrollment/enroll-grade-by-grade/pre-k",
    "worth": 5
   },
@@ -1098,8 +1100,8 @@
    "title": "Free 2-K child care",
    "value": "Free (limited seats)",
    "what": "Free full-day, full-year care for 2-year-olds. 2,000 seats launched fall 2026; 12,000 seats from fall 2027 including all of the Bronx and Staten Island.",
-   "who_text": "NYC families with a 2-year-old in participating areas.",
-   "how": "Apply through MySchools or a Family Welcome Center.",
+   "who_text": "NYC families with a child born in 2025 living in participating areas (all of the Bronx and Staten Island plus some other districts).",
+   "how": "Apply through MySchools or a Family Welcome Center, Feb 11 – Mar 12, 2027; offers come out June 15, 2027.",
    "url": "https://www.schools.nyc.gov/enrollment/enroll-grade-by-grade/2-k",
    "worth": 5
   },
@@ -1131,8 +1133,8 @@
    "value": "Free",
    "what": "Free summer academics, trips and enrichment.",
    "who_text": "NYC students in grades K–8.",
-   "how": "Apply through the city when registration opens in spring.",
-   "url": "https://www.schools.nyc.gov/enrollment/summer",
+   "how": "Apply through the city when registration opens; 2027 details are expected in early February 2027.",
+   "url": "https://www.schools.nyc.gov/enrollment/summer-rising",
    "worth": 4
   },
   {
@@ -1162,10 +1164,10 @@
    ],
    "title": "NYC Free Tax Prep",
    "value": "Free",
-   "what": "IRS-certified preparers file your return for free at 140+ sites or online.",
-   "who_text": "Filers earning about $71,000 or less without dependents, or $97,000 with dependents.",
+   "what": "IRS-certified preparers file your return for free at 100+ sites in all five boroughs or online.",
+   "who_text": "Filers who earned $102,000 or less in 2026 with children or dependents, or $71,000 or less without.",
    "how": "Find a site at nyc.gov/taxprep (2027 season starts in January).",
-   "url": "https://www.nyc.gov/site/dca/consumers/file-your-taxes.page",
+   "url": "https://www.nyc.gov/site/dca/talk-money/file-your-taxes.page",
    "worth": 3
   },
   {
@@ -1210,8 +1212,8 @@
    ],
    "title": "Rent Freeze (SCRIE/DRIE)",
    "value": "Rent frozen",
-   "what": "Freezes your rent; the city pays future increases.",
-   "who_text": "Tenants 62+ (SCRIE) or with a disability (DRIE) in rent-regulated apartments with household income of $50,000 or less.",
+   "what": "Freezes your rent; the city pays future increases. The income limit rose from $50,000 to $75,000.",
+   "who_text": "Tenants 62+ (SCRIE) or with a disability (DRIE) in rent-regulated apartments with household income of $75,000 or less.",
    "how": "Apply with the city Department of Finance.",
    "url": "https://www.nyc.gov/site/rentfreeze/index.page",
    "worth": 5
@@ -1228,7 +1230,7 @@
    "what": "Free high-speed internet, router and basic cable TV.",
    "who_text": "Residents of participating NYCHA developments (funded through June 2028).",
    "how": "Sign up with Optimum or Spectrum, depending on your building.",
-   "url": "https://www.nyc.gov/assets/bigappleconnect",
+   "url": "https://www.nyc.gov/content/oti/pages/big-apple-connect",
    "worth": 4
   },
   {
@@ -1291,6 +1293,765 @@
    "how": "Find a center near you with NYC Aging.",
    "url": "https://www.nyc.gov/site/dfta/services/older-adult-center.page",
    "worth": 4
+  },
+  {
+   "id": "ca-benefitscal",
+   "level": "ca",
+   "cat": "help",
+   "who": [
+    "all"
+   ],
+   "title": "BenefitsCal",
+   "value": "Free tool",
+   "what": "The state's official site to learn about and apply for food, cash aid and health coverage, including CalFresh, CalWORKs and Medi-Cal.",
+   "who_text": "Anyone in California who needs food, cash or health help.",
+   "how": "Apply online at BenefitsCal (allow 30–60 minutes) or contact your county office.",
+   "url": "https://benefitscal.com/",
+   "worth": 3
+  },
+  {
+   "id": "ca-parkspass",
+   "level": "ca",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "State Parks annual passes",
+   "value": "$125–$195/yr",
+   "what": "The Golden Poppy pass ($125) covers vehicle entry at 112 state parks; the California Explorer pass ($195) covers 134, including busy Southern California beaches.",
+   "who_text": "Anyone.",
+   "how": "Buy online at the California State Parks Store or at select parks.",
+   "url": "https://www.parks.ca.gov/?page_id=1049",
+   "worth": 2
+  },
+  {
+   "id": "ca-goldenbear",
+   "level": "ca",
+   "cat": "fun",
+   "who": [
+    "lowinc",
+    "senior"
+   ],
+   "title": "Golden Bear Pass",
+   "value": "Free",
+   "what": "Free vehicle day-use entry at 200+ state park units through Dec 31 of the year issued; 2027 passes are open now.",
+   "who_text": "People on SSI, CalWORKs or Tribal TANF, and people 62+ with average monthly income up to $1,732 (single) or $2,352 (married); other 62+ can buy a $20 Senior Golden Bear Pass for off-peak entry.",
+   "how": "Apply on ReserveCalifornia, by mail or in person.",
+   "url": "https://www.parks.ca.gov/?page_id=30960",
+   "worth": 2
+  },
+  {
+   "id": "ca-disabledpass",
+   "level": "ca",
+   "cat": "fun",
+   "who": [
+    "disability"
+   ],
+   "title": "Disabled Discount Pass",
+   "value": "$3.50 for life",
+   "what": "A lifetime pass for 50% off vehicle day-use, family camping and boat-use fees at state parks.",
+   "who_text": "People with a permanent disability.",
+   "how": "Apply through California State Parks online, by mail or at a pass sales location.",
+   "url": "https://www.parks.ca.gov/?page_id=1049",
+   "worth": 2
+  },
+  {
+   "id": "ca-veteranpass",
+   "level": "ca",
+   "cat": "fun",
+   "who": [
+    "veteran",
+    "disability"
+   ],
+   "title": "Distinguished Veteran Pass",
+   "value": "Free",
+   "what": "Free vehicle day use, family camping and boat use at 100+ state park units; renew every five years.",
+   "who_text": "Honorably discharged California veterans with a 50%+ wartime service-connected disability, former POWs and Medal of Honor recipients.",
+   "how": "Apply online, by mail or at select pass sales locations with your documents.",
+   "url": "https://www.parks.ca.gov/?page_id=30958",
+   "worth": 3
+  },
+  {
+   "id": "ca-libraryparkspass",
+   "level": "ca",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "Library Parks Pass",
+   "value": "Free",
+   "what": "Check out a free pass at your public library for vehicle day-use entry at 200+ state park units (not camping, tours or museums).",
+   "who_text": "Anyone with a California public library card (cards are free).",
+   "how": "Ask at your local library branch; each library sets the loan length.",
+   "url": "https://www.parks.ca.gov/?page_id=30806",
+   "worth": 2
+  },
+  {
+   "id": "ca-freefishing",
+   "level": "ca",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "Free Fishing Days",
+   "value": "Free, 2 days/yr",
+   "what": "Fish without a sport fishing license on Saturday, July 3 and Saturday, September 4, 2027.",
+   "who_text": "Anyone; all other fishing rules still apply.",
+   "how": "Just go fishing on those days.",
+   "url": "https://wildlife.ca.gov/Licensing/Fishing/Free-Fishing-Days",
+   "worth": 1
+  },
+  {
+   "id": "ca-caleitc",
+   "level": "ca",
+   "cat": "money",
+   "who": [
+    "lowinc",
+    "family"
+   ],
+   "title": "CalEITC",
+   "value": "Up to $3,878",
+   "what": "A state cash-back tax credit for working people; for tax year 2026 it is up to $313 with no children and up to $3,878 with three or more.",
+   "who_text": "Workers with earned income of $34,050 or less in 2026 and an SSN or ITIN who lived in California more than half the year.",
+   "how": "File a 2026 state return with form FTB 3514; the state's free CalFile opens January 19, 2027.",
+   "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
+   "worth": 4
+  },
+  {
+   "id": "ca-yctc",
+   "level": "ca",
+   "cat": "money",
+   "who": [
+    "parent",
+    "family",
+    "lowinc"
+   ],
+   "title": "Young Child Tax Credit",
+   "value": "Up to $1,229",
+   "what": "A state cash-back credit of up to $1,229 per return for tax year 2026, on top of CalEITC.",
+   "who_text": "Families who qualify for CalEITC and have a child under 6 at year end; some families with no income also qualify.",
+   "how": "Claim it on form FTB 3514 with your 2026 California return.",
+   "url": "https://www.ftb.ca.gov/file/personal/credits/young-child-tax-credit.html",
+   "worth": 4
+  },
+  {
+   "id": "ca-fytc",
+   "level": "ca",
+   "cat": "money",
+   "who": [
+    "youth",
+    "lowinc"
+   ],
+   "title": "Foster Youth Tax Credit",
+   "value": "Up to $1,229",
+   "what": "A state cash-back credit of up to $1,229 per person for tax year 2026.",
+   "who_text": "People 18–25 who qualify for CalEITC and were in California foster care at age 13 or older.",
+   "how": "Claim it on form FTB 3514 and check the box letting CDSS confirm your foster care.",
+   "url": "https://www.ftb.ca.gov/file/personal/credits/foster-youth-tax-credit.html",
+   "worth": 4
+  },
+  {
+   "id": "ca-unclaimed",
+   "level": "ca",
+   "cat": "money",
+   "who": [
+    "all"
+   ],
+   "title": "Unclaimed property",
+   "value": "Your money",
+   "what": "Search the State Controller's records for lost money held in your name, like old bank accounts or uncashed checks.",
+   "who_text": "Anyone; there is no deadline and no fee to claim.",
+   "how": "Search your name on the State Controller's site and file a claim online.",
+   "url": "https://www.sco.ca.gov/search_upd.html",
+   "worth": 3
+  },
+  {
+   "id": "ca-taxpostpone",
+   "level": "ca",
+   "cat": "money",
+   "who": [
+    "senior",
+    "disability"
+   ],
+   "title": "Property Tax Postponement",
+   "value": "Defer property tax",
+   "what": "Lets eligible homeowners put off paying this year's property taxes; the amount is a lien repaid later.",
+   "who_text": "Homeowners who are 62+, blind or have a disability, with at least 40% equity and household income of $57,002 or less.",
+   "how": "Send the 2026-27 application to the State Controller by February 10, 2027.",
+   "url": "https://www.sco.ca.gov/ardtax_prop_tax_postponement.html",
+   "worth": 4
+  },
+  {
+   "id": "ca-pfl",
+   "level": "ca",
+   "cat": "money",
+   "who": [
+    "parent",
+    "family"
+   ],
+   "title": "Paid Family Leave",
+   "value": "Up to 8 weeks paid",
+   "what": "Pays part of your wages (up to $1,765 a week) to bond with a new child, care for a seriously ill family member, or for a military deployment.",
+   "who_text": "Workers who earned at least $300 and paid into State Disability Insurance in the last 18 months.",
+   "how": "Apply online through myEDD.",
+   "url": "https://edd.ca.gov/en/disability/paid-family-leave/",
+   "worth": 5
+  },
+  {
+   "id": "ca-medical",
+   "level": "ca",
+   "cat": "health",
+   "who": [
+    "lowinc",
+    "family",
+    "senior",
+    "disability"
+   ],
+   "title": "Medi-Cal",
+   "value": "Free or low-cost coverage",
+   "what": "California's Medicaid program: doctor visits, dental, eye exams, medicine and more.",
+   "who_text": "California residents under the income limit, e.g. $22,025 for one person or $45,540 for a family of four for most adults.",
+   "how": "Apply on BenefitsCal, by phone, by mail or at your county office.",
+   "url": "https://www.dhcs.ca.gov/medi-cal/",
+   "worth": 5
+  },
+  {
+   "id": "ca-coveredca",
+   "level": "ca",
+   "cat": "health",
+   "who": [
+    "all"
+   ],
+   "title": "Covered California",
+   "value": "Income-based discounts",
+   "what": "The state's health insurance marketplace, where federal help plus a state-only California Premium Subsidy can lower premiums.",
+   "who_text": "Californians who don't qualify for Medi-Cal; open enrollment ends Jan 31.",
+   "how": "Apply through Covered California to see what help you get.",
+   "url": "https://www.coveredca.com/support/financial-help/",
+   "worth": 3
+  },
+  {
+   "id": "ca-calfresh",
+   "level": "ca",
+   "cat": "food",
+   "who": [
+    "lowinc",
+    "family"
+   ],
+   "title": "CalFresh",
+   "value": "Monthly grocery money",
+   "what": "California's SNAP: monthly food money on an EBT card for groceries and farmers markets.",
+   "who_text": "Individuals and families with low income; the amount depends on household size, income and costs like rent.",
+   "how": "Apply on BenefitsCal or with your county.",
+   "url": "https://www.cdss.ca.gov/inforesources/calfresh",
+   "worth": 5
+  },
+  {
+   "id": "ca-carefera",
+   "level": "ca",
+   "cat": "home",
+   "who": [
+    "lowinc",
+    "family"
+   ],
+   "title": "CARE / FERA energy discounts",
+   "value": "18–35% off bills",
+   "what": "CARE takes 30–35% off electric and 20% off gas bills; FERA takes 18% off electric for families just over the CARE limit.",
+   "who_text": "Households under the income limit (CARE: $43,280 for 1–2 people, $66,000 for 4, June 2026–May 2027) or on Medi-Cal, CalFresh, WIC or SSI.",
+   "how": "Apply with your utility (PG&E, SCE, SDG&E, SoCalGas and others).",
+   "url": "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/care-fera-program",
+   "worth": 4
+  },
+  {
+   "id": "ca-lifeline",
+   "level": "ca",
+   "cat": "home",
+   "who": [
+    "lowinc"
+   ],
+   "title": "California LifeLine",
+   "value": "Phone discount",
+   "what": "A state program that discounts home phone, cell phone or broadband service.",
+   "who_text": "Households on Medi-Cal, CalFresh, SSI, WIC or CalWORKs, or with income up to $24,600 for 1 or $50,800 for 4 (June 2026–May 2027).",
+   "how": "Sign up through a participating phone company, then send proof of eligibility.",
+   "url": "https://www.californialifeline.com/en",
+   "worth": 3
+  },
+  {
+   "id": "ca-tk",
+   "level": "ca",
+   "cat": "school",
+   "who": [
+    "family",
+    "parent"
+   ],
+   "title": "Free Transitional Kindergarten",
+   "value": "Free",
+   "what": "A free public-school year before kindergarten, now open to every 4-year-old.",
+   "who_text": "Children who turn 4 by September 1 of the school year.",
+   "how": "Enroll with your local school district or charter school.",
+   "url": "https://www.cde.ca.gov/ci/gs/em/kinderfaq.asp",
+   "worth": 5
+  },
+  {
+   "id": "ca-calgrant",
+   "level": "ca",
+   "cat": "school",
+   "who": [
+    "student",
+    "lowinc"
+   ],
+   "title": "Cal Grant",
+   "value": "Up to $16,278/yr",
+   "what": "State college money you don't pay back; for 2027-28 it covers tuition up to $16,278 at UC and $7,248 at CSU (pending the state budget).",
+   "who_text": "California students with financial need and a qualifying GPA working on a first degree or certificate.",
+   "how": "File the FAFSA or CA Dream Act Application by March 2 (Sept 2 for community college).",
+   "url": "https://www.csac.ca.gov/cal-grants",
+   "worth": 5
+  },
+  {
+   "id": "ca-mcs",
+   "level": "ca",
+   "cat": "school",
+   "who": [
+    "student"
+   ],
+   "title": "Middle Class Scholarship",
+   "value": "Varies",
+   "what": "Money toward college costs at UC, CSU or a community college bachelor's program, after other aid.",
+   "who_text": "California undergraduates from families with income and assets up to $250,000 (2026-27).",
+   "how": "File the FAFSA or CA Dream Act Application by March 2; there's no separate application.",
+   "url": "https://www.csac.ca.gov/middle-class-scholarship",
+   "worth": 4
+  },
+  {
+   "id": "ca-ccpromise",
+   "level": "ca",
+   "cat": "school",
+   "who": [
+    "student",
+    "lowinc"
+   ],
+   "title": "California College Promise Grant",
+   "value": "Free community college fees",
+   "what": "Waives the $46-per-unit enrollment fee at California community colleges ($552 a semester at 12 units).",
+   "who_text": "Eligible California residents; nearly half of community college students get it.",
+   "how": "Apply through your community college's financial aid office or the FAFSA/CA Dream Act.",
+   "url": "https://cccco.edu/Students/Apply-for-College",
+   "worth": 4
+  },
+  {
+   "id": "ca-childcare",
+   "level": "ca",
+   "cat": "school",
+   "who": [
+    "family",
+    "parent",
+    "lowinc"
+   ],
+   "title": "Subsidized child care",
+   "value": "Help paying for care",
+   "what": "State vouchers and centers help pay for child care, through CalWORKs child care or the Alternative Payment Program.",
+   "who_text": "Families on CalWORKs or with income up to 85% of state median income.",
+   "how": "CalWORKs families ask their county; others call 1-800-KIDS-7933 to find a local program.",
+   "url": "https://www.cdss.ca.gov/inforesources/calworks-child-care/parent-information-and-resources",
+   "worth": 5
+  },
+  {
+   "id": "ca-freeid",
+   "level": "ca",
+   "cat": "help",
+   "who": [
+    "senior",
+    "lowinc"
+   ],
+   "title": "Free or reduced-fee state ID",
+   "value": "Free for 62+",
+   "what": "The DMV gives free ID cards to seniors and people experiencing homelessness, and a reduced fee for people in some aid programs.",
+   "who_text": "People 62+; people experiencing homelessness; people with a DL 937 form from an assistance program.",
+   "how": "Apply at the DMV and bring any required form.",
+   "url": "https://www.dmv.ca.gov/portal/driver-licenses-identification-cards/identification-id-cards/",
+   "worth": 1
+  },
+  {
+   "id": "la-211",
+   "level": "la",
+   "cat": "help",
+   "who": [
+    "all"
+   ],
+   "title": "211 LA",
+   "value": "Free, 24/7",
+   "what": "One free call, chat or search connects you to food, housing, health, jobs, transit discounts and more across LA County.",
+   "who_text": "Anyone in LA County; free, confidential, 200+ languages.",
+   "how": "Dial 2-1-1, chat online, or search at 211la.org.",
+   "url": "https://211la.org/get-help",
+   "worth": 3
+  },
+  {
+   "id": "la-lapl",
+   "level": "la",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "LA Public Library card perks",
+   "value": "Free museum passes",
+   "what": "A free card lets you reserve free or low-cost passes to 25+ museums and attractions (Discover & Go) and stream films on Kanopy.",
+   "who_text": "Free for LA residents; museum passes are for cardholders 18+ (not e-cards) in ZIP codes 90000–93599.",
+   "how": "Get a card at any branch or online, then reserve passes on Discover & Go.",
+   "url": "https://www.lapl.org/explore-la",
+   "worth": 3
+  },
+  {
+   "id": "la-getty",
+   "level": "la",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "Getty Center & Getty Villa",
+   "value": "Always free",
+   "what": "Free admission to both Getty museums, with art, gardens and views.",
+   "who_text": "Everyone; parking costs extra.",
+   "how": "Book a free timed-entry reservation online.",
+   "url": "https://www.getty.edu/visit/",
+   "worth": 1
+  },
+  {
+   "id": "la-griffith",
+   "level": "la",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "Griffith Observatory",
+   "value": "Always free",
+   "what": "Free entry to the city-run observatory's exhibits, public telescopes and grounds.",
+   "who_text": "Everyone; closed Mondays.",
+   "how": "Just go; parking near the building is paid.",
+   "url": "https://griffithobservatory.lacity.gov/visit/",
+   "worth": 1
+  },
+  {
+   "id": "la-sciencecenter",
+   "level": "la",
+   "cat": "fun",
+   "who": [
+    "all",
+    "family"
+   ],
+   "title": "California Science Center",
+   "value": "Free",
+   "what": "Free core exhibits, including space shuttle Endeavour; IMAX costs extra.",
+   "who_text": "Everyone.",
+   "how": "Reserve a free timed entry online for the Endeavour gallery.",
+   "url": "https://californiasciencecenter.org/visit",
+   "worth": 1
+  },
+  {
+   "id": "la-broad",
+   "level": "la",
+   "cat": "fun",
+   "who": [
+    "all"
+   ],
+   "title": "The Broad",
+   "value": "Free",
+   "what": "Free general admission to downtown's contemporary art museum.",
+   "who_text": "Everyone; some special shows cost extra.",
+   "how": "Reserve a free timed ticket online, or walk up.",
+   "url": "https://www.thebroad.org/visit",
+   "worth": 1
+  },
+  {
+   "id": "la-lacma",
+   "level": "la",
+   "cat": "fun",
+   "who": [
+    "all",
+    "family",
+    "youth"
+   ],
+   "title": "LACMA free admission",
+   "value": "Free times",
+   "what": "Free for LA County residents weekdays after 3 pm, free anytime for county kids 17 and under, and free for all on the second Tuesday of each month.",
+   "who_text": "LA County residents with ID (adult tickets are otherwise $25 for residents).",
+   "how": "Book a timed ticket online and show proof of county residence.",
+   "url": "https://www.lacma.org/tickets",
+   "worth": 2
+  },
+  {
+   "id": "la-pools",
+   "level": "la",
+   "cat": "fun",
+   "who": [
+    "all",
+    "youth",
+    "senior",
+    "disability"
+   ],
+   "title": "LA City public pools",
+   "value": "$1–$4 a swim",
+   "what": "Swim at 50+ city pools for $1 (ages 3–17, 50+, people with disabilities) or $4 (adults 18–49); under 3 free.",
+   "who_text": "Everyone; a $10 Summer Youth Pass is also offered.",
+   "how": "Pay cash at the pool; check hours on the Rec and Parks site.",
+   "url": "https://recreation.parks.lacity.gov/aquatics",
+   "worth": 2
+  },
+  {
+   "id": "la-ciclavia",
+   "level": "la",
+   "cat": "fun",
+   "who": [
+    "all",
+    "family"
+   ],
+   "title": "CicLAvia",
+   "value": "Free",
+   "what": "Sunday events that close streets to cars so you can bike, skate, walk and play.",
+   "who_text": "Everyone.",
+   "how": "Check the event calendar and join anywhere along the route.",
+   "url": "https://ciclavia.org/faq",
+   "worth": 1
+  },
+  {
+   "id": "la-taxprep",
+   "level": "la",
+   "cat": "money",
+   "who": [
+    "lowinc",
+    "family"
+   ],
+   "title": "Free tax prep (VITA)",
+   "value": "Free",
+   "what": "IRS-certified volunteers prepare and e-file your taxes for free and help you claim credits.",
+   "who_text": "People earning about $69,000 or less a year.",
+   "how": "Book at a VITA site, including the city's 19 FamilySource Centers during tax season.",
+   "url": "https://cid.lacity.gov/family-services/family-financial-support",
+   "worth": 3
+  },
+  {
+   "id": "la-hirelayouth",
+   "level": "la",
+   "cat": "money",
+   "who": [
+    "youth"
+   ],
+   "title": "Hire LA's Youth",
+   "value": "Paid job + training",
+   "what": "A paid starter job plus job-skills training, coaching and money lessons.",
+   "who_text": "Young people 14–24 in the City of LA.",
+   "how": "Apply online at hirelayouth.com.",
+   "url": "https://hirelayouth.com/",
+   "worth": 4
+  },
+  {
+   "id": "la-atp",
+   "level": "la",
+   "cat": "health",
+   "who": [
+    "lowinc",
+    "all"
+   ],
+   "title": "LA County Ability to Pay (ATP)",
+   "value": "Free or sliding scale",
+   "what": "Free care at LA County hospitals and clinics if your income is at or under 200% of the poverty level, with a sliding scale above that.",
+   "who_text": "LA County residents, including people without insurance.",
+   "how": "Ask Patient Financial Services at any LA County hospital or clinic.",
+   "url": "https://lahs.lacounty.gov/patient-information/get-coverage/financial-services/",
+   "worth": 5
+  },
+  {
+   "id": "la-ezsave",
+   "level": "la",
+   "cat": "home",
+   "who": [
+    "lowinc"
+   ],
+   "title": "LADWP EZ-SAVE",
+   "value": "Bill discount",
+   "what": "A discount on LADWP water and power bills for income-qualified customers.",
+   "who_text": "LADWP customers under the income limit ($43,280 for 1–2 people, $66,000 for 4, from July 1, 2026).",
+   "how": "Mail or fax the EZ-SAVE application (the online form is down for now).",
+   "url": "https://www.ladwp.com/residential-services/assistance-programs/ez-save-program",
+   "worth": 3
+  },
+  {
+   "id": "la-lifeline",
+   "level": "la",
+   "cat": "home",
+   "who": [
+    "senior",
+    "disability"
+   ],
+   "title": "Lifeline utility discount",
+   "value": "Biggest LADWP discount",
+   "what": "LADWP's largest bill discount plus exemption from the city Utility Users Tax.",
+   "who_text": "City of LA customers 62+ or with a disability, with prior-year household income under $66,650.",
+   "how": "Send the Lifeline application to the LA Office of Finance.",
+   "url": "https://finance.lacity.gov/tax-education/tax-exemptions/lifeline-utility-users-tax-exemption-seniors-and-individuals",
+   "worth": 4
+  },
+  {
+   "id": "la-stayhoused",
+   "level": "la",
+   "cat": "home",
+   "who": [
+    "lowinc"
+   ],
+   "title": "Stay Housed LA",
+   "value": "Free eviction lawyer",
+   "what": "Free tenant workshops, and free lawyers for eligible tenants facing eviction.",
+   "who_text": "Low-income City of LA tenants with an eviction case in a priority ZIP code, or whose Section 8/public housing is being ended.",
+   "how": "Apply at stayhousedla.org or call 1-888-694-0040 as soon as you get court papers.",
+   "url": "https://www.stayhousedla.org/cityofla",
+   "worth": 5
+  },
+  {
+   "id": "la-familysource",
+   "level": "la",
+   "cat": "help",
+   "who": [
+    "family",
+    "lowinc",
+    "parent"
+   ],
+   "title": "FamilySource Centers",
+   "value": "Free",
+   "what": "19 neighborhood centers offering benefit screening, job help, money classes, parenting help and free tax prep.",
+   "who_text": "Families and individuals in the City of LA.",
+   "how": "Call or visit the center closest to you.",
+   "url": "https://cid.lacity.gov/family-services/familysource-centers",
+   "worth": 3
+  },
+  {
+   "id": "la-seniormeals",
+   "level": "la",
+   "cat": "food",
+   "who": [
+    "senior"
+   ],
+   "title": "Senior meals",
+   "value": "Free (donation optional)",
+   "what": "Hot group meals at senior centers, plus home-delivered and to-go meals.",
+   "who_text": "Adults 60+ in the City of LA; no one is turned away for not donating.",
+   "how": "Call the Senior Meal Hotline at (213) 202-5669.",
+   "url": "https://aging.lacity.gov/senior-meal-program",
+   "worth": 4
+  },
+  {
+   "id": "la-lausdmeals",
+   "level": "la",
+   "cat": "food",
+   "who": [
+    "family",
+    "student"
+   ],
+   "title": "LAUSD free school meals",
+   "value": "Free",
+   "what": "Every LAUSD student gets free breakfast and lunch, and most schools serve a free supper.",
+   "who_text": "All LAUSD students; no application needed.",
+   "how": "Nothing to do; students eat at school.",
+   "url": "https://food.lausd.org/apps/pages/index.jsp?pREC_ID=2645406&type=d&uREC_ID=4412452",
+   "worth": 4
+  },
+  {
+   "id": "la-lausdece",
+   "level": "la",
+   "cat": "school",
+   "who": [
+    "family",
+    "parent",
+    "lowinc"
+   ],
+   "title": "LAUSD early education centers",
+   "value": "Free or low-cost",
+   "what": "Affordable or free preschool for ages 2–4 and infant centers for babies 6 weeks to 30 months, plus free TK.",
+   "who_text": "LA families; cost depends on the family.",
+   "how": "Enroll online with LAUSD or contact an Early Education Center.",
+   "url": "https://eced.lausd.org/apps/pages/index.jsp?pREC_ID=2713396&type=d&uREC_ID=4455085",
+   "worth": 5
+  },
+  {
+   "id": "la-collegepromise",
+   "level": "la",
+   "cat": "school",
+   "who": [
+    "student",
+    "youth"
+   ],
+   "title": "Los Angeles College Promise",
+   "value": "2 years free tuition",
+   "what": "Two years of free full-time enrollment at any of LA's nine community colleges, plus priority sign-up and mentoring.",
+   "who_text": "First-time full-time students, regardless of income or immigration status.",
+   "how": "Apply to an LACCD college, file the FAFSA or CA Dream Act, and complete the Promise form.",
+   "url": "https://laccd.edu/students/promise",
+   "worth": 4
+  },
+  {
+   "id": "la-metrolife",
+   "level": "la",
+   "cat": "transit",
+   "who": [
+    "lowinc"
+   ],
+   "title": "Metro LIFE program",
+   "value": "20 free rides/month",
+   "what": "90 days of free rides when you join, then 20 free rides a month or a discounted pass.",
+   "who_text": "LA County riders on CalFresh, Medi-Cal, SSI or General Relief, or under the income limit ($58,300 for 1, $83,300 for 4).",
+   "how": "Apply at taptogo.net, a Metro Customer Center, or 213-922-2378.",
+   "url": "https://www.metro.net/fares/life-program/",
+   "worth": 4
+  },
+  {
+   "id": "la-metroreduced",
+   "level": "la",
+   "cat": "transit",
+   "who": [
+    "senior",
+    "disability"
+   ],
+   "title": "Metro Senior & Disability fare",
+   "value": "35¢–75¢ a ride",
+   "what": "Rides cost 75¢ at peak and 35¢ off-peak, capped at $2.50 a day and $5 a week.",
+   "who_text": "Riders 62+ and riders with qualifying disabilities.",
+   "how": "Apply for a Reduced Fare TAP card online or at a Metro Customer Center.",
+   "url": "https://www.metro.net/fares/senior-discount/",
+   "worth": 4
+  },
+  {
+   "id": "la-gopass",
+   "level": "la",
+   "cat": "transit",
+   "who": [
+    "student",
+    "youth"
+   ],
+   "title": "Metro GoPass",
+   "value": "Free rides",
+   "what": "Unlimited free rides on Metro, DASH and many other LA County buses; 2026-27 passes work through Sept 30, 2027.",
+   "who_text": "Students at participating K-12 schools (including LAUSD), adult schools and community colleges.",
+   "how": "Get a GoPass card at school and activate it at taptogo.net.",
+   "url": "https://www.metro.net/fares/student-gopass/",
+   "worth": 4
+  },
+  {
+   "id": "la-cityride",
+   "level": "la",
+   "cat": "transit",
+   "who": [
+    "senior",
+    "disability",
+    "lowinc"
+   ],
+   "title": "LADOT Cityride",
+   "value": "$84 of rides for $21",
+   "what": "Each quarter, $84 of fare value for Dial-A-Ride and taxis, plus free DASH rides.",
+   "who_text": "City of LA residents 65+ or with a qualifying disability; $9 a quarter if on Medi-Cal or SSI.",
+   "how": "Apply at ladottransit.com/cityride or call 808-RIDE.",
+   "url": "https://www.ladottransit.com/cityride/",
+   "worth": 3
   }
  ]
 }
