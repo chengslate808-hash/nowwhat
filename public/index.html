@@ -181,7 +181,13 @@ function applyLang(){document.documentElement.lang=lang;document.documentElement
   $('tape').setAttribute('theme',TH);$('navNews').href=PRE+'/';$('navDeals').href=PRE+'/deals';$('navPerks').href=PRE+'/perks';$('navBen').href=PRE+'/benefits';$('navWork').href=PRE+'/work';$('home').href=PRE+'/';
   $('today').textContent=new Date().toLocaleDateString(LOCALE[lang],{weekday:'long',year:'numeric',month:'long',day:'numeric'});
   const al=$('archlink');if(al)al.href=PRE+'/day/';
-  for(const w of ['tv-ticker-tape','tv-heatmap']){const s=document.createElement('script');s.type='module';s.src=`https://widgets.tradingview-widget.com/w/${TVLOC[lang]}/${w}.js`;document.head.appendChild(s)}}
+  tvLazy('tv-ticker-tape',$('tape'));tvLazy('tv-heatmap',$('map'))}
+// TradingView scripts are big: fetch each one only when its widget comes within ~1.5 screens, so phones paint the news first.
+const TVDONE={};function tvLoad(w){if(TVDONE[w])return;TVDONE[w]=1;const s=document.createElement('script');s.type='module';s.src=`https://widgets.tradingview-widget.com/w/${TVLOC[lang]}/${w}.js`;document.head.appendChild(s)}
+// Watching starts once the first data has rendered (else the empty page puts every widget "near").
+const TVQ=[];let tvOn=0;function tvLazy(w,el){TVQ.push([w,el]);if(tvOn)tvWatch()}
+function tvWatch(){tvOn=1;for(const [w,el] of TVQ.splice(0)){if(!el||!('IntersectionObserver'in window)){tvLoad(w);continue}
+  const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();tvLoad(w)}},{rootMargin:'150% 0px'});io.observe(el)}}
 
 // Market map: TradingView's free heatmap widget (their data, their branding). One map at a time keeps the page light.
 const MAPS={US:'SPX500','China/HK':'HSCEI',Germany:'DAX'};let mapTab='US';
@@ -339,7 +345,7 @@ async function loadWx(){try{const r=await fetch('/api/weather');if(!r.ok)return;
   const cond=lang==='en'?WXW(w.sym):'';
   e.innerHTML=`<span class="c" dir="auto">${esc(w.city)}</span><b>${w.temp}°${w.unit}</b><span class="m">${cond?esc(cond)+' · ':''}H ${w.hi}° L ${w.lo}°</span>`;
   e.title=`${w.city} · H ${w.hi}° L ${w.lo}° · data: MET Norway (yr.no)`;e.hidden=false}catch(e){}}
-applyLang();loadStatic();loadLive();loadAds();loadWx();setInterval(loadWx,18e5);
+applyLang();loadStatic().finally(()=>requestAnimationFrame(tvWatch));setTimeout(tvWatch,4000);loadLive();loadAds();loadWx();setInterval(loadWx,18e5);
 setInterval(loadLive,3e4);setInterval(loadStatic,3e5);setInterval(tick,1e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadLive()});
 renderMap();
