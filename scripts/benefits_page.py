@@ -84,13 +84,15 @@ def render(lang, data, tr, h):
     # most local first: every city, then every state, then federal (new places come from PLACES + data["levels"])
     order = [c for p in PLACES.values() for c, _ in p["cities"]] + [p["state"] for p in PLACES.values()] + ["us"]
 
+    guide = lambda b: f' <a href="/nyc/{b["guide"]}">Full guide →</a>' if lang == "en" and b.get("guide") else ""
+
     def item(b):
         who = " ".join(b["who"])
         return (f'<li class="bf" data-l="{b["level"]}" data-c="{b["cat"]}" data-w="{who}" data-v="{b.get("worth", 2)}" id="{b["id"]}">'
                 f'<div class="bfh"><span class="name">{e(X(b["title"]))}</span><span class="val">{e(X(b["value"]))}</span></div>'
                 f'<p class="bfw">{e(X(b["what"]))}</p>'
                 f'<p class="bfm"><b>{e(T("b_who"))}</b> {e(X(b["who_text"]))}</p>'
-                f'<p class="bfm"><b>{e(T("b_how"))}</b> {e(X(b["how"]))} <a href="{e(b["url"])}" target="_blank" rel="noopener">{e(T("b_official"))}</a></p></li>')
+                f'<p class="bfm"><b>{e(T("b_how"))}</b> {e(X(b["how"]))} <a href="{e(b["url"])}" target="_blank" rel="noopener">{e(T("b_official"))}</a>{guide(b)}</p></li>')
 
     secs = []
     for lv in order:
@@ -121,7 +123,7 @@ def render(lang, data, tr, h):
 <link rel="canonical" href="{canon}">{h["alternates"]("/benefits")}<meta name="theme-color" content="#000080">
 <meta property="og:title" content="{e(T("b_title"))}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-<style>{CSS}</style><link rel="stylesheet" href="/retro.css?v=4">
+<style>{CSS}</style><link rel="stylesheet" href="/retro.css?v=5">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 </head><body>
 {h["nav"](lang, "benefits", tr)}

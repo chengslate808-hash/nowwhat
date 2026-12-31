@@ -61,7 +61,7 @@ def render(lang, data, tr, h):
 <link rel="canonical" href="{canon}">{h["alternates"]("/work")}<meta name="theme-color" content="#000080">
 <meta property="og:title" content="{e(T("w_title"))}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website"><meta property="og:image" content="{BASE}/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-<style>{h["DIR_CSS"]}.jobs{{margin-top:5px;display:flex;flex-wrap:wrap;gap:4px}}.jobs .chip{{font-size:10px;padding:0 5px}}</style><link rel="stylesheet" href="/retro.css?v=4">
+<style>{h["DIR_CSS"]}.jobs{{margin-top:5px;display:flex;flex-wrap:wrap;gap:4px}}.jobs .chip{{font-size:10px;padding:0 5px}}</style><link rel="stylesheet" href="/retro.css?v=5">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 </head><body>
 {h["nav"](lang, "work", tr)}

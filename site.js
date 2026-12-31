@@ -138,7 +138,7 @@ function shell(lang, { title, desc, path, body, graph }) {
 <meta property="og:type" content="article"><meta property="og:site_name" content="nowwhat"><meta property="og:locale" content="${OG_LOCALE[lang]}"><meta property="og:image" content="${BASE}/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#000080"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="alternate" type="application/rss+xml" title="nowwhat" href="${BASE}${pre(lang)}/feed.xml">
-<style>${PAGE_CSS}</style><link rel="stylesheet" href="/retro.css?v=4">${ld(graph)}</head><body>
+<style>${PAGE_CSS}</style><link rel="stylesheet" href="/retro.css?v=5">${ld(graph)}</head><body>
 <header><a class="logo" dir="ltr" href="${pre(lang)}/">NowWhat</a><span class="mut"><a href="${pre(lang)}/">${esc(t("live"))} →</a></span>
 <nav class="langs">${LANGS.map((l) => `<a class="${l === lang ? "on" : ""}" lang="${l}" hreflang="${l}" href="${pre(l)}${path}">${LANG_NAME[l]}</a>`).join("")}</nav></header>
 ${body}
@@ -196,6 +196,7 @@ export function renderNotFound(lang) {
 }
 
 // ---------- sitemap + RSS ----------
+const NYC = ["free-museum-days", "idnyc", "culture-pass", "fair-fares", "senior-reduced-fare", "free-for-seniors", "rent-freeze", "heating-help-heap", "free-tax-prep", "back-rent-help", "cheap-gym-rec-centers", "3-k-pre-k", "2-k", "free-things-for-kids", "food-deals"]; // keep in step with data/nyc.json
 export function renderSitemap(days) {
   const urls = [];
   const add = (path, lastmod, freq, prio) => urls.push(`<url><loc>${BASE}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}<changefreq>${freq}</changefreq><priority>${prio}</priority>` +
@@ -204,6 +205,7 @@ export function renderSitemap(days) {
   for (const l of LANGS) add(pre(l) + "/", now, "always", "1.0");
   for (const l of LANGS) add(pre(l) + "/day/", now, "hourly", "0.7");
   for (const d of [...days].reverse()) for (const l of LANGS) add(`${pre(l)}/day/${d.d}`, d.at || d.d, "daily", "0.6");
+  for (const p of ["", ...NYC.map((x) => "/" + x)]) urls.push(`<url><loc>${BASE}/nyc${p}</loc><changefreq>${p === "/food-deals" ? "daily" : "weekly"}</changefreq><priority>0.8</priority></url>`);
   urls.push(`<url><loc>${BASE}/about</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>`);
   for (const l of LANGS) add(pre(l) + "/deals", now.slice(0, 10), "daily", "0.8");
   for (const l of LANGS) add(pre(l) + "/perks", null, "weekly", "0.6");

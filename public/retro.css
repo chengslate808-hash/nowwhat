@@ -97,3 +97,5 @@ details{border:1px solid #999!important;background:#fafafa;padding:6px 10px!impo
 .calbox .calbtns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}.calbox .btn{display:inline-block;color:#000!important}
 .dfind>h2{margin:0!important}.find .frow label{font-size:12px}
 @media(max-width:600px){.nav{margin-inline-start:0!important;gap:6px 14px!important}.frow>b:empty{display:none}}
+#tdy select{font:11px var(--sans)!important;color:#000!important;max-width:170px}
+#tdy label *{color:#000!important}

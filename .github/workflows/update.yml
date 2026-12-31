@@ -65,6 +65,7 @@ jobs:
           d=$(date -u +%Y-%m-%d)
           urls=""
           for p in "" /zh /es /hi /ar; do urls="$urls\"https://nowwhat.today$p/\",\"https://nowwhat.today$p/day/$d\","; done
+          for p in "" /free-museum-days /idnyc /culture-pass /fair-fares /senior-reduced-fare /free-for-seniors /rent-freeze /heating-help-heap /free-tax-prep /back-rent-help /cheap-gym-rec-centers /3-k-pre-k /2-k /free-things-for-kids /food-deals; do urls="$urls\"https://nowwhat.today/nyc$p\","; done
           curl -s -o /dev/null -w "IndexNow: %{http_code}\n" -X POST https://api.indexnow.org/IndexNow \
             -H "Content-Type: application/json; charset=utf-8" \
             -d "{\"host\":\"nowwhat.today\",\"key\":\"8900d1b28aca6f38d45560606ffa2b28\",\"keyLocation\":\"https://nowwhat.today/8900d1b28aca6f38d45560606ffa2b28.txt\",\"urlList\":[${urls%,}]}" || true

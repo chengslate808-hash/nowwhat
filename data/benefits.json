@@ -731,7 +731,14 @@
    "who_text": "Lower-income households.",
    "how": "Apply online (NYC: ACCESS HRA) or at your county office.",
    "url": "https://otda.ny.gov/programs/heap/",
-   "worth": 4
+   "worth": 4,
+   "dates": [
+    [
+     "2027-01-04",
+     "opens"
+    ]
+   ],
+   "guide": "heating-help-heap"
   },
   {
    "id": "ny-eap",
@@ -762,7 +769,13 @@
    "who_text": "Full-time New York students from families earning $125,000 or less.",
    "how": "Apply with HESC after the FAFSA and TAP.",
    "url": "https://hesc.ny.gov/find-aid/nys-grants-scholarships/excelsior-scholarship-program",
-   "worth": 5
+   "worth": 5,
+   "dates": [
+    [
+     "2027-01-28",
+     "closes"
+    ]
+   ]
   },
   {
    "id": "ny-tap",
@@ -821,11 +834,12 @@
    ],
    "title": "IDNYC",
    "value": "Free museum memberships",
-   "what": "A free city ID that gets you free one-year memberships at 35+ museums, zoos, gardens and concert halls.",
+   "what": "A free city ID that gets you free one-year memberships at about 30 museums, zoos, gardens and concert halls.",
    "who_text": "NYC residents 10 and older, regardless of immigration status.",
    "how": "Book an appointment and bring proof of identity and address.",
    "url": "https://www.nyc.gov/site/idnyc/benefits/museums-and-cultural-institutions.page",
-   "worth": 3
+   "worth": 3,
+   "guide": "idnyc"
   },
   {
    "id": "nyc-culturepass",
@@ -840,7 +854,8 @@
    "who_text": "NYC library cardholders 13+ (one pass per place per year).",
    "how": "Reserve at culturepass.nyc.",
    "url": "https://culturepass.nyc/",
-   "worth": 2
+   "worth": 2,
+   "guide": "culture-pass"
   },
   {
    "id": "nyc-coolculture",
@@ -870,7 +885,8 @@
    "who_text": "Everyone (some are for NY residents).",
    "how": "See the city’s list before you go.",
    "url": "https://www.nyc.gov/site/dcla/resources/free-and-suggested-admission.page",
-   "worth": 2
+   "worth": 2,
+   "guide": "free-museum-days"
   },
   {
    "id": "nyc-nmai",
@@ -904,7 +920,8 @@
    "who_text": "Free for 24 and under; $25/yr for 62+, veterans and people with disabilities; $100–$150/yr for adults.",
    "how": "Sign up at any rec center with photo ID.",
    "url": "https://www.nycgovparks.org/programs/recreation-centers/membership",
-   "worth": 3
+   "worth": 3,
+   "guide": "cheap-gym-rec-centers"
   },
   {
    "id": "nyc-pools",
@@ -1025,7 +1042,8 @@
    "who_text": "NYC residents 18–64 under the income limit, regardless of immigration status.",
    "how": "Apply online through ACCESS HRA.",
    "url": "https://www.nyc.gov/site/fairfares/index.page",
-   "worth": 4
+   "worth": 4,
+   "guide": "fair-fares"
   },
   {
    "id": "nyc-reducedfare",
@@ -1041,7 +1059,8 @@
    "who_text": "People 65+ and people with qualifying disabilities.",
    "how": "Apply with the MTA for a Reduced-Fare OMNY card.",
    "url": "https://www.mta.info/fares-tolls/subway-bus/reduced-fare",
-   "worth": 4
+   "worth": 4,
+   "guide": "senior-reduced-fare"
   },
   {
    "id": "nyc-studentomny",
@@ -1087,7 +1106,18 @@
    "who_text": "All NYC families, regardless of income or immigration status.",
    "how": "Apply through MySchools; the pre-K application runs Jan 13 – Feb 26, 2027.",
    "url": "https://www.schools.nyc.gov/enrollment/enroll-grade-by-grade/pre-k",
-   "worth": 5
+   "worth": 5,
+   "dates": [
+    [
+     "2027-01-13",
+     "opens"
+    ],
+    [
+     "2027-02-26",
+     "closes"
+    ]
+   ],
+   "guide": "3-k-pre-k"
   },
   {
    "id": "nyc-2k",
@@ -1103,7 +1133,18 @@
    "who_text": "NYC families with a child born in 2025 living in participating areas (all of the Bronx and Staten Island plus some other districts).",
    "how": "Apply through MySchools or a Family Welcome Center, Feb 11 – Mar 12, 2027; offers come out June 15, 2027.",
    "url": "https://www.schools.nyc.gov/enrollment/enroll-grade-by-grade/2-k",
-   "worth": 5
+   "worth": 5,
+   "dates": [
+    [
+     "2027-02-11",
+     "opens"
+    ],
+    [
+     "2027-03-12",
+     "closes"
+    ]
+   ],
+   "guide": "2-k"
   },
   {
    "id": "nyc-schoolfood",
@@ -1168,7 +1209,8 @@
    "who_text": "Filers who earned $102,000 or less in 2026 with children or dependents, or $71,000 or less without.",
    "how": "Find a site at nyc.gov/taxprep (2027 season starts in January).",
    "url": "https://www.nyc.gov/site/dca/talk-money/file-your-taxes.page",
-   "worth": 3
+   "worth": 3,
+   "guide": "free-tax-prep"
   },
   {
    "id": "nyc-eitc",
@@ -1216,7 +1258,8 @@
    "who_text": "Tenants 62+ (SCRIE) or with a disability (DRIE) in rent-regulated apartments with household income of $75,000 or less.",
    "how": "Apply with the city Department of Finance.",
    "url": "https://www.nyc.gov/site/rentfreeze/index.page",
-   "worth": 5
+   "worth": 5,
+   "guide": "rent-freeze"
   },
   {
    "id": "nyc-bigapple",
@@ -1261,7 +1304,8 @@
    "who_text": "Lower-income New Yorkers facing an emergency they can’t cover; most people repay some or all of it.",
    "how": "Apply through ACCESS HRA.",
    "url": "https://access.nyc.gov/programs/one-shot-deal",
-   "worth": 5
+   "worth": 5,
+   "guide": "back-rent-help"
   },
   {
    "id": "nyc-rtc",
@@ -1277,7 +1321,8 @@
    "who_text": "NYC tenants facing eviction.",
    "how": "Call 311 and ask for the Tenant Helpline.",
    "url": "https://www.nyc.gov/site/hra/help/legal-services-for-tenants.page",
-   "worth": 5
+   "worth": 5,
+   "guide": "back-rent-help"
   },
   {
    "id": "nyc-oac",
@@ -1292,7 +1337,8 @@
    "who_text": "New Yorkers 60+.",
    "how": "Find a center near you with NYC Aging.",
    "url": "https://www.nyc.gov/site/dfta/services/older-adult-center.page",
-   "worth": 4
+   "worth": 4,
+   "guide": "free-for-seniors"
   },
   {
    "id": "ca-benefitscal",
@@ -1479,7 +1525,13 @@
    "who_text": "Homeowners who are 62+, blind or have a disability, with at least 40% equity and household income of $57,002 or less.",
    "how": "Send the 2026-27 application to the State Controller by February 10, 2027.",
    "url": "https://www.sco.ca.gov/ardtax_prop_tax_postponement.html",
-   "worth": 4
+   "worth": 4,
+   "dates": [
+    [
+     "2027-02-10",
+     "closes"
+    ]
+   ]
   },
   {
    "id": "ca-pfl",
@@ -1607,7 +1659,13 @@
    "who_text": "California students with financial need and a qualifying GPA working on a first degree or certificate.",
    "how": "File the FAFSA or CA Dream Act Application by March 2 (Sept 2 for community college).",
    "url": "https://www.csac.ca.gov/cal-grants",
-   "worth": 5
+   "worth": 5,
+   "dates": [
+    [
+     "2027-03-02",
+     "closes"
+    ]
+   ]
   },
   {
    "id": "ca-mcs",

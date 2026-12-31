@@ -32,6 +32,10 @@ UI = {  # English page text; every other language is translated from this (place
     "d_where": "Where", "d_everywhere": "Everywhere in the US", "d_state": "State", "d_city": "City", "d_anycity": "Any city", "d_type": "Type",
     "g_today": "Ends today", "g_week": "Ends in the next 7 days", "g_local": "Local deals in major cities", "g_local_sub": "Weekly specials at restaurants in these cities. Pick your city above to see only yours.",
     "d_nolocal": "We don’t have local deals for {state} yet. The national deals below work in most states.", "d_nomatch": "Nothing matches those choices. Try fewer filters.",
+    # homepage "Today for you" box
+    "t_where": "Your city", "t_everywhere": "Anywhere in the US", "t_deals": "Food deals today", "t_dates": "Don’t miss", "t_money": "Worth claiming", "t_cards": "Your card credits",
+    "t_opens": "Opens {date}", "t_closes": "Closes {date}", "t_ends": "Ends {date}", "t_ends0": "Ends today", "t_good": "Good today", "t_left": "{amount} left to use by {date}", "t_alldone": "All used. Nice.",
+    "t_nocards": "Tap the cards you carry and we’ll show what’s about to expire.", "t_setup": "Pick my cards →", "t_more_deals": "All deals →", "t_more_ben": "All benefits →", "t_more_cards": "Open checklist →", "t_more_nyc": "NYC guides →",
     # calendar reminders (NowDeals + NowPerks)
     "cal_h": "Get calendar reminders", "cal_deals": "One reminder every Monday with the deals ending that week, plus your city’s specials if you picked one. It updates on its own.",
     "cal_perks": "A reminder one week before each deadline, listing every credit about to expire on the cards you picked.",
@@ -334,7 +338,7 @@ h1{{font:700 clamp(34px,6vw,52px)/1.05 var(--serif);letter-spacing:-.02em;margin
 .callout{{border:1px solid var(--line);padding:14px 16px;margin-top:30px;font-size:14px}}.callout b{{font-family:var(--serif);font-size:17px}}
 .empty{{color:var(--mut);padding:20px 0}}footer{{margin-top:36px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--mut);line-height:1.6}}
 @media(max-width:600px){{body{{padding:0 16px 32px}}.deal{{gap:10px}}.name{{font-size:17px}}.val{{font-size:18px}}}}
-</style><link rel="stylesheet" href="/retro.css?v=4">
+</style><link rel="stylesheet" href="/retro.css?v=5">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 </head><body>
 {nav(lang, "deals", tr)}
@@ -432,6 +436,22 @@ def cal_data(lang, perks, data, today, tr):
                             "local": T("ics_local"), "more": T("ics_more"), "ends": T("ics_ends")}}}
 
 
+def today_data(lang, data, bdata, today, tr):
+    """Homepage "Today for you" box: a few live deals, dates and benefits. The page picks what fits the visitor's city, on their device."""
+    import nyc_pages as NP
+    X, T = (lambda s: tr(lang, s)), (lambda k: tr(lang, UI[k]))
+    iso, lim = today.isoformat(), (today + timedelta(days=75)).isoformat()
+    food = [d for d in data["deals"] if d.get("kind") == "food" and not d.get("targeted") and (not d.get("ends") or d["ends"] >= iso)]
+    soon = sorted([d for d in food if d.get("ends") and not d.get("cities")], key=lambda d: d["ends"])[:12]
+    out = [{"t": X(d["title"]), "c": d["card"], "v": X(honest_value(d)), "u": d["source"], **({"e": d["ends"]} if d.get("ends") else {}), **({"ci": d["cities"], "d": NP.weekdays(d["title"])} if d.get("cities") else {})}
+           for d in soon + [d for d in food if d.get("cities")]]
+    link = lambda b: f"/nyc/{b['guide']}" if lang == "en" and b.get("guide") else b["url"]
+    dates = sorted([{"d": d, "k": k, "t": X(b["title"]), "l": b["level"], "u": link(b)} for b in bdata["benefits"] for d, k in b.get("dates") or [] if iso <= d <= lim], key=lambda x: x["d"])
+    ben = [{"t": X(b["title"]), "v": X(b["value"]), "l": b["level"], "u": link(b)} for b in bdata["benefits"] if "all" in b["who"] and "lowinc" not in b["who"] and b.get("worth", 2) >= 2 and b["cat"] != "help"]
+    cities = {k: [X(n), st, {"NY": "ny", "CA": "ca"}.get(st, "")] for k, (n, st) in CITIES.items() if k == "nyc" or any(k in (d.get("cities") or []) for d in food)}
+    return {"L": {k[2:]: T(k) for k in UI if k.startswith("t_")}, "cities": cities, "deals": out, "dates": dates, "ben": ben}
+
+
 def main():
     data = json.load(open(SRC))
     perks = json.load(open(os.path.join(ROOT, "data", "perks.json")))
@@ -455,15 +475,18 @@ def main():
     if bad:
         raise SystemExit(f"unknown city codes in deals.json: {bad} (add them to CITIES in render_deals.py)")
     tr = build_translations(strings)
-    H = dict(e=e, pre=pre, BASE=BASE, fmt=fmt, alternates=alternates, langs_nav=langs_nav, nav_news=UI["nav_news"], about=UI["about"], privacy=UI["privacy"], nav=nav, beacon=BEACON, DIR_CSS=BP.CSS)
+    H = dict(e=e, pre=pre, BASE=BASE, fmt=fmt, alternates=alternates, langs_nav=langs_nav, nav_news=UI["nav_news"], about=UI["about"], privacy=UI["privacy"], nav=nav, beacon=BEACON, DIR_CSS=BP.CSS, SECTIONS=SECTIONS, honest_value=honest_value)
+    import nyc_pages as NP
+    n_nyc = NP.render_all(NP.load(os.path.join(ROOT, "data", "nyc.json")), data["deals"], today, H, PUB)
     for lang in LANGS:
         open(out_path("deals", lang), "w").write(render_deals(lang, data, today, tr))
         open(out_path("perks", lang), "w").write(render_perks(lang, perks, data, today, tr))
         open(out_path("benefits", lang), "w").write(BP.render(lang, bdata, tr, H))
         open(out_path("work", lang), "w").write(WP.render(lang, wdata, tr, H))
+        json.dump(today_data(lang, data, bdata, today, tr), open(os.path.join(PUB, "i18n", f"today-{lang}.json"), "w"), ensure_ascii=False)
         json.dump(cal_data(lang, perks, data, today, tr), open(os.path.join(PUB, "i18n", f"cal-{lang}.json"), "w"), ensure_ascii=False)
     n = sum(1 for d in data.get("deals", []) if live(d) and d.get("kind") in ("food", "anyone"))
-    print(f"deals page: {n} deals, {sum(1 for b in data.get('bonuses', []) if live(b))} bonuses · perks page: {len(perks['CARDS'])} cards, {len(perks['CREDITS'])} credits · benefits page: {len(bdata['benefits'])} benefits · work page: {len(wdata['tools'])} tools · {len(LANGS)} languages")
+    print(f"deals page: {n} deals, {sum(1 for b in data.get('bonuses', []) if live(b))} bonuses · perks page: {len(perks['CARDS'])} cards, {len(perks['CREDITS'])} credits · benefits page: {len(bdata['benefits'])} benefits · work page: {len(wdata['tools'])} tools · {n_nyc} NYC guides · {len(LANGS)} languages")
 
 
 if __name__ == "__main__":

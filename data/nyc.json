@@ -1,0 +1,1888 @@
+{
+ "checked": "2026-12-31",
+ "pages": [
+  {
+   "slug": "free-museum-days",
+   "nav": "Free museum days",
+   "title": "Free Museum Days in NYC: Every Day of the Week",
+   "h1": "Free museum days in NYC, day by day",
+   "desc": "Which NYC museums are free today? A day-by-day list with hours: MoMA, Whitney, Guggenheim, Frick, Bronx Zoo and more, plus the ones that are always free or pay-what-you-wish.",
+   "answer": "There is a free or pay-what-you-wish museum in New York every day of the week. Friday evening is the best night: MoMA (NY State residents), the Whitney, the Morgan and the New York Historical all open their doors.",
+   "facts": [],
+   "sections": [
+    {
+     "h": "Free hours by day",
+     "body": [
+      {
+       "days": [
+        [
+         "Monday",
+         [
+          "9/11 Museum, 5:30–7 PM",
+          "Museum at Eldridge Street, pay what you wish"
+         ]
+        ],
+        [
+         "Tuesday",
+         [
+          "Guggenheim, 4–5:30 PM, pay what you wish (book ahead)"
+         ]
+        ],
+        [
+         "Wednesday",
+         [
+          "Bronx Zoo, limited free tickets (reserve ahead)",
+          "New York Botanical Garden grounds, all day for NYC residents, 10–11 AM for everyone else",
+          "Frick Collection, 1:30–5:30 PM, pay what you wish",
+          "Museum of the City of New York",
+          "New York Aquarium, after 3 PM (reserve ahead)",
+          "Staten Island Zoo, after 2 PM"
+         ]
+        ],
+        [
+         "Thursday",
+         [
+          "Brooklyn Children’s Museum, after 2 PM",
+          "Museum of the Moving Image, 2–6 PM",
+          "Museum of Jewish Heritage, 4–8 PM (reserve ahead)",
+          "Wave Hill",
+          "China Institute Gallery, 5–8 PM"
+         ]
+        ],
+        [
+         "Friday",
+         [
+          "MoMA, 5:30–8:30 PM, NY State residents (reserve ahead)",
+          "Whitney, 5–10 PM",
+          "Morgan Library, 5–8 PM (reserve ahead)",
+          "New York Historical, 5–8 PM, pay what you wish",
+          "New York Hall of Science, 2–5 PM",
+          "Asia Society",
+          "China Institute Gallery, 5–8 PM",
+          "Museum at Eldridge Street, pay what you wish"
+         ]
+        ],
+        [
+         "Saturday",
+         [
+          "The Jewish Museum"
+         ]
+        ],
+        [
+         "Sunday",
+         [
+          "Studio Museum in Harlem",
+          "Guggenheim, 4–5:30 PM, pay what you wish (book ahead)"
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Once a month",
+     "body": [
+      {
+       "ul": [
+        "**First Friday:** Neue Galerie (5–8 PM), Noguchi Museum, Japan Society Gallery (5–7 PM)",
+        "**Second Sunday:** Whitney",
+        "**Third Thursday:** The Jewish Museum (5–8 PM)",
+        "**Third Sunday:** Poster House"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Every day",
+     "body": [
+      {
+       "ul": [
+        "Cooper Hewitt, pay what you wish 5–6 PM daily",
+        "Queens Botanical Garden, free December 16 through March",
+        "Brooklyn Botanic Garden, pay what you wish on winter weekdays (December–February)"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Always free, no trick",
+     "body": [
+      {
+       "p": "These never charge general admission:"
+      },
+      {
+       "ul": [
+        "National Museum of the American Indian",
+        "American Folk Art Museum",
+        "The Museum at FIT",
+        "MoMA PS1",
+        "Bronx Museum",
+        "SculptureCenter and Socrates Sculpture Park",
+        "The Drawing Center",
+        "Federal Hall and the African Burial Ground National Monument",
+        "Snug Harbor on Staten Island"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Pay what you wish if you live here",
+     "body": [
+      {
+       "ul": [
+        "**The Met and the Cloisters:** New York State residents, and students from NY, NJ and CT, choose what to pay (at least 1 cent)",
+        "**American Museum of Natural History:** New York State residents with ID, for up to four general admission tickets",
+        "**Brooklyn Museum:** pay what you can, bought in person",
+        "**Museum of Chinese in America** and **Museum of the City of New York:** NYC residents"
+       ]
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Are free hours the same on holidays?",
+     "Not always. Museums often close or change hours around Thanksgiving, Christmas and New Year’s, so check the museum’s own page before you go."
+    ],
+    [
+     "Do I need proof that I live in New York?",
+     "For resident deals, yes. Bring a state ID, driver license or IDNYC. The Met, MoMA Fridays and the Natural History museum all limit the deal to residents."
+    ],
+    [
+     "Are special exhibitions included?",
+     "Usually not. Ticketed exhibitions often cost extra even during free hours, so check the museum’s own page first."
+    ],
+    [
+     "Is there a way to go free any day?",
+     "Yes. A library card gets you [Culture Pass](/nyc/culture-pass) tickets, and [IDNYC](/nyc/idnyc) gets you free one-year memberships at about 30 places."
+    ]
+   ],
+   "sources": [
+    [
+     "NYC Cultural Affairs: free and suggested admission",
+     "https://www.nyc.gov/site/dcla/resources/free-and-suggested-admission.page"
+    ]
+   ],
+   "related": [
+    "culture-pass",
+    "idnyc",
+    "free-things-for-kids"
+   ],
+   "cat": "Free fun"
+  },
+  {
+   "slug": "idnyc",
+   "nav": "IDNYC",
+   "title": "How to Get IDNYC: Free ID Card and Museum Memberships",
+   "h1": "How to get IDNYC (and the free museum memberships)",
+   "desc": "IDNYC is free for every New Yorker 10 and older. Which documents you need, where to walk in without an appointment, and the museums that give cardholders a free year.",
+   "answer": "IDNYC is a free city photo ID for anyone 10 or older who lives in NYC, whatever their immigration status. Bring documents worth 3 points for identity and 1 point for your address. The card arrives by mail in 10–14 business days.",
+   "facts": [
+    [
+     "Cost",
+     "Free"
+    ],
+    [
+     "Who",
+     "NYC residents 10 and older"
+    ],
+    [
+     "Wait",
+     "10–14 business days by mail"
+    ],
+    [
+     "Help",
+     "311"
+    ]
+   ],
+   "sections": [
+    {
+     "h": "How to apply",
+     "body": [
+      {
+       "ol": [
+        "Check your papers with the city’s Document Calculator. You need 3 points of identity and 1 point of residency.",
+        "Go to a walk-in site on its day, or book an appointment. New slots come out every Friday for the following week.",
+        "Hand in the form and your documents and have your photo taken. You get your originals back right away.",
+        "Wait for the card in the mail."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Walk in without an appointment",
+     "body": [
+      {
+       "table": {
+        "head": [
+         "Day",
+         "Place"
+        ],
+        "rows": [
+         [
+          "Monday",
+          "Staten Island, 201 Bay Street, 2nd floor"
+         ],
+         [
+          "Tuesday",
+          "East New York, 2400 Fulton Street, 5th floor"
+         ],
+         [
+          "Wednesday",
+          "Bronx, 1910 Monterey Avenue"
+         ],
+         [
+          "Thursday",
+          "Union Square, 109 East 16th Street, 1st floor"
+         ],
+         [
+          "Friday",
+          "Queens Public Library at Central, 89-11 Merrick Boulevard"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "It’s first come, first served, so go early. Everywhere else needs an appointment."
+      }
+     ]
+    },
+    {
+     "h": "Free one-year memberships",
+     "body": [
+      {
+       "p": "Show a valid card at the museum. It doesn’t matter how long you’ve had it. The list includes:"
+      },
+      {
+       "ul": [
+        "Metropolitan Museum of Art, MoMA and MoMA PS1",
+        "American Museum of Natural History",
+        "Bronx Zoo, Central Park Zoo, Queens Zoo, Prospect Park Zoo and the New York Aquarium",
+        "Brooklyn Children’s Museum and Staten Island Children’s Museum",
+        "Queens Museum, El Museo del Barrio and the Museum of the City of New York",
+        "Carnegie Hall, Lincoln Center, New York City Ballet, BAM and the Public Theater"
+       ]
+      },
+      {
+       "p": "Some places offer discounted tickets instead of a membership."
+      }
+     ]
+    },
+    {
+     "h": "The catch",
+     "body": [
+      {
+       "p": "If you’ve had a membership at a museum in the past five years, free or paid, you can’t get a free one there."
+      }
+     ]
+    },
+    {
+     "h": "Other things it’s good for",
+     "body": [
+      {
+       "ul": [
+        "10% off adult [rec center memberships](/nyc/cheap-gym-rec-centers)",
+        "Opening an account at certain banks",
+        "Checking out library books",
+        "Showing ID for benefits, schools and city hospitals"
+       ]
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is IDNYC the same as a state ID or REAL ID?",
+     "No. For a driver license, non-driver ID or REAL ID, go to the New York State DMV."
+    ],
+    [
+     "Does it ask about immigration status?",
+     "No. The city says anyone living in NYC who is 10 or older can apply regardless of immigration status."
+    ],
+    [
+     "Can I apply online?",
+     "You can book the appointment online, but you have to go in person once with your documents."
+    ]
+   ],
+   "sources": [
+    [
+     "IDNYC: how to apply",
+     "https://www.nyc.gov/site/idnyc/card/how-to-apply.page"
+    ],
+    [
+     "IDNYC: museum benefits",
+     "https://www.nyc.gov/site/idnyc/benefits/museums-and-cultural-institutions.page"
+    ],
+    [
+     "ACCESS NYC: IDNYC",
+     "https://access.nyc.gov/programs/idnyc/"
+    ]
+   ],
+   "related": [
+    "free-museum-days",
+    "culture-pass",
+    "cheap-gym-rec-centers"
+   ],
+   "cat": "Free fun"
+  },
+  {
+   "slug": "culture-pass",
+   "nav": "Culture Pass",
+   "title": "Culture Pass NYC: Free Museum Tickets With a Library Card",
+   "h1": "Culture Pass: free museum tickets with your library card",
+   "desc": "How to use a New York, Brooklyn or Queens library card to reserve free tickets to 100+ museums and gardens, including MoMA, the Guggenheim and the Intrepid.",
+   "answer": "If you’re 13 or older and have a New York, Brooklyn or Queens public library card, you can reserve free passes to more than 100 museums, gardens and theaters at culturepass.nyc.",
+   "facts": [
+    [
+     "Cost",
+     "Free"
+    ],
+    [
+     "Who",
+     "Library cardholders 13 and older"
+    ],
+    [
+     "Where",
+     "culturepass.nyc"
+    ]
+   ],
+   "sections": [
+    {
+     "h": "How it works",
+     "body": [
+      {
+       "ol": [
+        "Go to [culturepass.nyc](https://culturepass.nyc/) and choose your library system.",
+        "Log in with your library card number and PIN.",
+        "Browse by date or by place and reserve a pass.",
+        "Bring the pass on the day you booked."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Places you can go",
+     "body": [
+      {
+       "ul": [
+        "Museum of Modern Art, the Met and the Guggenheim",
+        "Intrepid Museum",
+        "The New York Historical and the Museum of the City of New York",
+        "Museum of the Moving Image",
+        "Brooklyn Botanic Garden",
+        "Children’s Museum of Manhattan and Bronx Children’s Museum",
+        "Cooper Hewitt",
+        "Film Forum and the New Victory Theater"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "No library card yet?",
+     "body": [
+      {
+       "p": "It’s free if you live in New York State, or work or go to school in New York City. Bronx, Manhattan and Staten Island use the New York Public Library. Brooklyn and Queens each have their own."
+      }
+     ]
+    },
+    {
+     "h": "Tips",
+     "body": [
+      {
+       "ul": [
+        "You get one pass per place per year, so save big names for a day you’ll really go.",
+        "Popular places run out. Look at weekdays first.",
+        "If the date you want is gone, check whether that museum has a [free day](/nyc/free-museum-days)."
+       ]
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Can I bring my family?",
+     "It depends on the place. Each pass says how many people it covers when you reserve."
+    ],
+    [
+     "Is Culture Pass the same as Cool Culture?",
+     "No. Cool Culture is a family pass you get through certain early-childhood programs. Culture Pass only needs a library card."
+    ]
+   ],
+   "sources": [
+    [
+     "Culture Pass",
+     "https://culturepass.nyc/"
+    ],
+    [
+     "NYC Cultural Affairs: free and suggested admission",
+     "https://www.nyc.gov/site/dcla/resources/free-and-suggested-admission.page"
+    ]
+   ],
+   "related": [
+    "free-museum-days",
+    "idnyc",
+    "free-things-for-kids"
+   ],
+   "cat": "Free fun"
+  },
+  {
+   "slug": "fair-fares",
+   "nav": "Fair Fares",
+   "title": "Fair Fares NYC: Who Qualifies for Half-Price Subway and Bus",
+   "h1": "Fair Fares: half-price subway and bus rides",
+   "desc": "Fair Fares NYC gives 50% off subway and bus rides. The income limit went up on November 30, 2026: see the new limits and how to apply.",
+   "answer": "Fair Fares takes 50% off subway and eligible bus rides for lower-income New Yorkers ages 18 to 64. Since November 30, 2026, one person can earn up to $31,920 a year and a family of four up to $66,000.",
+   "facts": [
+    [
+     "You save",
+     "50%"
+    ],
+    [
+     "Ages",
+     "18–64"
+    ],
+    [
+     "1 person",
+     "Up to $31,920/yr"
+    ],
+    [
+     "Family of 4",
+     "Up to $66,000/yr"
+    ]
+   ],
+   "sections": [
+    {
+     "h": "Who qualifies",
+     "body": [
+      {
+       "ul": [
+        "You live in New York City",
+        "You’re 18 to 64 (65+ gets the [senior fare](/nyc/senior-reduced-fare) instead)",
+        "Your household income is at or below 200% of the federal poverty level",
+        "You don’t already get full carfare or another reduced fare through the city"
+       ]
+      },
+      {
+       "p": "Immigration status doesn’t matter."
+      }
+     ]
+    },
+    {
+     "h": "Income limits",
+     "body": [
+      {
+       "table": {
+        "head": [
+         "People in household",
+         "Yearly income"
+        ],
+        "rows": [
+         [
+          "1",
+          "$31,920"
+         ],
+         [
+          "2",
+          "$43,280"
+         ],
+         [
+          "4",
+          "$66,000"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "The old limit was 150% of the poverty level. If you were turned down before, apply again."
+      }
+     ]
+    },
+    {
+     "h": "What it covers",
+     "body": [
+      {
+       "ul": [
+        "Subway and eligible buses",
+        "Staten Island Railway",
+        "Roosevelt Island Tram",
+        "Hudson Rail Link",
+        "Access-A-Ride, once the two accounts are linked"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "How to apply",
+     "body": [
+      {
+       "ol": [
+        "Check your eligibility on the [Fair Fares site](https://www.nyc.gov/site/fairfares/index.page).",
+        "Apply through ACCESS HRA.",
+        "Upload any documents it asks for in the ACCESS HRA phone app."
+       ]
+      },
+      {
+       "p": "Need help? Call 311."
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Do I have to be on SNAP or other benefits?",
+     "No. It’s based on your income and household size."
+    ],
+    [
+     "Does it work with OMNY?",
+     "Yes. The discount works with OMNY."
+    ],
+    [
+     "What if I’m 65 or older?",
+     "You get half fare at any income through the [MTA’s reduced fare](/nyc/senior-reduced-fare)."
+    ]
+   ],
+   "sources": [
+    [
+     "Fair Fares NYC",
+     "https://www.nyc.gov/site/fairfares/index.page"
+    ],
+    [
+     "CBS New York on the November 2026 expansion",
+     "https://cbsnews.com/newyork/news/fair-fares-nyc-expanding"
+    ],
+    [
+     "Income limits: NYC In Focus",
+     "https://nycinfocus.com/2026/12/02/fair-fares-nyc-eligibility-expansion-november-30-2026"
+    ]
+   ],
+   "related": [
+    "senior-reduced-fare",
+    "heating-help-heap",
+    "back-rent-help"
+   ],
+   "cat": "Getting around"
+  },
+  {
+   "slug": "senior-reduced-fare",
+   "nav": "Senior half fare",
+   "title": "NYC Senior MetroCard and OMNY: How to Get Half Fare",
+   "h1": "Half-price subway and bus for seniors and people with disabilities",
+   "desc": "Anyone 65 or older rides the NYC subway and local buses for $1.50. How to get a Reduced-Fare OMNY card the same day, and what to bring.",
+   "answer": "If you’re 65 or older, or have a qualifying disability, you pay $1.50 instead of $3 on the subway and local buses. There’s no income test. Seniors can sign up in person and leave with the card the same day.",
+   "facts": [
+    [
+     "Subway and local bus",
+     "$1.50"
+    ],
+    [
+     "Express bus",
+     "$3.60 (not at rush hour)"
+    ],
+    [
+     "Who",
+     "65+ or qualifying disability"
+    ],
+    [
+     "Income limit",
+     "None"
+    ]
+   ],
+   "sections": [
+    {
+     "h": "Fastest way: go in person",
+     "body": [
+      {
+       "ol": [
+        "Bring ID that proves your age: a driver license, passport, state ID or IDNYC. A birth certificate or Medicare card works too, with a photo ID.",
+        "Go to a Customer Service Center at a subway station (open 24/7), or 3 Stone Street in Lower Manhattan on weekdays.",
+        "Seniors usually walk out with a Reduced-Fare OMNY card."
+       ]
+      },
+      {
+       "p": "Staff can take your photo for free."
+      }
+     ]
+    },
+    {
+     "h": "Or apply by mail",
+     "body": [
+      {
+       "p": "Print the form, add a 2 by 1.5 inch photo and a copy of your ID, and mail it to MTA New York City Transit, Attn: Reduced Fare Program, 130 Livingston St, Brooklyn, NY 11201-9625. The MTA says mail can take up to three months."
+      }
+     ]
+    },
+    {
+     "h": "If you have a disability",
+     "body": [
+      {
+       "p": "You qualify with, for example, Medicare for a reason other than age, blindness, hearing loss, or a mobility or cognitive disability. Bring proof. The list of accepted papers is on page 5 of the MTA’s disability form."
+      }
+     ]
+    },
+    {
+     "h": "Extra savings",
+     "body": [
+      {
+       "ul": [
+        "After 12 paid rides in seven days, the rest of that week is free",
+        "Up to 50% off the peak one-way fare on the LIRR and Metro-North"
+       ]
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Can I apply online?",
+     "Not right now. The MTA says to go in person or use mail."
+    ],
+    [
+     "When does the express bus discount not apply?",
+     "On weekdays from 6 to 10 AM and 3 to 7 PM."
+    ],
+    [
+     "I’m under 65. Is there anything for me?",
+     "If your income is limited, look at [Fair Fares](/nyc/fair-fares)."
+    ]
+   ],
+   "sources": [
+    [
+     "MTA: Reduced-Fare program",
+     "https://www.mta.info/fares-tolls/subway-bus/reduced-fare"
+    ]
+   ],
+   "related": [
+    "free-for-seniors",
+    "rent-freeze",
+    "fair-fares"
+   ],
+   "cat": "Getting around"
+  },
+  {
+   "slug": "free-for-seniors",
+   "nav": "Free for seniors",
+   "title": "Free Things for Seniors in NYC: Benefits by Age",
+   "h1": "Free and cheap things for seniors in NYC",
+   "desc": "What New Yorkers get at 60, 62 and 65: free meals and classes, frozen rent, half fares, $25 gyms, free state parks and help with prescriptions.",
+   "answer": "A lot starts at 60. New Yorkers get free meals and classes at 60, a possible rent freeze, $25-a-year gyms and free state parks at 62, and half-price transit and drug help at 65.",
+   "facts": [],
+   "sections": [
+    {
+     "h": "What you get at each age",
+     "body": [
+      {
+       "table": {
+        "head": [
+         "Age",
+         "What",
+         "Cost"
+        ],
+        "rows": [
+         [
+          "60+",
+          "Older Adult Centers: meals, classes, trips",
+          "Free"
+         ],
+         [
+          "62+",
+          "[Rent Freeze](/nyc/rent-freeze) if rent-regulated and income is $75,000 or less",
+          "Free"
+         ],
+         [
+          "62+",
+          "[City rec centers](/nyc/cheap-gym-rec-centers): gyms, pools, classes",
+          "$25 a year"
+         ],
+         [
+          "62+",
+          "State parks on weekdays (Golden Park Program)",
+          "Free entry by car"
+         ],
+         [
+          "65+",
+          "[Subway and bus](/nyc/senior-reduced-fare)",
+          "Half price"
+         ],
+         [
+          "65+",
+          "EPIC help with prescriptions",
+          "Depends on income"
+         ],
+         [
+          "65+",
+          "Enhanced STAR for homeowners",
+          "School tax savings"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Older Adult Centers",
+     "body": [
+      {
+       "p": "The city runs more than 300 centers and sites. Membership is free for anyone 60 or older. You’ll find healthy meals, tai chi, dance, computer classes, bingo and day trips. Staff can also help you sign up for benefits. Call Aging Connect at 212-244-6469 to find one near you."
+      }
+     ]
+    },
+    {
+     "h": "Money help worth checking",
+     "body": [
+      {
+       "ul": [
+        "**[HEAP](/nyc/heating-help-heap):** help with heating bills, with extra for homes with someone 60 or older",
+        "**EPIC:** helps after Medicare Part D for people 65+ with income up to $75,000 (single) or $100,000 (married)",
+        "**[Free tax prep](/nyc/free-tax-prep):** IRS-certified volunteers do your return"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Free fun",
+     "body": [
+      {
+       "ul": [
+        "[Free museum days](/nyc/free-museum-days)",
+        "[IDNYC](/nyc/idnyc) museum memberships",
+        "Staten Island Ferry, always free",
+        "Shape Up NYC fitness classes"
+       ]
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Do I have to be a citizen?",
+     "Not for many of these. IDNYC and Older Adult Centers are open to New Yorkers generally. HEAP and some others do ask about status."
+    ],
+    [
+     "What should I do first?",
+     "If you rent a regulated apartment, check the Rent Freeze first. It can be worth the most over time."
+    ]
+   ],
+   "sources": [
+    [
+     "NYC Aging: Older Adult Centers",
+     "https://www.nyc.gov/site/dfta/services/older-adult-center.page"
+    ],
+    [
+     "NYC Parks: rec center prices",
+     "https://www.nycgovparks.org/programs/recreation-centers/membership"
+    ],
+    [
+     "NY State Parks passes",
+     "https://parks.ny.gov/visit/passes"
+    ],
+    [
+     "EPIC",
+     "https://www.health.ny.gov/health_care/epic/"
+    ]
+   ],
+   "related": [
+    "rent-freeze",
+    "senior-reduced-fare",
+    "heating-help-heap"
+   ],
+   "cat": "Money and bills"
+  },
+  {
+   "slug": "rent-freeze",
+   "nav": "Rent Freeze",
+   "title": "NYC Rent Freeze (SCRIE and DRIE): New $75,000 Income Limit",
+   "h1": "NYC Rent Freeze: who qualifies for SCRIE and DRIE",
+   "desc": "The income limit for the NYC Rent Freeze rose from $50,000 to $75,000. Check the four rules, see how your frozen rent is set, and learn how to apply.",
+   "answer": "If you’re 62 or older, or have a disability, live in a rent-regulated apartment, and your household earns $75,000 or less, the city can freeze your rent. You must also spend more than a third of your income on rent.",
+   "facts": [
+    [
+     "Income limit",
+     "$75,000 (was $50,000)"
+    ],
+    [
+     "Age",
+     "62+, or 18+ with a disability"
+    ],
+    [
+     "Rent test",
+     "More than 1/3 of income"
+    ],
+    [
+     "Apply",
+     "nyc.gov/nyctap"
+    ]
+   ],
+   "sections": [
+    {
+     "h": "The four rules",
+     "body": [
+      {
+       "ul": [
+        "**Age or disability:** 62 or older for SCRIE. For DRIE, 18 or older and awarded SSI, SSDI, a VA disability pension or compensation, or disability-related Medicaid after having SSI or SSDI",
+        "**Income:** everyone in the home together earns $75,000 or less",
+        "**Rent:** more than one-third of your monthly income",
+        "**Home:** you’re named on the lease of a rent-controlled, rent-stabilized or other regulated apartment"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Is your rent high enough?",
+     "body": [
+      {
+       "p": "Your monthly rent has to be more than this:"
+      },
+      {
+       "table": {
+        "head": [
+         "Yearly income",
+         "Rent must be over"
+        ],
+        "rows": [
+         [
+          "$15,000",
+          "$417"
+         ],
+         [
+          "$30,000",
+          "$833"
+         ],
+         [
+          "$50,000",
+          "$1,389"
+         ],
+         [
+          "$65,000",
+          "$1,806"
+         ],
+         [
+          "$75,000",
+          "$2,083"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "How the frozen rent is set",
+     "body": [
+      {
+       "p": "The city freezes you at your previous rent or at one-third of your monthly income, whichever is higher. Your landlord gets a property tax credit for the difference. As long as you renew and still qualify, it can stay frozen for years."
+      }
+     ]
+    },
+    {
+     "h": "How to apply",
+     "body": [
+      {
+       "ol": [
+        "Gather proof of age or disability, income for everyone at home, and your current and prior leases.",
+        "Apply online at nyc.gov/nyctap, or mail the form.",
+        "Renew when the city tells you to, or the freeze ends."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Turned down before?",
+     "body": [
+      {
+       "p": "If you applied after July 1, 2026 and were denied for income, the city says it will look at your application again under the new limit. The same goes for renewals denied when a benefit ended June 30, 2026."
+      }
+     ]
+    },
+    {
+     "h": "Who can’t get it",
+     "body": [
+      {
+       "ul": [
+        "NYCHA public housing",
+        "Apartments paid partly or fully by a Section 8 voucher",
+        "Unregulated apartments and sublets"
+       ]
+      },
+      {
+       "p": "Mitchell-Lama and HDFC seniors apply for SCRIE through HPD instead."
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "How do I know if my apartment is rent-stabilized?",
+     "Check your lease, or ask New York State Homes and Community Renewal for your rent history."
+    ],
+    [
+     "Does my landlord lose money?",
+     "No. The city covers the difference with a property tax credit."
+    ]
+   ],
+   "sources": [
+    [
+     "NYC Rent Freeze: am I eligible?",
+     "https://www.nyc.gov/site/rentfreeze/qualifications/qualifications.page"
+    ],
+    [
+     "NYC Rent Freeze Program",
+     "https://www.nyc.gov/site/rentfreeze/index.page"
+    ]
+   ],
+   "related": [
+    "free-for-seniors",
+    "back-rent-help",
+    "heating-help-heap"
+   ],
+   "cat": "Money and bills"
+  },
+  {
+   "slug": "heating-help-heap",
+   "nav": "HEAP heating help",
+   "title": "HEAP NYC 2026-2027: Income Limits, Amounts and Dates",
+   "h1": "HEAP: help paying for heat this winter",
+   "desc": "HEAP pays part of your heating bill. 2026–27 income limits, how much you can get, when emergency help opens, and how to apply in New York City.",
+   "answer": "HEAP is open now. A single person earning up to $3,563 a month, or a family of four up to $6,852, can get help with heating. Emergency HEAP opens January 4, 2027.",
+   "facts": [
+    [
+     "Regular HEAP",
+     "Open now"
+    ],
+    [
+     "Emergency HEAP",
+     "Opens Jan 4, 2027"
+    ],
+    [
+     "Pays",
+     "$21 to $990, plus add-ons"
+    ],
+    [
+     "Phone",
+     "718-557-1399"
+    ]
+   ],
+   "sections": [
+    {
+     "h": "Income limits",
+     "body": [
+      {
+       "p": "Before taxes, for the whole household, per month:"
+      },
+      {
+       "table": {
+        "head": [
+         "People",
+         "Monthly limit"
+        ],
+        "rows": [
+         [
+          "1",
+          "$3,563"
+         ],
+         [
+          "2",
+          "$4,659"
+         ],
+         [
+          "3",
+          "$5,756"
+         ],
+         [
+          "4",
+          "$6,852"
+         ],
+         [
+          "5",
+          "$7,948"
+         ],
+         [
+          "6",
+          "$9,045"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "You also qualify if you get SNAP, Temporary Assistance or Code A SSI. Someone in the home must be a citizen or qualified non-citizen."
+      }
+     ]
+    },
+    {
+     "h": "How much you get",
+     "body": [
+      {
+       "table": {
+        "head": [
+         "How you pay for heat",
+         "Regular benefit"
+        ],
+        "rows": [
+         [
+          "Gas or electric bill in your name",
+          "$400 and up"
+         ],
+         [
+          "Oil, kerosene or propane",
+          "$990 and up"
+         ],
+         [
+          "Wood, pellets or coal",
+          "$700 and up"
+         ],
+         [
+          "Heat included in your rent",
+          "$45 or $50"
+         ],
+         [
+          "Heat included, subsidized housing",
+          "$21"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "If you pay for heat directly, add $61 for the lowest incomes and $35 if someone is 60 or older, under 6, or disabled. The money goes straight to your utility."
+      }
+     ]
+    },
+    {
+     "h": "If your heat is off or about to be",
+     "body": [
+      {
+       "p": "Emergency HEAP opens January 4, 2027. It covers a shut-off, a shut-off notice, or nearly empty fuel. It pays $185 to $990 depending on your heat. The bill must be in your name, and your savings must be under $2,500 ($3,750 if someone is 60 or older or under 6)."
+      }
+     ]
+    },
+    {
+     "h": "How to apply in NYC",
+     "body": [
+      {
+       "ul": [
+        "**Online:** ACCESS HRA",
+        "**Mail:** HEAP, P.O. Box 1401, Church Street Station, New York, NY 10008",
+        "**Emergency:** call or visit your HEAP office",
+        "**Help:** 718-557-1399 or 311"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Homeowners",
+     "body": [
+      {
+       "p": "HEAP can also pay up to $4,000 to repair or $8,000 to replace a furnace or boiler, and up to $500 for a tune-up. Get approval before any work starts."
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Can renters get HEAP?",
+     "Yes, even when heat is included in the rent. The payment is smaller."
+    ],
+    [
+     "Can I get it more than once?",
+     "You get one regular benefit a year. Emergency help is separate."
+    ],
+    [
+     "What about lower bills all year?",
+     "Ask your utility about the Energy Affordability Program, a monthly discount that grew in 2026."
+    ]
+   ],
+   "sources": [
+    [
+     "New York State OTDA: HEAP",
+     "https://otda.ny.gov/programs/heap/"
+    ],
+    [
+     "ACCESS NYC: HEAP",
+     "https://access.nyc.gov/programs/home-energy-assistance-program-heap/"
+    ],
+    [
+     "2026–27 income limits (NYSEG)",
+     "https://nyseg.com/account/waystopay/helpwithbill/home-energy-assistance-program"
+    ]
+   ],
+   "related": [
+    "back-rent-help",
+    "fair-fares",
+    "free-for-seniors"
+   ],
+   "cat": "Money and bills"
+  },
+  {
+   "slug": "free-tax-prep",
+   "nav": "Free tax prep",
+   "title": "Free Tax Prep NYC 2027: Income Limits and Locations",
+   "h1": "Free tax prep in NYC",
+   "desc": "NYC Free Tax Prep opens in January 2027 at 100+ sites. If you earned $102,000 or less with kids, or $71,000 or less without, an IRS-certified preparer files for you at no cost.",
+   "answer": "If you earned $102,000 or less in 2026 with children or dependents, or $71,000 or less without, IRS-certified volunteers will file your taxes for free. More than 100 sites open across the five boroughs in January 2027.",
+   "facts": [
+    [
+     "Cost",
+     "Free"
+    ],
+    [
+     "With dependents",
+     "Up to $102,000"
+    ],
+    [
+     "Without",
+     "Up to $71,000"
+    ],
+    [
+     "Opens",
+     "January 2027"
+    ]
+   ],
+   "sections": [
+    {
+     "h": "How to use it",
+     "body": [
+      {
+       "ol": [
+        "Find a site on the city’s [tax prep page](https://www.nyc.gov/site/dca/talk-money/file-your-taxes.page), or call 311.",
+        "Gather your papers.",
+        "File in person or use one of the free online options the city lists."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "What to bring",
+     "body": [
+      {
+       "p": "The city has a full checklist. The basics:"
+      },
+      {
+       "ul": [
+        "Photo ID",
+        "Social Security cards or ITIN letters for everyone on the return",
+        "W-2s, 1099s and other income forms",
+        "Last year’s return if you have it",
+        "Bank account and routing number for direct deposit"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Credits to ask about",
+     "body": [
+      {
+       "ul": [
+        "**Earned Income Tax Credit:** federal, state and city versions stack",
+        "**Empire State Child Credit:** up to $1,000 per child under 4 and $500 per child 4 to 16 for 2026",
+        "**Federal Child Tax Credit**"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Self-employed?",
+     "body": [
+      {
+       "p": "Freelancers and gig workers can get free one-on-one help and workshops all year, including with quarterly payments."
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is this safe?",
+     "The volunteers are IRS-certified through the VITA and TCE programs. You never pay a fee or give up part of your refund."
+    ],
+    [
+     "I earn too much. Is anything free?",
+     "Look at IRS Free File on irs.gov, which has its own income limit."
+    ]
+   ],
+   "sources": [
+    [
+     "NYC Free Tax Prep",
+     "https://www.nyc.gov/site/dca/talk-money/file-your-taxes.page"
+    ],
+    [
+     "Empire State Child Credit",
+     "https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm"
+    ]
+   ],
+   "related": [
+    "3-k-pre-k",
+    "heating-help-heap",
+    "free-for-seniors"
+   ],
+   "cat": "Money and bills"
+  },
+  {
+   "slug": "back-rent-help",
+   "nav": "Back rent and eviction help",
+   "title": "Help With Back Rent in NYC: One-Shot Deal and Free Lawyers",
+   "h1": "Behind on rent in NYC? Emergency money and a free lawyer",
+   "desc": "How to get emergency rent money (a One-Shot Deal) from the city, what papers you need, and how to get a free lawyer if you’re facing eviction.",
+   "answer": "Do two things. Apply for Emergency Assistance, called a One-Shot Deal, on ACCESS HRA. If you have a court case, call 311 and ask for the Tenant Helpline to get a free lawyer, whatever your immigration status.",
+   "facts": [
+    [
+     "Emergency money",
+     "ACCESS HRA or 718-557-1399"
+    ],
+    [
+     "Free lawyer",
+     "311, Tenant Helpline"
+    ],
+    [
+     "Housing Court Answers",
+     "718-557-1379"
+    ]
+   ],
+   "sections": [
+    {
+     "h": "One-Shot Deal: emergency money",
+     "body": [
+      {
+       "p": "The city can help if you could lose your housing, your gas or electricity is off or about to be, you lost belongings in a fire or theft, or you’re dealing with domestic violence."
+      },
+      {
+       "ol": [
+        "Apply on ACCESS HRA, or go to an HRA Benefits Access Center.",
+        "Do the interview. It’s required.",
+        "Send any papers they ask for. They’ll mail you a decision."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Papers to have ready",
+     "body": [
+      {
+       "ul": [
+        "ID, birth certificate or Social Security number for each adult",
+        "Proof of income for everyone at home",
+        "Lease, plus bills or letters showing what you owe",
+        "Court papers, if you have them"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Know this first",
+     "body": [
+      {
+       "p": "You may have to pay some or all of it back. HRA decides case by case, and it looks at whether you can cover the rent from now on. You can apply even if you’ve had one before, but unpaid past grants can count against you."
+      }
+     ]
+    },
+    {
+     "h": "Free lawyer if you’re in court",
+     "body": [
+      {
+       "p": "Tenants facing eviction in Housing Court, or a NYCHA case, can get free legal help in every ZIP code."
+      },
+      {
+       "ul": [
+        "**Go to your first court date.** Say, “I would like an attorney.”",
+        "**Call Housing Court Answers:** 718-557-1379 or 212-962-4795, weekdays 9 AM to 5 PM",
+        "**Email** civiljustice@hra.nyc.gov with your name, phone and case number"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Locked out?",
+     "body": [
+      {
+       "p": "If your landlord locked you out without a court order or warrant, the city lists that as a reason to call these same numbers right away."
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Will I be evicted if I miss one payment?",
+     "A landlord has to take you to court first. Don’t ignore court papers, and call for help early."
+    ],
+    [
+     "What if I might end up in a shelter?",
+     "Contact Homebase, the city’s prevention program. Call 311 to find your office."
+    ]
+   ],
+   "sources": [
+    [
+     "ACCESS NYC: One-Shot Deal",
+     "https://access.nyc.gov/programs/one-shot-deal/"
+    ],
+    [
+     "NYC: legal services for tenants",
+     "https://www.nyc.gov/site/hra/help/legal-services-for-tenants.page"
+    ]
+   ],
+   "related": [
+    "heating-help-heap",
+    "rent-freeze",
+    "fair-fares"
+   ],
+   "cat": "Money and bills"
+  },
+  {
+   "slug": "cheap-gym-rec-centers",
+   "nav": "Cheap gyms",
+   "title": "Cheap Gyms in NYC: City Rec Centers From Free to $150 a Year",
+   "h1": "NYC rec centers: the cheapest gym in the city",
+   "desc": "City rec centers have gyms, tracks, classes and pools. Free under 25, $25 a year for seniors, veterans and people with disabilities, $100–$150 for other adults.",
+   "answer": "City recreation centers are free if you’re 24 or younger, $25 a year if you’re 62 or older, a veteran or have a disability, and $100 to $150 a year for everyone else.",
+   "facts": [
+    [
+     "24 and under",
+     "Free"
+    ],
+    [
+     "62+, veterans, disability",
+     "$25/yr"
+    ],
+    [
+     "Adults, no pool",
+     "$100/yr"
+    ],
+    [
+     "Adults, with pools",
+     "$150/yr"
+    ]
+   ],
+   "sections": [
+    {
+     "h": "Prices",
+     "body": [
+      {
+       "table": {
+        "head": [
+         "Who",
+         "One year",
+         "Six months"
+        ],
+        "rows": [
+         [
+          "24 and under",
+          "Free",
+          "—"
+         ],
+         [
+          "62+, veterans, people with disabilities",
+          "$25",
+          "—"
+         ],
+         [
+          "25–61, centers without an indoor pool",
+          "$100",
+          "$50"
+         ],
+         [
+          "25–61, every center and pool",
+          "$150",
+          "$75"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "Show your [IDNYC](/nyc/idnyc) and adults 25 to 61 get 10% off."
+      }
+     ]
+    },
+    {
+     "h": "What you get",
+     "body": [
+      {
+       "ul": [
+        "Weights, cardio machines and indoor tracks",
+        "Basketball and other courts",
+        "Fitness and dance classes",
+        "Indoor pools with the all-center plan",
+        "Game rooms and media labs"
+       ]
+      },
+      {
+       "p": "Some instructor-led classes cost extra."
+      }
+     ]
+    },
+    {
+     "h": "How to join",
+     "body": [
+      {
+       "ol": [
+        "Fill in the registration form.",
+        "Take it to any rec center with government ID.",
+        "Pay by card, check or money order. Cash isn’t accepted."
+       ]
+      },
+      {
+       "p": "There’s no sign-up fee, and no refunds."
+      }
+     ]
+    },
+    {
+     "h": "Completely free options",
+     "body": [
+      {
+       "ul": [
+        "**Shape Up NYC:** free yoga, Zumba and boot camp, no membership",
+        "**Outdoor pools:** free from late June to Labor Day",
+        "**Free swim lessons** at city pools"
+       ]
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Do I have to live in NYC?",
+     "The Parks page asks for government ID and doesn’t list a residency rule. Call your center to check."
+    ],
+    [
+     "Can I try before I pay?",
+     "Prices don’t mention a free trial. The six-month plan is the cheapest way to test it."
+    ]
+   ],
+   "sources": [
+    [
+     "NYC Parks: membership",
+     "https://www.nycgovparks.org/programs/recreation-centers/membership"
+    ],
+    [
+     "Shape Up NYC",
+     "https://www.nycgovparks.org/programs/recreation/shape-up-nyc"
+    ]
+   ],
+   "related": [
+    "idnyc",
+    "free-for-seniors",
+    "free-things-for-kids"
+   ],
+   "cat": "Free fun"
+  },
+  {
+   "slug": "3-k-pre-k",
+   "nav": "3-K and pre-K",
+   "title": "NYC 3-K and Pre-K 2027: Application Dates and How to Apply",
+   "h1": "3-K and pre-K: 2027 dates and how to apply",
+   "desc": "NYC 3-K and pre-K applications open January 13 and close February 26, 2027. Which birth year goes where, when offers come out, and how to apply on MySchools.",
+   "answer": "Applications for fall 2027 open January 13 and close February 26, 2027. Children born in 2023 apply for pre-K. Children born in 2024 apply for 3-K. Both are free, full-day and open to every NYC family.",
+   "facts": [
+    [
+     "Opens",
+     "January 13, 2027"
+    ],
+    [
+     "Closes",
+     "February 26, 2027"
+    ],
+    [
+     "Pre-K offers",
+     "May 11, 2027"
+    ],
+    [
+     "3-K offers",
+     "May 18, 2027"
+    ]
+   ],
+   "sections": [
+    {
+     "h": "Which one is my child?",
+     "body": [
+      {
+       "table": {
+        "head": [
+         "Born in",
+         "Applies for",
+         "Starts"
+        ],
+        "rows": [
+         [
+          "2023",
+          "Pre-K",
+          "Fall 2027"
+         ],
+         [
+          "2024",
+          "3-K",
+          "Fall 2027"
+         ],
+         [
+          "2025",
+          "[2-K](/nyc/2-k)",
+          "Fall 2027"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "Every four-year-old has a pre-K seat. 3-K places kids by seat availability near home. Kids don’t need to be potty trained."
+      }
+     ]
+    },
+    {
+     "h": "How to apply",
+     "body": [
+      {
+       "ol": [
+        "Make an account on [MySchools](https://www.myschools.nyc/).",
+        "Search programs near home, work or family.",
+        "Add your choices in the order you really want them.",
+        "Submit by February 26."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Pick the right hours",
+     "body": [
+      {
+       "ul": [
+        "**School Day:** free for everyone. 6 hours 20 minutes, September to June",
+        "**Extended Day and Year:** up to 10 hours, all year, free or low cost. Depends on income and need",
+        "**City Transitional (pre-K):** free, 8 or 10 hours, all year. Priority by income and need"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Need a seat now?",
+     "body": [
+      {
+       "p": "Kids born in 2022 (pre-K) and 2023 (3-K) can still join this school year. On MySchools, use the filter “Need a Seat for This School Year?” or email ESEnrollment@schools.nyc.gov."
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Is it first come, first served?",
+     "You have the whole window, January 13 to February 26. There’s no need to rush on day one, but don’t miss the deadline."
+    ],
+    [
+     "Does immigration status matter?",
+     "No. It’s open to all NYC children."
+    ],
+    [
+     "Can the dates change?",
+     "Yes. The city says dates can change, so sign up for its email updates."
+    ]
+   ],
+   "sources": [
+    [
+     "NYC Public Schools: pre-K",
+     "https://www.schools.nyc.gov/enrollment/enroll-grade-by-grade/pre-k"
+    ],
+    [
+     "NYC Public Schools: 3-K",
+     "https://www.schools.nyc.gov/enrollment/enroll-grade-by-grade/3k"
+    ]
+   ],
+   "related": [
+    "2-k",
+    "free-things-for-kids",
+    "free-tax-prep"
+   ],
+   "cat": "Kids and family"
+  },
+  {
+   "slug": "2-k",
+   "nav": "2-K child care",
+   "title": "NYC 2-K: Free Child Care for 2-Year-Olds (2027 Dates and Areas)",
+   "h1": "2-K: free care for 2-year-olds in NYC",
+   "desc": "NYC’s free 2-K program grows in fall 2027. Applications run February 11 to March 12. See if your neighborhood is included and how to apply.",
+   "answer": "Children born in 2025 can apply for free 2-K for fall 2027. Applications open February 11 and close March 12, 2027. Seats cover all of the Bronx and Staten Island, plus parts of Manhattan, Brooklyn and Queens.",
+   "facts": [
+    [
+     "Opens",
+     "February 11, 2027"
+    ],
+    [
+     "Closes",
+     "March 12, 2027"
+    ],
+    [
+     "Offers",
+     "June 15, 2027"
+    ],
+    [
+     "Born in",
+     "2025"
+    ]
+   ],
+   "sections": [
+    {
+     "h": "Where it’s available for fall 2027",
+     "body": [
+      {
+       "table": {
+        "head": [
+         "Borough",
+         "School districts",
+         "Includes"
+        ],
+        "rows": [
+         [
+          "Bronx",
+          "All",
+          "Everywhere"
+         ],
+         [
+          "Staten Island",
+          "All",
+          "Everywhere"
+         ],
+         [
+          "Manhattan",
+          "4, 5, 6",
+          "East Harlem, Central Harlem, Washington Heights, Inwood"
+         ],
+         [
+          "Brooklyn",
+          "16, 17, 18, 19, 20, 21, 23, 32",
+          "Bed-Stuy, Crown Heights, Flatbush, Canarsie, East New York, Bay Ridge, Coney Island, Brownsville, Bushwick"
+         ],
+         [
+          "Queens",
+          "24, 27, 28, 29",
+          "Corona, Ridgewood, Ozone Park, the Rockaways, Rego Park, Forest Hills, Jamaica, Queens Village"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "You can apply anywhere in the city, but kids who live in the district go first. Call 311 to find your district."
+      }
+     ]
+    },
+    {
+     "h": "How to apply",
+     "body": [
+      {
+       "ol": [
+        "Make an account on [MySchools](https://www.myschools.nyc/) before February 11.",
+        "Search 2-K programs and add your choices in order.",
+        "Submit by March 12. Offers come out June 15."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Hours",
+     "body": [
+      {
+       "ul": [
+        "**School Day:** free for everyone. 6 hours 20 minutes, usually September to June",
+        "**Extended Day and Year:** up to 10 hours, all year, including summer. Free or low cost, based on income and need"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Born in 2024?",
+     "body": [
+      {
+       "p": "The fall 2026 application is closed, but you can still join waitlists on MySchools. They stay open all school year."
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "Does my child have to be 2 on the first day?",
+     "In most cases, yes. Kids who turn 2 later may get an offer to start later."
+    ],
+    [
+     "Does my child need to be potty trained?",
+     "No."
+    ],
+    [
+     "What if my area isn’t included?",
+     "You can still apply, but residents of those districts have priority. Ask 311 about child care vouchers too."
+    ]
+   ],
+   "sources": [
+    [
+     "NYC Public Schools: 2-K",
+     "https://www.schools.nyc.gov/enrollment/enroll-grade-by-grade/2-k"
+    ]
+   ],
+   "related": [
+    "3-k-pre-k",
+    "free-things-for-kids",
+    "free-tax-prep"
+   ],
+   "cat": "Kids and family"
+  },
+  {
+   "slug": "free-things-for-kids",
+   "nav": "Free for kids",
+   "title": "Free Things to Do With Kids in NYC (and Free Stuff Kids Get)",
+   "h1": "Free things for kids in NYC",
+   "desc": "Free zoo and museum days, a free family museum pass, school meals, rides, pools and gyms for NYC kids and teens.",
+   "answer": "NYC kids ride free with a student OMNY card, eat free at public school, and join city rec centers free. For a day out, the Bronx Zoo has free Wednesday tickets and the Brooklyn Children’s Museum is free Thursdays after 2 PM.",
+   "facts": [],
+   "sections": [
+    {
+     "h": "Free days out",
+     "body": [
+      {
+       "table": {
+        "head": [
+         "Where",
+         "When it’s free"
+        ],
+        "rows": [
+         [
+          "Bronx Zoo",
+          "Wednesdays, limited tickets, reserve ahead"
+         ],
+         [
+          "Brooklyn Children’s Museum",
+          "Thursdays after 2 PM"
+         ],
+         [
+          "New York Hall of Science",
+          "Fridays 2–5 PM"
+         ],
+         [
+          "New York Aquarium",
+          "Wednesdays after 3 PM, reserve ahead"
+         ],
+         [
+          "Staten Island Zoo",
+          "Wednesdays after 2 PM"
+         ],
+         [
+          "Queens County Farm Museum",
+          "Most days"
+         ],
+         [
+          "Staten Island Ferry",
+          "Always"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "See the full list of [free museum days](/nyc/free-museum-days)."
+      }
+     ]
+    },
+    {
+     "h": "Passes for the whole family",
+     "body": [
+      {
+       "ul": [
+        "**[IDNYC](/nyc/idnyc):** free year at the zoos and children’s museums. Kids can get their own card at 10",
+        "**[Culture Pass](/nyc/culture-pass):** free tickets with a library card, for cardholders 13 and older",
+        "**Cool Culture:** a free family pass to 90 places. Ask your child’s preschool or day care if it takes part"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "What kids get automatically",
+     "body": [
+      {
+       "ul": [
+        "**Free breakfast and lunch** at every public school, with no forms",
+        "**Student OMNY card** for free rides, from your school",
+        "**Rec centers:** [free under 25](/nyc/cheap-gym-rec-centers)"
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Summer",
+     "body": [
+      {
+       "ul": [
+        "Outdoor pools, free from late June to Labor Day",
+        "Free swim lessons",
+        "Summer Rising, free for grades K–8. The city expects 2027 details in early February",
+        "Summer Youth Employment, paid jobs for ages 14 to 24. The last deadline was in mid-March"
+       ]
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "How do I get Bronx Zoo Wednesday tickets?",
+     "Reserve them on the zoo’s website before you go. The number is limited."
+    ],
+    [
+     "Where do kids eat free?",
+     "See this week’s [NYC food deals](/nyc/food-deals)."
+    ]
+   ],
+   "sources": [
+    [
+     "NYC Cultural Affairs: free and suggested admission",
+     "https://www.nyc.gov/site/dcla/resources/free-and-suggested-admission.page"
+    ],
+    [
+     "NYC school meals",
+     "https://www.schools.nyc.gov/school-life/food"
+    ],
+    [
+     "Student OMNY cards",
+     "https://www.schools.nyc.gov/school-life/transportation/student-omny-cards"
+    ],
+    [
+     "SYEP",
+     "https://www.nyc.gov/site/dycd/services/jobs-internships/summer-youth-employment-program-syep.page"
+    ]
+   ],
+   "related": [
+    "free-museum-days",
+    "3-k-pre-k",
+    "idnyc"
+   ],
+   "cat": "Kids and family"
+  },
+  {
+   "slug": "food-deals",
+   "nav": "NYC food deals",
+   "title": "NYC Food Deals This Week: Happy Hours, BOGO and Specials",
+   "h1": "NYC food deals this week",
+   "desc": "Food deals in New York City right now: weekly specials by day, happy hours and buy-one-get-one offers, plus national chain deals ending soon. Updated twice a week.",
+   "answer": "These are weekly specials at New York City restaurants, plus national chain deals ending soon. We check them twice a week and remove expired ones every hour.",
+   "facts": [],
+   "sections": [
+    {
+     "h": "Weekly specials in NYC",
+     "body": [
+      {
+       "live": "local"
+      }
+     ]
+    },
+    {
+     "h": "National deals ending soon",
+     "body": [
+      {
+       "live": "ending"
+      }
+     ]
+    }
+   ],
+   "faq": [
+    [
+     "How do I know a deal is still on?",
+     "Each one links to its source. Specials can vary by location, so call ahead if you’re making a trip."
+    ],
+    [
+     "Can I get reminders?",
+     "Yes. [NowDeals](/deals?city=nyc) can put this week’s deals on your calendar."
+    ]
+   ],
+   "sources": [],
+   "related": [
+    "free-things-for-kids",
+    "free-museum-days",
+    "fair-fares"
+   ],
+   "cat": "Food"
+  }
+ ]
+}
