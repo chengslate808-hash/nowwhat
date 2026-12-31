@@ -105,6 +105,22 @@ export function choose(cands, recent = new Set()) {
   return pick;
 }
 
+// The AI sometimes keeps market dates despite "no dates" (12-31: "Will Bitcoin hit $52,000 December 28-January 3?").
+// English questions get short deadlines instead: a range becomes "by Jan 3", "through January 8, 2027" -> "through Jan 8",
+// and a trailing year after a day is dropped. The card already shows when the question settles.
+const MON = "(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\\.?(?![a-z])";
+const mon3 = (m) => m.slice(0, 3).replace(/^./, (c) => c.toUpperCase());
+export function tidyQ(q) {
+  let t = String(q || "");
+  // "December 28-January 3" / "Dec 28 - Jan 3" / "December 28–31" (optional leading from/between/on, trailing year)
+  t = t.replace(new RegExp(`\\s*(?:from |between |on |for )?${MON}\\s+\\d{1,2}(?:,?\\s*\\d{4})?\\s*(?:-|–|—|to|and|through)\\s*(?:${MON}\\s+)?(\\d{1,2})(?:,?\\s*\\d{4})?`, "i"),
+    (all, m1, m2, d2) => ` by ${mon3(m2 || m1)} ${d2}`);
+  // "January 8, 2027" -> "Jan 8"
+  t = t.replace(new RegExp(`\\b${MON}\\s+(\\d{1,2}),?\\s*\\d{4}\\b`, "gi"), (all, m, d) => `${mon3(m)} ${d}`);
+  t = t.replace(new RegExp(`\\b(by|through|before|after|on|until) ${MON}\\s+(\\d{1,2})\\b`, "gi"), (all, w, m, d) => `${w} ${mon3(m)} ${d}`);
+  return t.replace(/\s{2,}/g, " ").replace(/\s+\?/, "?").trim();
+}
+
 // Plain-English wording when the AI rewrite is unavailable.
 // Point spreads in plain words: "Spread: Celtics (-6.5)" -> "Celtics by 7+" / "Not by 7+" (no "+6.5" betting jargon).
 export function spreadWords(c) {
@@ -163,6 +179,7 @@ export function gameTx(q, l, topic) {
 // a translation that fails keepsFacts is rebuilt from the game template, else dropped (the page shows English).
 export function repairTx(rec) {
   for (const q of rec?.qs || []) {
+    if (q.q) q.q = tidyQ(q.q);
     if (!q.tr || !q.sports) continue;
     const names = namesOf(q);
     if (!names.length) continue;
@@ -236,7 +253,7 @@ export async function freezeDay(D, { callClaude, okTx, langs, recent = new Set()
     for (const x of arr) {
       const q = qs[x.i];
       if (!q || !x.en?.q || !x.en?.a || !x.en?.b) continue;
-      Object.assign(q, { q: x.en.q, a: x.en.a, b: x.en.b, topic: x.en.topic || q.topic });
+      Object.assign(q, { q: tidyQ(x.en.q), a: x.en.a, b: x.en.b, topic: x.en.topic || q.topic });
       const w = spreadWords(q);
       if (w) Object.assign(q, { a: w.a, b: w.b }); // English spread labels are fixed, whatever the AI wrote
       q.tr = {};
