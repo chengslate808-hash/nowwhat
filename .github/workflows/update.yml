@@ -29,10 +29,6 @@ jobs:
         run: python3 scripts/render_deals.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      - name: Today's Picks - freeze at 6 a.m. ET + draw share images
-        run: pip install --quiet pillow && python scripts/pick_cards.py
-        env:
-          SITE_URL: https://nowwhat.today
       - name: Make sure the account has a workers.dev subdomain (first run only)
         run: |
           api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain"

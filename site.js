@@ -45,15 +45,13 @@ function briefHtml(lang, b, t) {
 }
 
 // ---------- home page ----------
-export async function renderHome(env, lang, live, data, opts = {}) {
+export async function renderHome(env, lang, live, data) {
   const html = await getTemplate(env);
   const t = tt(lang);
-  const pk = opts.pick; // shareable Today's Picks page: /pick/YYYY-MM-DD
-  const path = pk ? `/pick/${pk.date}` : "/";
+  const path = "/";
   const url = BASE + pre(lang) + path;
-  const pkQ = (q) => (lang !== "en" && q.tr?.[lang]?.q) || q.q;
-  const pageTitle = pk ? `${t("picks")} · ${fmtDate(lang, pk.date)} — NowWhat` : t("title");
-  const ogImg = pk?.img || BASE + "/og.png";
+  const pageTitle = t("title");
+  const ogImg = BASE + "/og.png";
   const heads = live.headlines || data.headlines || [];
   const sum = [live.summary, data.summary].filter((x) => x?.text).sort((a, b) => new Date(b.at) - new Date(a.at))[0];
   const sumText = sum ? pick(lang, sum.tr, sum.text) : "";
@@ -81,20 +79,19 @@ export async function renderHome(env, lang, live, data, opts = {}) {
       "@type": "ListItem", position: i + 1, name: ((lang !== "en" && x.tr?.[lang]) || { t: x.title }).t, url: x.url })) }] } : {}),
   }] };
 
-  const pkDesc = pk ? (pk.qs.length ? pk.qs.map(pkQ).join(" · ") + " — " : "") + t("brag") : "";
   const head = `<link rel="canonical" href="${url}">${alternates(path)}
 <meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="nowwhat">
 <meta property="og:locale" content="${OG_LOCALE[lang]}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:title" content="${esc(pageTitle)}"><meta name="twitter:description" content="${esc(pkDesc || sumText || t("desc"))}"><meta name="twitter:image" content="${ogImg}">
+<meta name="twitter:title" content="${esc(pageTitle)}"><meta name="twitter:description" content="${esc(sumText || t("desc"))}"><meta name="twitter:image" content="${ogImg}">
 <link rel="alternate" type="application/rss+xml" title="nowwhat" href="${BASE}${pre(lang)}/feed.xml">
-${ld(graph)}<script>window.__LANG__=${JSON.stringify(lang)}${pk ? ";window.__PICK__=" + JSON.stringify({ date: pk.date }).replace(/</g, "\\u003c") : ""}</script>`;
+${ld(graph)}<script>window.__LANG__=${JSON.stringify(lang)}</script>`;
 
   const rw = new HTMLRewriter()
     .on("html", { element: (e) => { e.setAttribute("lang", lang); e.setAttribute("dir", lang === "ar" ? "rtl" : "ltr"); } })
     .on("title", { element: (e) => e.setInnerContent(pageTitle) })
     .on('meta[name="description"]', { element: (e) => e.setAttribute("content", t("desc")) })
     .on('meta[property="og:title"]', { element: (e) => e.setAttribute("content", pageTitle) })
-    .on('meta[property="og:description"]', { element: (e) => e.setAttribute("content", pkDesc || sumText || t("desc")) })
+    .on('meta[property="og:description"]', { element: (e) => e.setAttribute("content", sumText || t("desc")) })
     .on('meta[property="og:image"]', { element: (e) => e.setAttribute("content", ogImg) })
     .on("head", { element: (e) => e.append(head, { html: true }) })
     .on("[data-t]", { element: (e) => { const k = e.getAttribute("data-t"); if (I18N?.[k]) e.setInnerContent(t(k)); } })
@@ -149,18 +146,7 @@ ${body}
 </body></html>`;
 }
 
-function picksHtml(lang, pk, t) {
-  if (!pk?.qs?.length) return "";
-  const L = (q, k) => (lang !== "en" && q.tr?.[lang]?.[k]) || q[k];
-  return `<h2>${esc(t("picks"))}</h2><ol class="pk">${pk.qs.map((q) => {
-    const n = pk.n?.[q.id] || [0, 0], tot = n[0] + n[1], pa = tot ? Math.round((n[0] / tot) * 100) : null;
-    const res = q.res === "void" ? esc(t("void")) : q.res ? `${esc(t("result"))}: <b dir="auto">${esc(L(q, q.res))}</b>` : esc(t("pending"));
-    return `<li><span dir="auto">${esc(L(q, "q"))}</span><div class="mut">${q.pct != null ? `${esc(t("market"))}: ${esc(L(q, "a"))} ${q.pct}% · ${esc(L(q, "b"))} ${100 - q.pct}%` : esc(t("noMarket"))}` +
-      `${pa != null ? ` · ${esc(t("crowd"))}: ${pa}% ${esc(L(q, "a"))} (${tot})` : ""} · ${res}</div></li>`;
-  }).join("")}</ol><p class="mut"><a href="${pre(lang)}/#picks">${esc(t("todayLink"))}</a></p>`;
-}
-
-export function renderDay(lang, rec, days, picks) {
+export function renderDay(lang, rec, days) {
   const t = tt(lang);
   const date = fmtDate(lang, rec.date);
   const title = t("dayTitle").replace("{date}", date);
@@ -174,7 +160,6 @@ export function renderDay(lang, rec, days, picks) {
   const body = `<main><h1>${esc(title)}</h1>
 ${lead ? `<h2>${esc(t("dayLead"))}</h2><p class="lead" id="lead" dir="auto">${esc(lead)}</p>` : ""}
 <h2>${esc(t("dayStories"))}</h2><ol class="st">${stories.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" dir="auto">${esc(pick(lang, s.tr, s.t))}</a><div class="mut">${esc(s.src)} · ${s.cov} ${esc(t("outlets"))} · ${esc(fmtTime(lang, s.first))}</div></li>`).join("")}</ol>
-${picksHtml(lang, picks, t)}
 ${rec.good?.items?.length ? `<h2>${esc(t("good"))}</h2><ol class="good">${goodHtml(lang, rec.good)}</ol>` : ""}
 ${rec.summaries.length > 1 ? `<h2>${esc(t("dayThrough"))}</h2><ul>${rec.summaries.slice(0, -1).map((x) => `<li><div class="mut">${esc(fmtTime(lang, x.at))}</div>${esc(pick(lang, x.tr, x.text))}</li>`).join("")}</ul>` : ""}
 <nav class="pn"><span>${prev ? `<a href="${pre(lang)}/day/${prev}">← ${esc(t("prev"))}</a>` : ""}</span><span>${next ? `<a href="${pre(lang)}/day/${next}">${esc(t("next"))} →</a>` : ""}</span></nav></main>`;
@@ -211,7 +196,7 @@ export function renderNotFound(lang) {
 }
 
 // ---------- sitemap + RSS ----------
-export function renderSitemap(days, pickDates = []) {
+export function renderSitemap(days) {
   const urls = [];
   const add = (path, lastmod, freq, prio) => urls.push(`<url><loc>${BASE}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}<changefreq>${freq}</changefreq><priority>${prio}</priority>` +
     LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${BASE}${pre(l)}${path.replace(/^\/(zh|es|hi|ar)(?=\/)/, "")}"/>`).join("") + `</url>`);
@@ -219,8 +204,6 @@ export function renderSitemap(days, pickDates = []) {
   for (const l of LANGS) add(pre(l) + "/", now, "always", "1.0");
   for (const l of LANGS) add(pre(l) + "/day/", now, "hourly", "0.7");
   for (const d of [...days].reverse()) for (const l of LANGS) add(`${pre(l)}/day/${d.d}`, d.at || d.d, "daily", "0.6");
-  // shareable Today's Picks pages (one per game day, newest first)
-  for (const d of [...pickDates].sort().reverse()) for (const l of LANGS) add(`${pre(l)}/pick/${d}`, d, "daily", "0.5");
   urls.push(`<url><loc>${BASE}/about</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>`);
   for (const l of LANGS) add(pre(l) + "/deals", now.slice(0, 10), "daily", "0.8");
   for (const l of LANGS) add(pre(l) + "/perks", null, "weekly", "0.6");

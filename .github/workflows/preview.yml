@@ -36,10 +36,3 @@ jobs:
           else printf '%s' "$ANTHROPIC_API_KEY" | npx --yes wrangler@4 secret put ANTHROPIC_API_KEY --env preview; fi
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      - name: Freeze picks, draw share images, redeploy with them
-        run: |
-          sleep 10
-          pip install --quiet pillow
-          SITE_URL=$PREVIEW python scripts/pick_cards.py
-          echo "--- picks served by the preview:"; curl -s "$PREVIEW/api/picks" | head -c 4000; echo
-          npx --yes wrangler@4 deploy --env preview

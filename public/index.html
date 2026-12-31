@@ -72,37 +72,6 @@ ol.news li::before{content:counter(n);font:600 20px/1.2 var(--serif);color:var(-
 .good li{min-width:0;position:relative}.good li+li::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:-16px;border-inline-start:1px solid var(--line)}
 .good a{font:600 17px/1.25 var(--serif);display:block}
 .good p{font-size:13.5px;color:var(--mut);line-height:1.45;margin-top:6px}.good small{display:block;font-size:12px;color:var(--mut);margin-top:6px;font-style:italic}
-/* today's picks */
-#picks{margin-bottom:28px}
-.pkstat{font-weight:400;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}.pkstat b{color:var(--tx);font-weight:700}
-.pksub{font-size:13px;color:var(--mut);margin:-6px 0 14px}.pksub a{color:var(--tx);text-decoration:underline;text-underline-offset:3px}
-.pkbanner{font-size:14px;padding:0 0 12px;margin-bottom:14px;border-bottom:1px solid var(--line)}.pkbanner b{font-weight:700}
-.pkgrid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px}
-.pkq{position:relative;min-width:0;display:flex;flex-direction:column}
-.pkq+.pkq::before{content:"";position:absolute;top:0;bottom:0;inset-inline-start:-16px;border-inline-start:1px solid var(--line)}
-.pkk{font-size:12px;color:var(--mut);margin-bottom:6px}.pkk b{color:var(--tx);font-weight:600}
-.pkq h3{font:600 20px/1.25 var(--serif);letter-spacing:-.005em;margin-bottom:12px;text-wrap:balance}
-.pksides{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
-.pkside{appearance:none;background:none;border:1px solid var(--line);color:var(--tx);text-align:start;padding:11px 12px;min-height:62px;cursor:pointer;font:inherit;display:flex;flex-direction:column;justify-content:center;gap:3px;transition:border-color .15s,background .15s}
-.pkside b{font:600 16px/1.2 var(--serif)}.pkside small{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
-.pkside:not(:disabled):hover{border-color:var(--tx)}.pkside:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.pkside:disabled{cursor:default}.pkside.dim{opacity:.55}
-.pkside.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}.pkside.on small{color:var(--bg);opacity:.7}
-.pkside.win{border-color:var(--up);box-shadow:inset 0 0 0 1px var(--up)}.pkside.on.win{background:var(--up);border-color:var(--up)}.pkside.on.loss{background:var(--dn);border-color:var(--dn)}
-.pkcrowd{margin-top:12px;font-size:12px;color:var(--mut)}
-.pkbar{height:4px;background:var(--bar);margin-bottom:6px;overflow:hidden}.pkbar i{display:block;height:100%;background:var(--tx);transition:width .6s ease}
-.pkcl{display:flex;justify-content:space-between;gap:8px;color:var(--tx);font-variant-numeric:tabular-nums}
-.pkfb{font-size:13px;margin-top:8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.pklink,.pkall{background:none;border:0;padding:0;color:var(--tx);font:600 13px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.pkfoot{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-top:16px;font-size:12px;color:var(--mut)}.pkfoot>span:first-child{flex:1;min-width:240px}
-.pkmsg{font-size:12px;color:var(--up)}
-.pkmkt{margin-top:12px;font-size:12px;color:var(--mut)}
-.pkmail{display:flex;flex-direction:column;gap:4px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px}
-.pkmail .mut{font-size:12px}.pkmrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
-.pkmrow input{flex:1;min-width:200px;background:none;border:1px solid var(--line);color:var(--tx);font:inherit;padding:10px 12px;min-height:44px}
-.pkmrow button[type=submit]{background:var(--tx);color:var(--bg);border:0;font:600 14px var(--sans);padding:0 16px;min-height:44px;cursor:pointer}
-#picks.pkhi{animation:pkhi 1.4s ease 2}@keyframes pkhi{0%{box-shadow:0 0 0 2px var(--acc)}100%{box-shadow:0 0 0 2px transparent}}
-@media(prefers-reduced-motion:reduce){.pkbar i{transition:none}#picks.pkhi{animation:none;outline:2px solid var(--acc)}}
 /* lists */
 .list{list-style:none}.list li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);min-width:0}.list li:first-child{border:0;padding-top:2px}
 .list>li>.mut:first-child{font:600 15px var(--serif);min-width:16px}
@@ -124,7 +93,7 @@ footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);line-he
 footer .fl{font:700 22px var(--serif);display:block;margin-bottom:4px}
 .news li.new a{animation:flash 6s ease-out}@keyframes flash{0%{background:rgba(255,107,94,.18)}100%{background:transparent}}
 @media(prefers-reduced-motion:reduce){.dot,.news li.new a{animation:none}}
-@media(max-width:1000px){.pkgrid{grid-template-columns:1fr;row-gap:0}.pkq{padding:16px 0;border-top:1px solid var(--line)}.pkq:first-child{border:0;padding-top:0}.pkq+.pkq::before{display:none}.pkside{min-height:56px}
+@media(max-width:1000px){
   .s3,.s4,.s5,.s7,.s8{grid-column:span 12}.col-rule::before{display:none}.good{grid-template-columns:1fr 1fr;row-gap:20px}.good li+li::before{display:none}}
 @media(max-width:600px){body{padding:0 16px 24px}.util{flex-wrap:wrap;gap:8px 14px}.wx{order:-1;margin-inline-start:0;width:100%;justify-content:flex-end}
   .wx .c{display:none}.dateline .tag{display:none}#hero{text-align:start}.news li:first-child a{font-size:22px}#map{height:320px}.good{grid-template-columns:1fr}.card h2 .sub,.card h2>span+span:not(.tabs){display:none}}
@@ -136,11 +105,6 @@ footer .fl{font:700 22px var(--serif);display:block;margin-bottom:4px}
 <header class="mast"><div class="logo" dir="ltr"><a href="/" id="home">NowWhat</a></div></header>
 <div class="dateline"><span id="today"></span><span class="tag" data-t="tagline">the world, right now</span><span><span class="dot" id="dot" hidden></span><span data-t="updated">updated</span> <span id="upd">…</span></span></div>
 <section id="hero" hidden><div class="kicker" data-t="briefing">World briefing</div><p id="sum"></p><span class="mut"><span data-t="hero">AI-written from the stories below</span> · <span id="sumat"></span></span></section>
-<section id="picks" class="card" hidden><h2><span data-t="picks">Today's Picks</span><span class="pkstat" id="pkstat"></span></h2>
-    <p class="pksub" id="pksub"><span data-t="picksSub">Call it. 3 questions, results tomorrow.</span></p><div class="pkbanner" id="pkbanner" hidden></div>
-    <div class="pkgrid" id="pkgrid"></div>
-    <form class="pkmail" id="pkmail" method="post" target="_blank" hidden><b data-t="mailH">Want your results at 7am so your streak doesn't die?</b><span class="mut" data-t="mailSub"></span><div class="pkmrow"><input type="email" id="pkmailin" required autocomplete="email" placeholder="you@email.com" aria-label="Email"><button type="submit" data-t="mailBtn">Send them</button><button type="button" class="pklink" id="pkmailno" data-t="mailNo">No thanks</button></div></form>
-    <div class="pkfoot"><span><span data-t="brag">For bragging rights only — no money, no prizes.</span> <span data-t="oddsNote">Market odds from Polymarket, frozen at 6 a.m. ET.</span></span><button class="pkall" id="pkall" hidden></button><span class="pkmsg" id="pkmsg" role="status"></span></div></section>
 <tv-ticker-tape id="tape" theme="light" transparent symbols="FOREXCOM:SPXUSD,FOREXCOM:NSXUSD,FOREXCOM:DJI,OANDA:JP225USD,OANDA:DE30EUR,OANDA:HK33HKD,OANDA:CN50USD,TVC:US10Y,OANDA:XAUUSD,TVC:USOIL,BITSTAMP:BTCUSD,BITSTAMP:ETHUSD"></tv-ticker-tape>
 <div class="ad" id="ad-top"><small data-t="ad">Advertisement</small></div>
 <div class="grid">
@@ -242,102 +206,12 @@ async function loadStatic(){try{S=window.__DATA__||await(await fetch('/data.json
 async function loadLive(){if(document.hidden)return; // no requests from background tabs
   try{if(window.__LIVE__){L=window.__LIVE__;L.updated=new Date().toISOString()}else{const r=await fetch('/api/live',{cache:'no-store'});if(!r.ok)return;L=await r.json()}renderLive()}catch(e){}}
 
-// ---------- Today's Picks: 3 questions a day, anonymous, streak + record kept in this browser ----------
-const PK={anon:'',days:{},res:{},sent:{}};let PD=null,pkBusy=false;
-try{Object.assign(PK,JSON.parse(localStorage.getItem('nw-pk')||'{}'))}catch(e){}
-if(!/^[0-9a-f-]{36}$/i.test(PK.anon||''))PK.anon=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
-function pkSave(){try{localStorage.setItem('nw-pk',JSON.stringify(PK))}catch(e){}}pkSave();
-const ev=(e,k='')=>{try{const u=PK.utm&&Date.now()-(PK.utmAt||0)<30*864e5?PK.utm:'';navigator.sendBeacon('/api/e',JSON.stringify({e,k:String(k),u}))}catch(x){}};let pkAnim=null;
-const fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]??'');
-const dnum=d=>Date.parse(d+'T12:00:00Z')/864e5;
-const pkL=(q,k)=>(lang!=='en'&&q.tr?.[lang]?.[k])||q[k];
-const sidePct=(q,s)=>q.pct==null?null:(s==='a'?q.pct:100-q.pct);
-const dstr=n=>new Date(n*864e5).toISOString().slice(0,10),wk=n=>Math.floor((Math.floor(n)+3)/7); // Monday-start weeks
-function pkStats(){ // streak = consecutive pick days (today, or through yesterday if not picked yet); one missed day a week is covered by a free freeze
-  const picked=new Set(Object.keys(PK.days).filter(d=>Object.keys(PK.days[d]||{}).length)),has=n=>picked.has(dstr(n)),today=PD?.today;
-  let st=0,froze=null;const used=new Set();
-  if(picked.size&&today){const first=dnum([...picked].sort()[0]);let cur=dnum(today);if(!has(cur))cur-=1;
-    while(cur>=first){if(has(cur)){st++;cur--;continue}
-      if(used.has(wk(cur))||!has(cur-1))break;used.add(wk(cur));if(froze==null)froze=cur;cur--}}
-  const y=today?dnum(today)-1:0,broke=!!today&&picked.size>0&&st===0;
-  let w=0,l=0;for(const[d,ps]of Object.entries(PK.days))for(const[q,s]of Object.entries(ps||{})){const r=PK.res[d]?.[q];if(!r||r==='void')continue;r===s?w++:l++}
-  return{st,w,l,any:picked.size>0,froze,broke,y,freeLeft:!!today&&!used.has(wk(dnum(today))),n:picked.size}}
-function fmtWhen(ms){const d=new Date(ms),days=Math.round((new Date(d).setHours(12,0,0,0)-new Date().setHours(12,0,0,0))/864e5),tm=d.toLocaleTimeString(LOCALE[lang],{hour:'numeric',minute:'2-digit'});
-  if(days===0)return tm;if(days===1){try{return new Intl.RelativeTimeFormat(LOCALE[lang],{numeric:'auto'}).format(1,'day')+' '+tm}catch(e){}}
-  return d.toLocaleString(LOCALE[lang],{weekday:'short',month:days>6?'short':undefined,day:days>6?'numeric':undefined,hour:'numeric',minute:'2-digit'})}
-const settleAt=q=>q.sports?Date.parse(q.lock)+3*3600e3:Date.parse(q.ends); // games: about 3h after kickoff
-function fmtLock(iso){const d=new Date(iso),same=new Date().toDateString()===d.toDateString();
-  return d.toLocaleString(LOCALE[lang],same?{hour:'numeric',minute:'2-digit'}:{weekday:'short',hour:'numeric',minute:'2-digit'})}
-function pkCard(q,i){const D=PD.date,mine=PK.days[D]?.[q.id],now=Date.now(),locked=now>=Date.parse(q.lock),res=q.res,n=PD.n?.[q.id]||[0,0];
-  const btn=s=>{const p=sidePct(q,s);let c='pkside';if(mine===s)c+=' on';if(res&&res!=='void'){if(res===s)c+=' win';else if(mine===s)c+=' loss'}if((mine&&mine!==s)||(res&&res!==s))c+=' dim';
-    return`<button class="${c}" data-q="${q.id}" data-s="${s}"${mine||locked||res?' disabled':''} aria-pressed="${mine===s}"><b dir="auto">${esc(pkL(q,s))}</b><small>${p==null?esc(t('noMarket')):esc(t('market'))+' '+p+'%'}</small></button>`};
-  const state=res?t('final'):(locked?t('locked'):t('locks')+' '+fmtLock(q.lock))+' · '+fill(t('settles'),{when:fmtWhen(settleAt(q))});
-  let out=`<div class="pkq"><div class="pkk"><b dir="auto">${esc(pkL(q,'topic'))}</b> · ${esc(state)}</div><h3 dir="auto">${esc(pkL(q,'q'))}</h3><div class="pksides">${btn('a')}${btn('b')}</div>`;
-  if(!(mine||locked||res)&&q.pct!=null)out+=`<div class="pkmkt"><div class="pkbar"><i style="width:${q.pct}%"></i></div><div class="pkcl"><span dir="auto">${q.pct}% ${esc(pkL(q,'a'))}</span><span dir="auto">${100-q.pct}% ${esc(pkL(q,'b'))}</span></div>${esc(t('market'))}</div>`;
-  if(mine||locked||res){const tot=n[0]+n[1],pa=tot?Math.round(n[0]/tot*100):50,cw=tot?pa:0,anim=pkAnim===q.id&&q.pct!=null;
-    out+=`<div class="pkcrowd"><div class="pkbar"><i style="width:${anim?q.pct:cw}%"${anim?` data-to="${cw}"`:''}></i></div><div class="pkcl"><span dir="auto">${tot?pa:0}% ${esc(pkL(q,'a'))}</span><span dir="auto">${tot?100-pa:0}% ${esc(pkL(q,'b'))}</span></div>${esc(t('crowd'))} · ${tot} ${esc(t(tot===1?'pick1':'picksN'))}</div>`}
-  let fb='';
-  if(res&&res!=='void'&&mine)fb=res===mine?`<span class="up">${esc(t('won'))}</span>`:`<span class="dn">${esc(t('lost'))}</span>`;
-  else if(res==='void')fb=esc(t('void'));
-  else if(res)fb=esc(t('result'))+': '+esc(pkL(q,res));
-  else if(mine&&sidePct(q,mine)!=null){const p=sidePct(q,mine);fb=p<50?`<b>${esc(fill(t('onlyMarket'),{p}))}</b>`:esc(fill(t('withMarket'),{p}))}
-  if(fb||mine)out+=`<div class="pkfb"><span>${fb}</span>${mine?`<button class="pklink" data-share="${i}">${esc(t('share'))}</button>`:''}</div>`;
-  return out+'</div>'}
-function renderPicks(){if(!PD?.qs?.length)return;const sec=$('picks');sec.hidden=false;const D=PD.date,past=D!==PD.today;
-  $('pkgrid').innerHTML=PD.qs.map(pkCard).join('');
-  const{st,w,l,any}=pkStats();
-  const S=pkStats();$('pkstat').innerHTML=any?`<span title="${esc(t('freezeTip'))}">${esc(t('streak'))} <b>${st}</b> 🔥${S.freeLeft?' 🧊':''}</span> · ${esc(t('record'))} <b>${w}–${l}</b>`:'';
-  $('pksub').innerHTML=past?`${esc(fill(t('pastPicks'),{date:new Date(D+'T12:00:00Z').toLocaleDateString(LOCALE[lang],{month:'long',day:'numeric',timeZone:'UTC'})}))} · <a href="${PRE}/#picks">${esc(t('todayLink'))}</a>`:esc(t('picksSub'));
-  // yesterday's results banner
-  const y=PD.prev,ym=PK.days[y]||{},yk=Object.keys(ym);let ban='';
-  if(!past&&yk.length){const done=yk.filter(q=>PK.res[y]?.[q]&&PK.res[y][q]!=='void'),wins=done.filter(q=>PK.res[y][q]===ym[q]).length,pend=yk.filter(q=>!PK.res[y]?.[q]).length;
-    if(done.length)ban=`<b>${esc(fill(t('yWent'),{w:wins,n:done.length}))}</b>${pend?' · '+pend+' '+esc(t('pending')):''} · ${esc(t('streakKept'))} 🔥`;
-    if(!Object.keys(PK.days[D]||{}).length)ban+=(ban?' · ':'')+esc(t('keep'))}
-  if(!past&&S.froze===S.y)ban=esc(t('frozeSaved'))+(ban?' · '+ban:'');
-  else if(!past&&S.broke)ban=esc(t('streakBroke'));
-  $('pkbanner').innerHTML=ban;$('pkbanner').hidden=!ban;
-  const mine=PK.days[D]||{},cnt=PD.qs.filter(q=>mine[q.id]).length;
-  $('pkall').hidden=!cnt;$('pkall').textContent=t('shareAll');
-  if(pkAnim){pkAnim=null;requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.pkbar i[data-to]').forEach(i=>{i.style.width=i.dataset.to+'%';i.removeAttribute('data-to')})))}
-  const MF=window.NW?.emailForm;$('pkmail').hidden=!(MF?.action&&any&&!PK.mail&&!past)}
-async function pickSide(qid,s){const D=PD.date;if(pkBusy||PK.days[D]?.[qid])return;pkBusy=true;
-  (PK.days[D]||={})[qid]=s;pkSave();const q=PD.qs.find(x=>x.id===qid);
-  try{const r=await fetch('/api/picks/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({d:D,q:qid,s,anon:PK.anon})});const j=await r.json();
-    if(j.n)(PD.n||={})[qid]=j.n;if(j.side&&j.side!==s){PK.days[D][qid]=j.side;pkSave()}
-    if(r.status===409&&!j.side){delete PK.days[D][qid];pkSave()}}catch(e){}
-  pkBusy=false;ev('pick_made',`${qid}:${s}:${sidePct(q,s)??'na'}`);pkAnim=qid;renderPicks();
-  if(pkStats().n===1&&!PK.sent.day1){PK.sent.day1=1;pkSave();$('pkmsg').textContent=t('dayOne')}}
-$('pkmail').addEventListener('submit',e=>{const MF=window.NW?.emailForm||{};const f=$('pkmail');f.action=MF.action;$('pkmailin').name=MF.field||'email';
-  ev('email_signup');PK.mail=1;pkSave();setTimeout(()=>{f.hidden=true;$('pkmsg').textContent=t('mailDone')},50)});
-$('pkmailno').addEventListener('click',()=>{PK.mail=-1;pkSave();$('pkmail').hidden=true});
-function shareCode(D){return PD.qs.map(q=>PK.days[D]?.[q.id]||'-').join('')}
-async function pkShare(i){const D=PD.date,{st}=pkStats(),mine=PK.days[D]||{};let text,code,img;
-  if(i==null){code=shareCode(D);const list=PD.qs.filter(q=>mine[q.id]).map(q=>{const p=sidePct(q,mine[q.id]);return pkL(q,mine[q.id])+(p==null?'':` (${p}%)`)}).join(' · ');
-    text=fill(t('shareAllT'),{list,s:st});img=code.includes('-')?null:`/cards/${D}/${code}.png`}
-  else{const q=PD.qs[i],s=mine[q.id],p=sidePct(q,s);code=(i+1)+s;text=fill(t(p==null?'shareOneN':'shareOne'),{side:pkL(q,s),p,s:st});img=`/cards/${D}/${code}.png`}
-  const link=`https://nowwhat.today${PRE}/pick/${D}?p=${code}&utm_source=share&utm_medium=social&utm_campaign=pickem`;
-  ev('share_click',i==null?'all':'q'+(i+1));
-  try{let files=null;if(img&&navigator.canShare){const r=await fetch(img);if(r.ok){const f=new File([await r.blob()],`nowwhat-picks-${D}.png`,{type:'image/png'});if(navigator.canShare({files:[f]}))files=[f]}}
-    if(navigator.share){await navigator.share(files?{files,text:text+' '+link}:{text,url:link});ev('share_complete',i==null?'all':'q'+(i+1));return}
-  }catch(e){if(e?.name==='AbortError')return}
-  const all=text+' '+link;let ok=false;
-  try{await navigator.clipboard.writeText(all);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=all;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(x){}}
-  if(ok){$('pkmsg').textContent=t('copied');setTimeout(()=>$('pkmsg').textContent='',2500);ev('share_complete','copy')}
-  else $('pkmsg').innerHTML=`<a href="${esc(link)}">${esc(link)}</a>`}
-$('pkgrid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.share!=null)return pkShare(+b.dataset.share);if(b.dataset.q)pickSide(b.dataset.q,b.dataset.s)});
-$('pkall').addEventListener('click',()=>pkShare(null));
-async function syncResults(){ // pull results for earlier days where this browser still has unsettled picks
-  const want=Object.keys(PK.days).filter(d=>d!==PD.date&&dnum(PD.today)-dnum(d)<=21&&Object.keys(PK.days[d]).some(q=>!PK.res[d]?.[q])).sort().reverse().slice(0,4);
-  for(const d of want){try{const j=await(await fetch('/api/picks?d='+d)).json();for(const q of j.qs||[])if(q.res)(PK.res[d]||={})[q.id]=q.res}catch(e){}}
-  for(const q of PD.qs)if(q.res)(PK.res[PD.date]||={})[q.id]=q.res;pkSave()}
-async function loadPicks(first){try{const d=window.__PICK__?.date,r=await fetch('/api/picks'+(d?'?d='+d:''));if(!r.ok)return;PD=await r.json();if(!PD.qs?.length)return;
-    if(first){await syncResults();
-      if(PK.days[PD.prev]&&PK.sent.ret!==PD.today){PK.sent.ret=PD.today;pkSave();ev('return_next_day')}
-      if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();if(PK.sent.view!==PD.today){PK.sent.view=PD.today;pkSave();ev('pick_view')}}},{threshold:.4});io.observe($('picks'))}}
-    else for(const q of PD.qs)if(q.res)(PK.res[PD.date]||={})[q.id]=q.res;
-    renderPicks();if(first&&(d||location.hash==='#picks'||UTM.get('utm_campaign')==='pickem')){$('picks').scrollIntoView({block:'start'});$('picks').classList.add('pkhi')}}catch(e){}}
-const UTM=new URLSearchParams(location.search);{const src=[UTM.get('utm_source'),UTM.get('utm_medium'),UTM.get('utm_campaign')].filter(Boolean).join('/');if(src){PK.utm=src;PK.utmAt=Date.now();pkSave();ev('utm',src)}}
-ev('home_view');loadPicks(true);setInterval(()=>{if(!document.hidden)loadPicks(false)},12e4);
+// ---------- anonymous visit counter (home views and which shared link they came from; no ID is sent) ----------
+const VC={};try{const o=JSON.parse(localStorage.getItem('nw-pk')||'{}');VC.utm=o.utm;VC.utmAt=o.utmAt}catch(e){}
+const ev=(e,k='')=>{try{const u=VC.utm&&Date.now()-(VC.utmAt||0)<30*864e5?VC.utm:'';navigator.sendBeacon('/api/e',JSON.stringify({e,k:String(k),u}))}catch(x){}};
+{const q=new URLSearchParams(location.search),src=['utm_source','utm_medium','utm_campaign'].map(k=>q.get(k)).filter(Boolean).join('/');if(src){VC.utm=src;VC.utmAt=Date.now();ev('utm',src)}}
+try{localStorage.setItem('nw-pk',JSON.stringify(VC))}catch(e){} // also clears the old game's saved picks and ID
+ev('home_view');
 
 const WXW=(s='')=>/thunder/.test(s)?'Thunderstorms':/snow/.test(s)?'Snow':/sleet/.test(s)?'Sleet':/showers/.test(s)?'Showers':/rain/.test(s)?'Rain':/fog/.test(s)?'Fog':s==='cloudy'?'Cloudy':/partlycloudy/.test(s)?'Partly cloudy':/fair/.test(s)?'Mostly clear':/clearsky/.test(s)?'Clear':'';
 // weather: city comes from the visitor's IP (approximate); nothing is stored

@@ -6,7 +6,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { LANGS, BASE, pre, renderHome, renderDay, renderDayIndex, renderNotFound, renderSitemap, renderFeed, getTemplate } from "./site.js";
 import { perksICS, dealsICS, perksFromQuery } from "./public/cal.js";
-import { Picks, pickDay, arguable } from "./picks.js";
+import { Picks, arguable } from "./picks.js"; // the Today's Picks game was retired on 2026-12-31; its storage still holds the visit counter
 
 const REFRESH_MS = 30_000;
 const IDLE_STOP_MS = 10 * 60_000;      // nobody visited for 10 min -> stop refreshing until the next visitor
@@ -505,26 +505,14 @@ async function weather(req, ctx) {
 const html = (body, status = 200, ttl = 300) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${ttl}` } });
 
 export default {
-  // hourly: makes sure today's picks are frozen at 6 a.m. ET even before the first visitor, and settles results
-  async scheduled(event, env, ctx) {
-    ctx.waitUntil(liveObj(env).fetch("https://live/pk/get?d=" + pickDay()).catch((e) => console.log("picks cron", e.message)));
-  },
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     const p = url.pathname;
     const k = (suffix = "") => new Request(url.origin + p + suffix);
 
-    // ---------- Today's Picks ----------
     const pk = (path, init) => liveObj(env).fetch("https://live" + path, init);
     const ipHdr = { "x-ip": req.headers.get("cf-connecting-ip") || "" };
-    if (p === "/api/picks" && req.method === "GET") {
-      const d = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get("d") || "") ? url.searchParams.get("d") : "";
-      return cached(ctx, new Request(url.origin + "/api/picks?d=" + (d || pickDay())), 15, async () => {
-        const r = await pk("/pk/get?d=" + (d || pickDay()));
-        return new Response(r.body, { status: r.status, headers: { "content-type": "application/json" } });
-      });
-    }
-    if (p === "/api/picks/vote" && req.method === "POST") return pk("/pk/vote", { method: "POST", headers: ipHdr, body: await req.text() });
+    if (p === "/api/picks" || p === "/api/picks/vote") return new Response('{"error":"Today\'s Picks has ended"}', { status: 410, headers: { "content-type": "application/json" } });
     if (p === "/api/e" && req.method === "POST") return pk("/pk/ev", { method: "POST", headers: ipHdr, body: (await req.text()).slice(0, 500) });
     if (p === "/api/picks/stats") return pk("/pk/stats");
 
@@ -538,9 +526,7 @@ export default {
     if (p === "/sitemap.xml") {
       return cached(ctx, k(), 600, async () => {
         const days = await (await liveObj(env).fetch("https://live/days")).json();
-        const picks = []; // game days: first frozen set 2026-12-21, through today's
-        for (let d = "2026-12-21"; d <= pickDay(); d = new Date(Date.parse(d + "T12:00:00Z") + 864e5).toISOString().slice(0, 10)) picks.push(d);
-        return new Response(renderSitemap(days, picks), { headers: { "content-type": "application/xml; charset=utf-8" } });
+        return new Response(renderSitemap(days), { headers: { "content-type": "application/xml; charset=utf-8" } });
       });
     }
 
@@ -564,22 +550,7 @@ export default {
       });
     }
     const pm = rest.match(/^\/pick\/(\d{4}-\d{2}-\d{2})\/?$/);
-    if (pm) { // shareable game page: the home page opened on that day's picks, with its own link preview
-      const D = pm[1], code = (url.searchParams.get("p") || "").replace(/[^ab1-3-]/g, "").slice(0, 3);
-      return cached(ctx, new Request(url.origin + p + "?p=" + code), 120, async () => {
-        const [live, data, day] = await Promise.all([
-          liveJSON(env, ctx, url.origin).catch(() => ({})),
-          env.ASSETS.fetch(new Request(BASE + "/data.json")).then((r) => r.json()).catch(() => ({})),
-          (D <= pickDay() ? liveObj(env).fetch("https://live/pk/get?d=" + D).then((r) => r.json()) : null).catch(() => null),
-        ]);
-        let img = BASE + "/og.png";
-        for (const f of [code && `og-${code}.png`, "og.png"].filter(Boolean)) {
-          const r = await env.ASSETS.fetch(new Request(`${BASE}/cards/${D}/${f}`, { method: "HEAD" })).catch(() => null);
-          if (r?.status === 200) { img = `${BASE}/cards/${D}/${f}`; break; }
-        }
-        return renderHome(env, lang, live, data, { pick: { date: D, qs: day?.qs || [], img } });
-      });
-    }
+    if (pm) return Response.redirect(`${url.origin}${pre(lang)}/day/${pm[1]}`, 301); // old game share links -> that day's archive page
     if (rest === "/feed.xml") {
       return cached(ctx, k(), 600, async () => {
         await getTemplate(env);
@@ -599,12 +570,11 @@ export default {
       const today = new Date().toISOString().slice(0, 10);
       return cached(ctx, k(), dm[1] === today ? 120 : 3600, async () => {
         await getTemplate(env);
-        const [rec, days, picks] = await Promise.all([
+        const [rec, days] = await Promise.all([
           liveObj(env).fetch("https://live/day/" + dm[1]).then((r) => r.json()),
           liveObj(env).fetch("https://live/days").then((r) => r.json()),
-          (dm[1] <= pickDay() ? liveObj(env).fetch("https://live/pk/get?d=" + dm[1]).then((r) => r.json()) : Promise.resolve(null)).catch(() => null),
         ]);
-        return rec ? html(renderDay(lang, rec, days, picks)) : html(renderNotFound(lang), 404, 60);
+        return rec ? html(renderDay(lang, rec, days)) : html(renderNotFound(lang), 404, 60);
       });
     }
     if (!m && (p === "/calendar/perks.ics" || p === "/calendar/deals.ics")) { // live calendar reminders; nothing is stored
