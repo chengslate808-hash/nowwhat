@@ -8,7 +8,7 @@ const UA = "nowwhat.today/1.0 (daily picks)";
 const ET = "America/New_York";
 const FREEZE_HOUR = 6;                 // 6:00 a.m. ET
 const SETTLE_EVERY_MS = 20 * 60_000;   // check results at most every 20 min
-const EVENTS = new Set(["home_view", "pick_view", "pick_made", "share_click", "share_complete", "return_next_day", "utm", "email_signup"]);
+const EVENTS = new Set(["home_view", "pick_view", "pick_made", "share_click", "share_complete", "return_next_day", "utm", "email_signup", "jump_click"]);
 // one question per theme per day (no two Bitcoin price ladders)
 const THEMES = [/bitcoin|\bbtc\b/i, /ethereum|\beth\b|\bether\b/i, /solana|\bsol\b/i, /elon|musk/i, /\bfed\b|interest rate|fomc/i, /openai|chatgpt|\bai model\b/i, /trump/i];
 // non-sports questions must be about something a casual reader follows
