@@ -128,7 +128,10 @@ ol,ul{list-style:none}li{padding:12px 0;border-top:1px solid var(--line)}li:firs
 .good a{font-weight:600;text-decoration:none}.good p{color:var(--mut);font:14px/1.5 var(--sans);margin-top:4px}.good small,.brief .src{font:italic 12px var(--sans);color:var(--mut)}
 .pk li{padding:12px 0;border-top:1px solid var(--line)}.pk li:first-child{border:0}.pk span{font-weight:600}.pk b{font-weight:700}
 .brief b{display:block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}.brief .src a{color:var(--mut)}
-nav.pn{display:flex;justify-content:space-between;gap:12px;margin-top:32px;font:14px var(--sans)}footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);color:var(--mut);font:13px var(--sans)}`;
+nav.pn{display:flex;justify-content:space-between;gap:12px;margin-top:32px;font:14px var(--sans)}footer a{display:inline-block;padding:6px 0}footer{margin-top:40px;padding-top:12px;border-top:1px solid var(--rule);color:var(--mut);font:13px var(--sans)}`;
+
+// the four Now* tools (same names in every language, as in the homepage nav); linked from every archive page
+const NOW_PAGES = [["deals", "NowDeals"], ["perks", "NowPerks"], ["benefits", "NowBenefits"], ["work", "NowWork"]];
 
 function shell(lang, { title, desc, path, body, graph }) {
   const t = tt(lang);
@@ -142,7 +145,7 @@ function shell(lang, { title, desc, path, body, graph }) {
 <header><a class="logo" dir="ltr" href="${pre(lang)}/">NowWhat</a><span class="mut"><a href="${pre(lang)}/">${esc(t("live"))} →</a></span>
 <nav class="langs">${LANGS.map((l) => `<a class="${l === lang ? "on" : ""}" lang="${l}" hreflang="${l}" href="${pre(l)}${path}">${LANG_NAME[l]}</a>`).join("")}</nav></header>
 ${body}
-<footer><a href="${pre(lang)}/day/">${esc(t("archive"))}</a> · <a href="/about">${esc(t("about"))}</a> · <a href="/privacy">${esc(t("privacy"))}</a></footer><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e1a3477b0d094818bdf91bd6df95ac94"}'></script>
+<footer><a href="${pre(lang)}/day/">${esc(t("archive"))}</a> · <a href="/about">${esc(t("about"))}</a> · <a href="/privacy">${esc(t("privacy"))}</a><br>${NOW_PAGES.map(([k, n]) => `<a href="${pre(lang)}/${k}">${n}</a>`).join(" · ")}</footer><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e1a3477b0d094818bdf91bd6df95ac94"}'></script>
 </body></html>`;
 }
 
